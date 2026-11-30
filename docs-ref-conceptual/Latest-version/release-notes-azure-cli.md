@@ -60,6 +60,11 @@ Version 2.94.0
 * [BREAKING CHANGE] `az containerapp env create`: Change the default value of `--logs-destination` from `log-analytics` to `azure-monitor`
 * `az containerapp`: Update to API version 2026-07-01
 
+### Core
+ 
+* Fix empty `REQUESTS_CA_BUNDLE` values causing invalid-file-path errors
+* 
+
 ### MySQL
 
 * `az mysql flexible-server rename`: Add server rename support
