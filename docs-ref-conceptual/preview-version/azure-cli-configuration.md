@@ -1,7 +1,7 @@
 ---
 title: Configuration management
 description: Learn how to manage Azure CLI preview configuration settings, including keys, environment variables, and file locations.
-ms.date: 11/17/2026
+ms.date: 12/01/2026
 ---
 
 # Configuration management
@@ -22,7 +22,7 @@ Configuration follows strict precedence: **command args > environment variables 
 | `assemblyLoading.installedExtensionsRoot`     | string | (system)           | Root directory for extensions installed via `az extension add`. Controls where DLLs land, where `registry.json` is written (as `<root>/registry.json`), and every `az extension add/list/show/pin/remove/update` read/write path. Default: `~/.azclips/extensions`. Changing this key does not migrate existing state — move `registry.json` and the `<pkg>/<version>/` payload folders manually if needed. |
 | `assemblyLoading.extensionFolderPrefix`       | string | (see notes)        | Extension assembly folder prefix; `Microsoft.Azure.Azclips.Extensions.` (DEBUG), empty (Release)                                                                                                                                                                                                                                                                                                            |
 | `telemetry.enabled`                           | bool   | `true`             | Enable telemetry                                                                                                                                                                                                                                                                                                                                                                                            |
-| `agent.recovery.trigger`                      | string | `off`              | When AI-based error recovery runs: `off` (default), `manual` (save failures; analyze with `az troubleshoot recover`), or `auto` (run after every failed command). Replaces the retired `agent.enabled` setting.                                                                                                                                                                                             |
+| `agent.recovery.trigger` | string | `off` | When AI-based error recovery runs: `off` (default), `manual` (save failures; analyze with `az troubleshoot recover`), or `auto` (run after eligible command failures). Replaces the retired `agent.enabled` setting. For more information, see [Errors that skip automatic recovery](ai-based-error-recovery.md#errors-that-skip-automatic-recovery). |
 | `agent.provider`                              | string | `builtin`          | Agent model provider: `builtin` (default, Microsoft's AOAI deployment via APIM, requires `az login`) \| `github` (user's Copilot subscription, requires Copilot login)                                                                                                                                                                                                                                      |
 | `agent.recovery.style`                        | string | `oneshot`          | Recovery interaction style: `oneshot` (single plan, then stop) or `interactive` (multi-turn). `az troubleshoot recover --style` overrides it for one recovery. Replaces the retired `agent.sessionStyle` setting.                                                                                                                                                                                           |
 | `agent.interactive.verbose`                   | bool   | `false`            | In interactive mode, also show internal tool details (get*command / find*\* args and output), not just shell commands. Off by default to keep the session clean                                                                                                                                                                                                                                             |
@@ -166,26 +166,6 @@ Configuration is stored at:
 
 - **Windows**: `%USERPROFILE%\.azclips\config.json`
 - **Linux/macOS**: `$HOME/.azclips/config.json`
-
-## Verification
-
-### 1) Run defaults resolver test
-
-```bash
-dotnet test tests/Cli.Tests/Cli.Tests.csproj -c Release --filter "FullyQualifiedName~ConfigurationServiceTests.ResolveDefaultParameterAsync_ShouldReturnDefaultsValue_WhenConfigured"
-```
-
-Expected result:
-
-- `defaults.*` values are resolved for parameter defaults when configured
-
-### 2) Optional full config regression pass
-
-```bash
-dotnet test tests/Cli.Tests/Cli.Tests.csproj -c Release
-```
-
-This confirms defaults handling and command-surface regressions as a bundle.
 
 ## Examples
 
