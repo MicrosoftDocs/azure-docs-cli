@@ -61,9 +61,8 @@ Version 2.94.0
 * `az containerapp`: Update to API version 2026-07-01
 
 ### Core
- 
+
 * Fix empty `REQUESTS_CA_BUNDLE` values causing invalid-file-path errors
-* 
 
 ### MySQL
 
