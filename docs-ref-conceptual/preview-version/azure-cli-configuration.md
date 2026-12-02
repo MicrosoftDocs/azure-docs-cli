@@ -1,7 +1,7 @@
 ---
 title: Configuration management
 description: Learn how to manage Azure CLI preview configuration settings, including keys, environment variables, and file locations.
-ms.date: 12/01/2026
+ms.date: 12/02/2026
 ---
 
 # Configuration management
@@ -65,16 +65,8 @@ Use explicit parameter names for CLI config commands:
 # Retrieve a single key
 az config get --key core.logging.level
 
-# Output: core.logging.level = warn [default]
-
-# Retrieve a section (text output)
+# Retrieve a section
 az config get --key core
-
-# Example output:
-#   logging.level = warn
-#   engine.extensionIndexCacheSize = 512
-#   http.maxRetries = 3
-#   http.maxRetriesFor429 = 5
 
 # Retrieve a subsection as JSON
 az config get --key core.logging --output json
@@ -98,15 +90,19 @@ az config set --key core.logging.level --value debug --force
 ### List all configuration
 
 ```bash
-# List user config only
+# List all effective values, including defaults for unset keys
 az config list
 
-# List with defaults (shows all keys with their current values)
-az config list --all
+# List only values configured in the file or environment
+az config list --configured-only
 
 # Output as JSON
-az config list --all --output json
+az config list --output json
 ```
+
+Environment variables override the configuration file, which overrides built-in defaults.
+`--configured-only` omits default-sourced entries, including only values configured in the
+file or environment, even when those values equal their defaults.
 
 ### Delete a configuration value
 
@@ -179,14 +175,16 @@ az config get --key core.logging.level
 ### Workflow: Check all settings with defaults
 
 ```bash
-az config list --all
+az config list
 ```
 
 ### Workflow: Reset to defaults
 
 ```bash
-# Delete all user-set config
-az config list | grep -v '\[default\]' | awk '{print $1}' | while read key; do
+# Delete file settings that aren't shadowed by environment overrides
+az config list --configured-only --query "[?source == 'global config'].key" --output tsv | while IFS= read -r key; do
   az config delete --key "$key" --force
 done
 ```
+
+Unset mapped environment variables first to also reset file settings they shadow.
