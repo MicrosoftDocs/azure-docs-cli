@@ -1,13 +1,24 @@
 ---
 title: Release notes & updates – Azure CLI | Microsoft Docs
 description: Learn about the latest Azure Command-Line Interface (CLI) release notes and updates for both the current and beta versions of the CLI
-ms.date: 12/01/2026
+ms.date: 12/08/2026
 ms.service: azure-cli
 ms.custom: devx-track-azurecli
 keywords: azure cli updates, azure cli notes, azure cli versions
 ---
 
 # Azure CLI release notes
+
+## December 08, 2026
+
+Version 2.94.1
+
+### Core
+
+* Upgrade cryptography to 50.0.2 and pyOpenSSL to 26.4.0 to resolve CVE-2026-69249
+* Upgrade urllib3 to 2.8.0 to resolve CVE-2026-97687
+* Upgrade OAuthLib to 4.0.1
+* Retire Windows 32-bit packages; retain x64 MSI and ZIP packages
 
 ## December 01, 2026
 
