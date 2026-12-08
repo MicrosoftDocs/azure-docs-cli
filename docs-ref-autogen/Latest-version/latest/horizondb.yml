@@ -12,10 +12,223 @@ status: Preview
 isPreview: true
 previewOrExperimentalInfo: 'This command group is in preview and under development. Reference and support levels: https://aka.ms/CLI_refstatus'
 sourceType: Extension
+directCommands:
+- uid: az_horizondb_create
+  name: az horizondb create
+  summary: |-
+    Create a HorizonDB cluster and pool, optionally configuring authentication and firewall rules.
+  description: |-
+    Waits for each operation in order: cluster, pool, Microsoft Entra authentication,
+    Microsoft Entra administrator, password authentication, and pool firewall rules.
+    Returns the cluster after all requested operations complete.
+    If an operation fails, later operations are not run; resources already created are retained.
+  status: Preview
+  isPreview: true
+  previewOrExperimentalInfo: "Command group 'az horizondb' is in preview and under development. Reference and support levels: https://aka.ms/CLI_refstatus"
+  sourceType: Extension
+  syntax: >-
+    az horizondb create --cluster-name --name
+                        --resource-group
+                        [--acquire-policy-token]
+                        [--admin-password --administrator-login-password]
+                        [--administrator-login]
+                        [--backup-retention-days --retention-days]
+                        [--change-reference]
+                        [--compute-generation]
+                        [--compute-processor {AMD, Intel}]
+                        [--description]
+                        [--end-ip-address]
+                        [--firewall-rule-name]
+                        [--geo-redundancy {Disabled, Enabled}]
+                        [--high-availability-mode {AnyZone, Disabled, ZoneRedundant}]
+                        [--location]
+                        [--microsoft-entra-auth {Disabled, Enabled}]
+                        [--node-count]
+                        [--object-id]
+                        [--password-auth {Disabled, Enabled}]
+                        [--pool-name]
+                        [--primary-key-uri]
+                        [--primary-user-assigned-identity-id --primary-user-id]
+                        [--principal-name]
+                        [--principal-type {Group, ServicePrincipal, Unknown, User}]
+                        [--public-access {Disabled, Enabled}]
+                        [--start-ip-address]
+                        [--tags]
+                        [--tenant-id]
+                        [--v-cores]
+                        [--version {17, 18}]
+  examples:
+  - summary: |-
+      Create a cluster and pool
+    syntax: az horizondb create --resource-group example-resource-group --name example-cluster --location eastus2 --version 17 --pool-name example-pool --compute-processor AMD --compute-generation 3 --v-cores 2 --node-count 1 --high-availability-mode Disabled
+  requiredParameters:
+  - isRequired: true
+    name: --cluster-name --name -n
+    summary: |-
+      The name of the HorizonDB cluster.
+  - isRequired: true
+    name: --resource-group -g
+    summary: |-
+      Name of resource group. You can configure the default group using `az configure --defaults group=<name>`.
+  optionalParameters:
+  - name: --acquire-policy-token
+    summary: |-
+      Acquiring an Azure Policy token automatically for this resource operation.
+    groupName: Global Policy Arguments
+  - name: --admin-password --administrator-login-password
+    summary: |-
+      The PostgreSQL administrator password. Setting the password requires password authentication state to be Enabled in the same request.  If value is blank it's asked from the tty.
+    groupName: Properties Arguments
+  - name: --administrator-login
+    summary: |-
+      The PostgreSQL administrator login name. This value is returned in responses after it is set. After it is set, renaming is not supported. Setting the login requires password authentication state to be Enabled in the same request.
+    groupName: Properties Arguments
+  - name: --backup-retention-days --retention-days
+    defaultValue: "7"
+    summary: |-
+      The number of days that automatic backups are retained. The service defaults to 7 days when this property is omitted.
+    groupName: Backup Arguments
+  - name: --change-reference
+    summary: |-
+      The related change reference ID for this resource operation.
+    groupName: Global Policy Arguments
+  - name: --compute-generation
+    summary: |-
+      The compute generation for the compute model.
+    groupName: ComputeModel Arguments
+  - name: --compute-processor
+    acceptedValues: AMD, Intel
+    summary: |-
+      The processor type for the compute model.
+    groupName: ComputeModel Arguments
+  - name: --description
+    summary: |-
+      The description of the HorizonDB firewall rule. The maximum length is 1024 characters.
+    groupName: Firewall Arguments
+  - name: --end-ip-address
+    summary: |-
+      The end IPv4 address of the firewall rule in dotted-decimal notation. This address must be numerically greater than or equal to startIpAddress.
+    groupName: Firewall Arguments
+  - name: --firewall-rule-name
+    summary: |-
+      The name of the HorizonDB pool firewall rule. The name must be 1 through 80 characters, contain only ASCII letters, digits, underscores, periods, and hyphens, start with a letter or digit, and end with a letter, digit, or underscore.
+    groupName: Firewall Arguments
+  - name: --geo-redundancy
+    acceptedValues: Disabled, Enabled
+    summary: |-
+      The geo-redundancy state. When creationMode is PointInTimeRestore, the service ignores the requested value during cluster creation and configures the new cluster with the same geo-redundancy setting as the source cluster, for both same-location and cross-location restores. The response reports the inherited setting. Geo-redundant backup is not supported when dataEncryption.type is AzureKeyVault.
+    groupName: Backup Arguments
+  - name: --high-availability-mode
+    acceptedValues: AnyZone, Disabled, ZoneRedundant
+    summary: |-
+      The high-availability mode. Disabled is required when nodeCount is 1. AnyZone or ZoneRedundant is required when nodeCount is 2 through 16.
+    groupName: HighAvailability Arguments
+  - name: --location -l
+    summary: |-
+      The geo-location where the resource lives  When not specified, the location of the resource group will be used.
+    groupName: Resource Arguments
+  - name: --microsoft-entra-auth
+    acceptedValues: Disabled, Enabled
+    summary: |-
+      The state of Microsoft Entra authentication.
+    groupName: Microsoft Entra authentication Arguments
+  - name: --node-count
+    summary: |-
+      The required number of nodes to allocate and assign to the pool. Allowed values are 1 through 16. To deallocate runtime compute without changing the configured node count, stop the pool.
+    groupName: Properties Arguments
+  - name: --object-id
+    summary: |-
+      The Microsoft Entra object identifier of the principal mapped to the PostgreSQL role, represented as an RFC 4122 GUID.
+    groupName: Microsoft Entra administrator Arguments
+  - name: --password-auth
+    acceptedValues: Disabled, Enabled
+    summary: |-
+      The state of PostgreSQL username-and-password authentication.
+    groupName: Password authentication Arguments
+  - name: --pool-name
+    defaultValue: defaultpool
+    summary: |-
+      The name of the HorizonDB pool.
+  - name: --primary-key-uri
+    summary: |-
+      Versionless Azure Key Vault key URI. Must be supplied together with --primary-user-assigned-identity-id to enable data encryption.
+    groupName: DataEncryption Arguments
+  - name: --primary-user-assigned-identity-id --primary-user-id
+    summary: |-
+      Resource ID of the user-assigned managed identity used to access the encryption key. Must be supplied together with --primary-key-uri.
+    groupName: DataEncryption Arguments
+  - name: --principal-name
+    summary: |-
+      The display name or user principal name of the Microsoft Entra principal to map to the PostgreSQL role. For users, this is typically the user principal name. For groups, this is the group display name. For service principals, this is the application display name.
+    groupName: Microsoft Entra administrator Arguments
+  - name: --principal-type
+    acceptedValues: Group, ServicePrincipal, Unknown, User
+    summary: |-
+      The type of Microsoft Entra principal to map to the PostgreSQL role.
+    groupName: Microsoft Entra administrator Arguments
+  - name: --public-access
+    defaultValue: Disabled
+    acceptedValues: Disabled, Enabled
+    summary: |-
+      Specifies whether public access is enabled for the cluster. The service defaults to Disabled when this property is omitted.
+    groupName: Network Arguments
+  - name: --start-ip-address
+    summary: |-
+      The start IPv4 address of the firewall rule in dotted-decimal notation.
+    groupName: Firewall Arguments
+  - name: --tags
+    summary: |-
+      Resource tags.  Support shorthand-syntax, json-file and yaml-file. Try "??" to show more.
+    groupName: Resource Arguments
+  - name: --tenant-id
+    summary: |-
+      The identifier of the Microsoft Entra tenant containing the principal to map, represented as an RFC 4122 GUID. If omitted, this value defaults to the tenant of the subscription.
+    groupName: Microsoft Entra administrator Arguments
+  - name: --v-cores
+    summary: |-
+      The number of vCores. Allowed values are 1 through 192.
+    groupName: ComputeModel Arguments
+  - name: --version
+    acceptedValues: 17, 18
+    summary: |-
+      The PostgreSQL major version used by the HorizonDB cluster. API version 2026-10-01-preview supports versions 17 and 18. For ordinary cluster creation, the version is supplied in the request and is immutable after creation. For point-in-time restore, the service obtains the version from the source backup metadata and the request must omit this property. This API version does not support in-place PostgreSQL major-version upgrades.
+    groupName: Properties Arguments
+  globalParameters:
+  - name: --debug
+    defaultValue: "False"
+    summary: |-
+      Increase logging verbosity to show all debug logs.
+  - name: --help -h
+    summary: |-
+      Show this help message and exit.
+  - name: --only-show-errors
+    defaultValue: "False"
+    summary: |-
+      Only show errors, suppressing warnings.
+  - name: --output -o
+    defaultValue: json
+    acceptedValues: json, jsonc, none, table, tsv, yaml, yamlc
+    summary: |-
+      Output format.
+  - name: --query
+    summary: |-
+      JMESPath query string. See http://jmespath.org/ for more information and examples.
+  - name: --subscription
+    summary: |-
+      Name or ID of subscription. You can configure the default subscription using `az account set -s NAME_OR_ID`.
+  - name: --verbose
+    defaultValue: "False"
+    summary: |-
+      Increase logging verbosity. Use --debug for full debug logs.
 commands:
 - az_horizondb_cluster
 - az_horizondb_cluster_authentication
 - az_horizondb_cluster_authentication_list
+- az_horizondb_cluster_authentication_microsoft-entra
+- az_horizondb_cluster_authentication_microsoft-entra_create
+- az_horizondb_cluster_authentication_microsoft-entra_show
+- az_horizondb_cluster_authentication_microsoft-entra_update
+- az_horizondb_cluster_authentication_microsoft-entra_wait
 - az_horizondb_cluster_authentication_password
 - az_horizondb_cluster_authentication_password_create
 - az_horizondb_cluster_authentication_password_show
@@ -24,6 +237,12 @@ commands:
 - az_horizondb_cluster_create
 - az_horizondb_cluster_delete
 - az_horizondb_cluster_list
+- az_horizondb_cluster_microsoft-entra-administrator
+- az_horizondb_cluster_microsoft-entra-administrator_create
+- az_horizondb_cluster_microsoft-entra-administrator_delete
+- az_horizondb_cluster_microsoft-entra-administrator_list
+- az_horizondb_cluster_microsoft-entra-administrator_show
+- az_horizondb_cluster_microsoft-entra-administrator_wait
 - az_horizondb_cluster_pool
 - az_horizondb_cluster_pool_create
 - az_horizondb_cluster_pool_delete
@@ -53,6 +272,7 @@ commands:
 - az_horizondb_cluster_show
 - az_horizondb_cluster_update
 - az_horizondb_cluster_wait
+- az_horizondb_create
 - az_horizondb_parameter-group
 - az_horizondb_parameter-group_connection
 - az_horizondb_parameter-group_connection_list

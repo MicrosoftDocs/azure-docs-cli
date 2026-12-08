@@ -23,6 +23,7 @@ directCommands:
                               [--debug-mode]
                               [--disable-stdio]
                               [--enable-stdio]
+                              [--env-rule-format {name-value, pattern}]
                               [--feed]
                               [--fragment-path]
                               [--fragments-json]
@@ -91,6 +92,11 @@ directCommands:
   - name: --enable-stdio
     summary: |-
       Enable the standard io streams to leave the container.
+  - name: --env-rule-format
+    defaultValue: pattern
+    acceptedValues: name-value, pattern
+    summary: |-
+      Format of generated environment rules: pattern (default) combines the name and value; name-value stores them separately, which is useful when creating parameterized fragments. For example, PORT=8080 is one rule in pattern format. In name-value format, the name is PORT and the value is 8080.
   - name: --feed -f
     summary: |-
       Feed to use for the generated policy fragment. This is typically the same as the image name when using image-attached fragments. It is the location in the remote repository where the fragment will be stored.
@@ -145,7 +151,7 @@ directCommands:
     defaultValue: linux/amd64
     acceptedValues: linux/amd64, windows/amd64
     summary: |-
-      Target platform for policy generation. Defaults to linux/amd64. Note: Docker Desktop must be running in the matching container mode (Linux containers for linux/amd64, Windows containers for windows/amd64) to produce correct layer hashes.
+      Target platform for policy generation. Defaults to linux/amd64. Docker must be running for Linux image workflows; it is not required when all image layers are supplied with --tar. Docker in Windows-container mode is required for Windows policies. Windows policies cannot be generated on MacOS.
   - name: --prerelease-policy-api
     defaultValue: "False"
     summary: |-
@@ -242,7 +248,7 @@ directCommands:
       Input an ARM Template file to save a Confidential Container Security Policy to a file as base64 encoded text
     syntax: az confcom acipolicygen --template-file "./template.json" -s "./output-file.txt" --print-policy
   - summary: |-
-      Input an ARM Template file and use a tar file as the image source instead of the Docker daemon
+      Input an ARM Template file and use a tar file as the image source instead of the container runtime
     syntax: az confcom acipolicygen --template-file "./template.json" --tar "./image.tar"
   - summary: |-
       Input an ARM Template file and use a fragments JSON file to generate a policy
@@ -324,7 +330,7 @@ directCommands:
     defaultValue: linux/amd64
     acceptedValues: linux/amd64, windows/amd64
     summary: |-
-      Target platform for policy generation (linux/amd64 or windows/amd64). Defaults to linux/amd64. Docker Desktop must be running in the matching container mode to produce correct layer hashes.
+      Target platform for policy generation (linux/amd64 or windows/amd64). Defaults to linux/amd64. Docker must be running for Linux image workflows; it is not required when all image layers are supplied with --tar. Docker in Windows-container mode is required for Windows policies. Windows policies cannot be generated on MacOS.
   - name: --prerelease-policy-api
     defaultValue: "False"
     summary: |-
