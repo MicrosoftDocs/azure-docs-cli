@@ -138,7 +138,7 @@ directCommands:
   sourceType: Extension
   syntax: >-
     az networkfabric interface update [--acquire-policy-token]
-                                      [--additional-description]
+                                      [--add-desc --additional-description]
                                       [--annotation]
                                       [--change-reference]
                                       [--device --network-device-name]
@@ -152,13 +152,16 @@ directCommands:
   examples:
   - summary: |-
       Update Network Interface
-    syntax: az networkfabric interface update --resource-group "example-rg" --network-device-name "example-device" --resource-name "example-interface" --additional-description "additional description"
+    syntax: az networkfabric interface update --resource-group "example-rg" --network-device-name "example-device" --resource-name "example-interface" --additional-description "additional description" --annotation "example-annotation"
+  - summary: |-
+      Update a Network Interface with system-assigned and user-assigned identities
+    syntax: az networkfabric interface update --network-device-name "example-device" --resource-name "example-interface" --resource-group "example-rg" --system-assigned "true" --user-assigned "/subscriptions/example-subscription-id/resourceGroups/example-rg/providers/Microsoft.ManagedIdentity/userAssignedIdentities/example-identity"
   optionalParameters:
   - name: --acquire-policy-token
     summary: |-
       Acquiring an Azure Policy token automatically for this resource operation.
     groupName: Global Policy Arguments
-  - name: --additional-description
+  - name: --add-desc --additional-description
     summary: |-
       Additional description of the interface.
     groupName: Properties Arguments
@@ -236,6 +239,7 @@ directCommands:
     az networkfabric interface update-admin-state [--acquire-policy-token]
                                                   [--change-reference]
                                                   [--device --network-device-name]
+                                                  [--force {False, True}]
                                                   [--ids]
                                                   [--no-wait {0, 1, f, false, n, no, t, true, y, yes}]
                                                   [--resource-group]
@@ -245,8 +249,11 @@ directCommands:
                                                   [--subscription]
   examples:
   - summary: |-
-      Update admin state of Network Interface
-    syntax: az networkfabric interface update-admin-state --resource-group "example-rg" --network-device-name "example-device" --resource-name "example-interface" --state "Enable"
+      Updates the Administrative state of the Network Interface
+    syntax: az networkfabric interface update-admin-state --resource-group "example-rg" --network-device-name "example-device" --resource-name "example-interface" --state "Enable" --force "True"
+  - summary: |-
+      Updates the Administrative state of the Network Interface with resource ids parameter
+    syntax: az networkfabric interface update-admin-state --resource-group "example-rg" --network-device-name "example-device" --resource-name "example-interface" --resource-ids "[/Subscriptions/example-subscription-id/resourceGroups/example-rg/providers/Microsoft.ManagedNetworkFabric/networkDevices/example-device/networkInterfaces/example-interface-1]" --state "Enable"
   optionalParameters:
   - name: --acquire-policy-token
     summary: |-
@@ -260,6 +267,11 @@ directCommands:
     summary: |-
       Name of the Network Device.
     groupName: Resource Id Arguments
+  - name: --force -f
+    acceptedValues: False, True
+    summary: |-
+      Force update of administrative state on the resources. Default value is false.
+    groupName: Body Arguments
   - name: --ids
     summary: |-
       One or more resource IDs (space-delimited). It should be a complete resource ID containing all information of 'Resource Id' arguments. You should provide either --ids or other 'Resource Id' arguments.

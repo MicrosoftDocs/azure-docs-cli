@@ -25,6 +25,7 @@ directCommands:
                                     [--dynamic-match-configs --dynamic-match-configurations]
                                     [--global-network-tap-rule-actions --global-ntr-actions]
                                     [--identity-selector]
+                                    [--is-match-config-updated --is-mc-updated {False, True}]
                                     [--location]
                                     [--match-configurations]
                                     [--mi-system-assigned --system-assigned]
@@ -35,14 +36,20 @@ directCommands:
                                     [--tap-rules-url]
   examples:
   - summary: |-
-      Create a Network Tap Rule with Configuration type as "File".
-    syntax: az networkfabric taprule create --resource-group "example-rg" --location "westus3" --resource-name "example-networktaprule" --polling-interval-in-seconds "30" --configuration-type "File" --tap-rules-url "https://microsoft.com/<FileName>"
+      Create a Network Tap Rule with Configuration type as "File"
+    syntax: az networkfabric taprule create --resource-group "example-rg" --location "westus3" --resource-name "example-networktaprule" --polling-interval-in-seconds "30" --configuration-type "File" --tap-rules-url "https://microsoft.com/<FileName>" --tags "{key:value}" --annotation "example-annotation"
   - summary: |-
-      Create a Network Tap Rule with Configuration type as "Inline".
+      Create a Network Tap Rule with Configuration type as "Inline"
     syntax: az networkfabric taprule create --resource-group "example-rg" --location "westus3" --resource-name "example-networktaprule" --configuration-type "Inline" --match-configurations "[{matchConfigurationName:config1,sequenceNumber:10,ipAddressType:IPv4,matchConditions:[{encapsulationType:None,portCondition:{portType:SourcePort,layer4Protocol:TCP,ports:[100],portGroupNames:['example-portGroup1']},protocolTypes:[TCP],vlanMatchCondition:{vlans:['10'],innerVlans:['11-20']},ipCondition:{type:SourceIP,prefixType:Prefix,ipPrefixValues:['10.10.10.10/20']}}],actions:[{type:Drop,truncate:100,isTimestampEnabled:True,destinationId:'/subscriptions/xxxxx-xxxx-xxxx-xxxx-xxxxx/resourcegroups/example-rg/providers/Microsoft.ManagedNetworkFabric/neighborGroups/example-neighborGroup',matchConfigurationName:match1}]}]" --dynamic-match-configurations "[{ipGroups:[{name:'example-ipGroup1',ipAddressType:IPv4,ipPrefixes:['10.10.10.10/30']}],vlanGroups:[{name:'exmaple-vlanGroup',vlans:['10']}],portGroups:[{name:'example-portGroup1',ports:['100-200']}]}]"
   - summary: |-
-      Help text for sub parameters under the specific parent can be viewed by using the shorthand syntax '??'. See https://github.com/Azure/azure-cli/tree/dev/doc/shorthand_syntax.md for more about shorthand syntax.
+      Help text for sub parameters under the specific parent can be viewed by using the shorthand syntax '??'. See https://github.com/Azure/azure-cli/tree/dev/doc/shorthand_syntax.md for more about shorthand syntax
     syntax: az networkfabric taprule create --match-configurations "??"
+  - summary: |-
+      Create a Network Tap Rule with identity selector
+    syntax: az networkfabric taprule create --resource-group "example-rg" --resource-name "example-taprule" --location "eastus" --configuration-type "Inline" --identity-selector "{identityType:SystemAssignedIdentity}"
+  - summary: |-
+      Create a Network Tap Rule with system-assigned and user-assigned identities
+    syntax: az networkfabric taprule create --resource-name "example-networktaprule" --resource-group "example-rg" --location "westus3" --configuration-type "File" --system-assigned "true" --user-assigned "/subscriptions/example-subscription-id/resourceGroups/example-rg/providers/Microsoft.ManagedIdentity/userAssignedIdentities/example-identity"
   requiredParameters:
   - isRequired: true
     name: --configuration-type
@@ -82,6 +89,11 @@ directCommands:
   - name: --identity-selector
     summary: |-
       The selection of the managed identity to use with this storage account. The identity type must be either system assigned or user assigned.  Support shorthand-syntax, json-file and yaml-file. Try "??" to show more.
+    groupName: Properties Arguments
+  - name: --is-match-config-updated --is-mc-updated
+    acceptedValues: False, True
+    summary: |-
+      Match configuration update types. If the configuration type is not provided, then both static and dynamic match configurations will be updated.
     groupName: Properties Arguments
   - name: --location -l
     summary: |-
@@ -412,6 +424,7 @@ directCommands:
                                     [--global-network-tap-rule-actions --global-ntr-actions]
                                     [--identity-selector]
                                     [--ids]
+                                    [--is-match-config-updated --is-mc-updated {False, True}]
                                     [--match-configurations]
                                     [--mi-system-assigned --system-assigned]
                                     [--mi-user-assigned --user-assigned]
@@ -424,10 +437,16 @@ directCommands:
   examples:
   - summary: |-
       Update the Network Tap Rule
-    syntax: az networkfabric taprule update --resource-group "example-rg" --resource-name "example-networktaprule" --configuration-type "Inline" --match-configurations "[{matchConfigurationName:config1,sequenceNumber:10,ipAddressType:IPv4,matchConditions:[{encapsulationType:None,portCondition:{portType:SourcePort,layer4Protocol:TCP,ports:[100]},protocolTypes:[TCP],vlanMatchCondition:{vlans:['10'],innerVlans:['11-20']},ipCondition:{type:SourceIP,prefixType:Prefix,ipPrefixValues:['10.10.10.10/20']}}],actions:[{type:Drop,truncate:100,isTimestampEnabled:True,destinationId:'/subscriptions/xxxxx-xxxx-xxxx-xxxx-xxxxx/resourcegroups/example-rg/providers/Microsoft.ManagedNetworkFabric/neighborGroups/example-neighborGroup',matchConfigurationName:match1}]}]" --dynamic-match-configurations "[{ipGroups:[{name:'example-ipGroup1',ipAddressType:IPv4,ipPrefixes:['10.10.10.10/30']}],vlanGroups:[{name:'exmaple-vlanGroup',vlans:['10']}],portGroups:[{name:'example-portGroup1',ports:['100-200']}]}]"
+    syntax: az networkfabric taprule update --resource-group "example-rg" --resource-name "example-networktaprule" --configuration-type "Inline" --match-configurations "[{matchConfigurationName:config1,sequenceNumber:10,ipAddressType:IPv4,matchConditions:[{encapsulationType:None,portCondition:{portType:SourcePort,layer4Protocol:TCP,ports:[100]},protocolTypes:[TCP],vlanMatchCondition:{vlans:['10'],innerVlans:['11-20']},ipCondition:{type:SourceIP,prefixType:Prefix,ipPrefixValues:['10.10.10.10/20']}}],actions:[{type:Drop,truncate:100,isTimestampEnabled:True,destinationId:'/subscriptions/xxxxx-xxxx-xxxx-xxxx-xxxxx/resourcegroups/example-rg/providers/Microsoft.ManagedNetworkFabric/neighborGroups/example-neighborGroup',matchConfigurationName:match1}]}]" --dynamic-match-configurations "[{ipGroups:[{name:'example-ipGroup1',ipAddressType:IPv4,ipPrefixes:['10.10.10.10/30']}],vlanGroups:[{name:'exmaple-vlanGroup',vlans:['10']}],portGroups:[{name:'example-portGroup1',ports:['100-200']}]}]" --tags "{key:value}" --annotation "example-annotation"
   - summary: |-
-      Help text for sub parameters under the specific parent can be viewed by using the shorthand syntax '??'. See https://github.com/Azure/azure-cli/tree/dev/doc/shorthand_syntax.md for more about shorthand syntax.
+      Help text for sub parameters under the specific parent can be viewed by using the shorthand syntax '??'. See https://github.com/Azure/azure-cli/tree/dev/doc/shorthand_syntax.md for more about shorthand syntax
     syntax: az networkfabric taprule update --match-configurations "??"
+  - summary: |-
+      Update a Network Tap Rule with identity selector
+    syntax: az networkfabric taprule update --resource-group "example-rg" --resource-name "example-taprule" --identity-selector "{identityType:SystemAssignedIdentity}"
+  - summary: |-
+      Update a Network Tap Rule with system-assigned and user-assigned identities
+    syntax: az networkfabric taprule update --resource-name "example-networktaprule" --resource-group "example-rg" --system-assigned "true" --user-assigned "/subscriptions/example-subscription-id/resourceGroups/example-rg/providers/Microsoft.ManagedIdentity/userAssignedIdentities/example-identity"
   optionalParameters:
   - name: --acquire-policy-token
     summary: |-
@@ -462,6 +481,11 @@ directCommands:
     summary: |-
       One or more resource IDs (space-delimited). It should be a complete resource ID containing all information of 'Resource Id' arguments. You should provide either --ids or other 'Resource Id' arguments.
     groupName: Resource Id Arguments
+  - name: --is-match-config-updated --is-mc-updated
+    acceptedValues: False, True
+    summary: |-
+      Match configuration update types. If the configuration type is not provided, then both static and dynamic match configurations will be updated.
+    groupName: Properties Arguments
   - name: --match-configurations
     summary: |-
       List of match configurations.  Support shorthand-syntax, json-file and yaml-file. Try "??" to show more.
