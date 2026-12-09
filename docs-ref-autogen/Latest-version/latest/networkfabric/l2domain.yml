@@ -34,7 +34,10 @@ directCommands:
   examples:
   - summary: |-
       Create an L2 Isolation Domain
-    syntax: az networkfabric l2domain create --resource-group "example-rg" --resource-name "example-l2domain" --location "westus3" --nf-id "/subscriptions/xxxxxx-xxxxxx-xxxx-xxxx-xxxxxx/resourceGroups/example-rg/providers/Microsoft.ManagedNetworkFabric/NetworkFabrics/example-fabricName" --vlan-id "501" --mtu "1500"
+    syntax: az networkfabric l2domain create --resource-group "example-rg" --resource-name "example-l2domain" --location "westus3" --nf-id "/subscriptions/xxxxxx-xxxxxx-xxxx-xxxx-xxxxxx/resourceGroups/example-rg/providers/Microsoft.ManagedNetworkFabric/NetworkFabrics/example-fabricName" --vlan-id "501" --mtu "1500" --tags "{key:value}" --annotation "example-annotation" --nni-id "/subscriptions/example-subscription-id/resourceGroups/example-rg/providers/Microsoft.ManagedNetworkFabric/networkFabrics/example-fabric/networkToNetworkInterconnects/example-nni"
+  - summary: |-
+      Create a L2 Isolation Domain with system-assigned and user-assigned identities
+    syntax: az networkfabric l2domain create --resource-name "example-l2domain" --resource-group "example-rg" --location "westus3" --nf-id "/subscriptions/xxxxxx-xxxxxx-xxxx-xxxx-xxxxxx/resourceGroups/example-rg/providers/Microsoft.ManagedNetworkFabric/NetworkFabrics/example-fabricName" --vlan-id "501" --system-assigned "true" --user-assigned "/subscriptions/example-subscription-id/resourceGroups/example-rg/providers/Microsoft.ManagedIdentity/userAssignedIdentities/example-identity"
   requiredParameters:
   - isRequired: true
     name: --network-fabric-id --nf-id
@@ -336,7 +339,10 @@ directCommands:
   examples:
   - summary: |-
       Update the L2 Isolation Domain
-    syntax: az networkfabric l2domain update --resource-group "example-rg" --resource-name "example-l2domain" --mtu "1500"
+    syntax: az networkfabric l2domain update --resource-group "example-rg" --resource-name "example-l2domain" --mtu "1500" --tags "{key:value}" --annotation "example-annotation" --nni-id "/subscriptions/example-subscription-id/resourceGroups/example-rg/providers/Microsoft.ManagedNetworkFabric/networkFabrics/example-fabric/networkToNetworkInterconnects/example-nni"
+  - summary: |-
+      Update a L2 Isolation Domain with system-assigned and user-assigned identities
+    syntax: az networkfabric l2domain update --resource-name "example-l2domain" --resource-group "example-rg" --system-assigned "true" --user-assigned "/subscriptions/example-subscription-id/resourceGroups/example-rg/providers/Microsoft.ManagedIdentity/userAssignedIdentities/example-identity"
   optionalParameters:
   - name: --acquire-policy-token
     summary: |-
@@ -428,6 +434,7 @@ directCommands:
   syntax: >-
     az networkfabric l2domain update-admin-state [--acquire-policy-token]
                                                  [--change-reference]
+                                                 [--force {False, True}]
                                                  [--ids]
                                                  [--no-wait {0, 1, f, false, n, no, t, true, y, yes}]
                                                  [--resource-group]
@@ -437,8 +444,11 @@ directCommands:
                                                  [--subscription]
   examples:
   - summary: |-
-      Update admin state of L2 Isolation Domain
-    syntax: az networkfabric l2domain update-admin-state --resource-group "example-rg" --resource-name "example-l2domain" --state "Enable"
+      Updates the Administrative state of the L2 Isolation Domain
+    syntax: az networkfabric l2domain update-admin-state --resource-group "example-rg" --resource-name "example-l2domain" --state "Enable" --force "True"
+  - summary: |-
+      Updates the Administrative state of the L2 Isolation Domain with resource ids parameter
+    syntax: az networkfabric l2domain update-admin-state --resource-group "example-rg" --resource-name "example-l2domain" --resource-ids "[/Subscriptions/example-subscription-id/resourceGroups/example-rg/providers/Microsoft.ManagedNetworkFabric/l2IsolationDomains/example-l2domain-1]" --state "Enable"
   optionalParameters:
   - name: --acquire-policy-token
     summary: |-
@@ -448,6 +458,11 @@ directCommands:
     summary: |-
       The related change reference ID for this resource operation.
     groupName: Global Policy Arguments
+  - name: --force -f
+    acceptedValues: False, True
+    summary: |-
+      Force update of administrative state on the resources. Default value is false.
+    groupName: Body Arguments
   - name: --ids
     summary: |-
       One or more resource IDs (space-delimited). It should be a complete resource ID containing all information of 'Resource Id' arguments. You should provide either --ids or other 'Resource Id' arguments.

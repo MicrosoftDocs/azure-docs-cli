@@ -17,13 +17,12 @@ directCommands:
   sourceType: Extension
   syntax: >-
     az networkfabric bootstrapinterface list --bootstrap-device
-                                             --network-bootstrap-device-name
                                              --resource-group
                                              [--max-items]
                                              [--next-token]
   examples:
   - summary: |-
-      List Bootstrap Interfaces for a Device in a Specified Subscription
+      List the Bootstrap Interfaces by Resource Group and Subscription
     syntax: az networkfabric bootstrapinterface list --subscription "<subscriptionId>" --resource-group "example-rg" --bootstrap-device "example-device"
   - summary: |-
       List the Bootstrap Interfaces by Resource Group
@@ -33,12 +32,6 @@ directCommands:
     name: --bootstrap-device
     summary: |-
       Name of the Network Bootstrap Device.
-  - isRequired: true
-    name: --network-bootstrap-device-name
-    summary: |-
-      Name of the Network Bootstrap Device.
-    isDeprecated: true
-    deprecateInfo: Option '--network-bootstrap-device-name' has been deprecated and will be removed in 10.0.x. Use '--bootstrap-device' instead.
   - isRequired: true
     name: --resource-group -g
     summary: |-
@@ -88,14 +81,13 @@ directCommands:
   syntax: >-
     az networkfabric bootstrapinterface show [--bootstrap-device]
                                              [--ids]
-                                             [--network-bootstrap-device-name]
                                              [--resource-group]
                                              [--resource-name]
                                              [--subscription]
   examples:
   - summary: |-
       Show the Bootstrap Interface resource
-    syntax: az networkfabric bootstrapinterface show --resource-group "example-rg" --network-bootstrap-device-name "example-device" --resource-name "example-interface"
+    syntax: az networkfabric bootstrapinterface show --resource-group "example-rg" --bootstrap-device "example-device" --resource-name "example-interface"
   optionalParameters:
   - name: --bootstrap-device
     summary: |-
@@ -104,12 +96,6 @@ directCommands:
   - name: --ids
     summary: |-
       One or more resource IDs (space-delimited). It should be a complete resource ID containing all information of 'Resource Id' arguments. You should provide either --ids or other 'Resource Id' arguments.
-    groupName: Resource Id Arguments
-  - name: --network-bootstrap-device-name
-    summary: |-
-      Name of the Network Bootstrap Device.
-    isDeprecated: true
-    deprecateInfo: Option '--network-bootstrap-device-name' has been deprecated and will be removed in 10.0.x. Use '--bootstrap-device' instead.
     groupName: Resource Id Arguments
   - name: --resource-group -g
     summary: |-
@@ -155,25 +141,29 @@ directCommands:
   sourceType: Extension
   syntax: >-
     az networkfabric bootstrapinterface update-admin-state [--acquire-policy-token]
-                                                           [--bootstrap-device --network-bootstrap-device-name]
+                                                           [--bootstrap-device]
                                                            [--change-reference]
+                                                           [--force {False, True}]
                                                            [--ids]
-                                                           [--network-bootstrap-interface-name --resource-name]
                                                            [--no-wait {0, 1, f, false, n, no, t, true, y, yes}]
                                                            [--resource-group]
                                                            [--resource-ids]
+                                                           [--resource-name]
                                                            [--state {Disable, Enable, UnderMaintenance}]
                                                            [--subscription]
   examples:
   - summary: |-
-      Update the admin state of the Bootstrap Interface
-    syntax: az networkfabric bootstrapinterface update-admin-state --resource-group "example-rg" --bootstrap-device "example-device" --resource-name "example-interface" --resource-ids "[]" --state "Enable"
+      Updates the Administrative state of the Bootstrap Interface
+    syntax: az networkfabric bootstrapinterface update-admin-state --resource-group "example-rg" --bootstrap-device "example-device" --resource-name "example-interface" --state "Enable" --force "True"
+  - summary: |-
+      Updates the Administrative state of the Bootstrap Interface with resource ids parameter
+    syntax: az networkfabric bootstrapinterface update-admin-state --resource-group "example-rg" --bootstrap-device "example-device" --resource-name "example-interface" --resource-ids "[/Subscriptions/example-subscription-id/resourceGroups/example-rg/providers/Microsoft.ManagedNetworkFabric/networkBootstrapDevices/example-device/networkBootstrapInterfaces/example-interface-1]" --state "Enable"
   optionalParameters:
   - name: --acquire-policy-token
     summary: |-
       Acquiring an Azure Policy token automatically for this resource operation.
     groupName: Global Policy Arguments
-  - name: --bootstrap-device --network-bootstrap-device-name
+  - name: --bootstrap-device
     summary: |-
       Name of the Network Bootstrap Device.
     groupName: Resource Id Arguments
@@ -181,13 +171,14 @@ directCommands:
     summary: |-
       The related change reference ID for this resource operation.
     groupName: Global Policy Arguments
+  - name: --force -f
+    acceptedValues: False, True
+    summary: |-
+      Force update of administrative state on the resources. Default value is false.
+    groupName: Body Arguments
   - name: --ids
     summary: |-
       One or more resource IDs (space-delimited). It should be a complete resource ID containing all information of 'Resource Id' arguments. You should provide either --ids or other 'Resource Id' arguments.
-    groupName: Resource Id Arguments
-  - name: --network-bootstrap-interface-name --resource-name
-    summary: |-
-      Name of the Network Bootstrap Interface.
     groupName: Resource Id Arguments
   - name: --no-wait
     acceptedValues: 0, 1, f, false, n, no, t, true, y, yes
@@ -201,6 +192,10 @@ directCommands:
     summary: |-
       Network Fabrics or Network Rack resource Id.  Support shorthand-syntax, json-file and yaml-file. Try "??" to show more.
     groupName: Body Arguments
+  - name: --resource-name
+    summary: |-
+      Name of the Network Bootstrap Interface.
+    groupName: Resource Id Arguments
   - name: --state
     acceptedValues: Disable, Enable, UnderMaintenance
     summary: |-
@@ -250,7 +245,6 @@ directCommands:
                                              [--exists]
                                              [--ids]
                                              [--interval]
-                                             [--network-bootstrap-device-name]
                                              [--resource-group]
                                              [--resource-name]
                                              [--subscription]
@@ -297,12 +291,6 @@ directCommands:
     summary: |-
       Polling interval in seconds.
     groupName: Wait Condition Arguments
-  - name: --network-bootstrap-device-name
-    summary: |-
-      Name of the Network Bootstrap Device.
-    isDeprecated: true
-    deprecateInfo: Option '--network-bootstrap-device-name' has been deprecated and will be removed in 10.0.x. Use '--bootstrap-device' instead.
-    groupName: Resource Id Arguments
   - name: --resource-group -g
     summary: |-
       Name of resource group. You can configure the default group using `az configure --defaults group=<name>`.

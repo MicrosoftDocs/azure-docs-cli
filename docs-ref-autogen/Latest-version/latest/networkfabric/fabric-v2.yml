@@ -1,0 +1,563 @@
+### YamlMime:AzureCLIGroup
+uid: az_networkfabric_fabric-v2
+name: az networkfabric fabric-v2
+extensionInformation: |-
+  > [!NOTE]
+  > This reference is part of the **managednetworkfabric** extension for the Azure CLI (version 2.75.0 or higher). The extension will automatically install the first time you run an **az networkfabric fabric-v2** command. [Learn more](https://learn.microsoft.com/cli/azure/azure-cli-extensions-overview) about extensions.
+summary: |-
+  Manage Fabric.
+status: GA
+sourceType: Extension
+directCommands:
+- uid: az_networkfabric_fabric-v2_create
+  name: az networkfabric fabric-v2 create
+  summary: |-
+    Create a Fabric.
+  status: GA
+  sourceType: Extension
+  syntax: >-
+    az networkfabric fabric-v2 create --kind {ControllerManaged, PlatformManaged, UserManaged}
+                                      --resource-group
+                                      --resource-name
+                                      [--acquire-policy-token]
+                                      [--change-reference]
+                                      [--cl-id --custom-location-id]
+                                      [--cm-config --cmc --controller-managed-config]
+                                      [--desc --description]
+                                      [--fabric-sku]
+                                      [--infra --infrastructure]
+                                      [--location]
+                                      [--mi-system-assigned --system-assigned]
+                                      [--mi-user-assigned --user-assigned]
+                                      [--no-wait {0, 1, f, false, n, no, t, true, y, yes}]
+                                      [--tags]
+                                      [--tenant]
+  examples:
+  - summary: |-
+      Create a Fabric resource
+    syntax: az networkfabric fabric-v2 create --resource-group "example-rg" --resource-name "controller-fabric" --location "eastus" --kind "ControllerManaged" --fabric-sku "2-rack-ha" --custom-location-id "/subscriptions/1234ABCD-0A1B-1234-5678-123456ABCDEF/resourceGroups/example-rg/providers/Microsoft.ExtendedLocation/customLocations/example-cl" --controller-managed-config "{controller-kind:CiscoACI,endpoints:[{url:'https://apic.example.com',role:primary}],credential-secret-ref:{name:apic-credentials},cisco-aci-config:{physical-domain-name:AzureLocal-PhysDom,aaep-name:AzureLocal-AAEP,vlan-pool:{name:AzureLocal-VlanPool,range-start:100,range-end:200},tenant:AzureLocal,app-profile:AzureLocal-AP},hydration:Enabled}" --tags "{key:value}" --desc "example-description"
+  - summary: |-
+      Create a Fabric with system-assigned and user-assigned identities
+    syntax: az networkfabric fabric-v2 create --resource-name "controller-fabric" --resource-group "example-rg" --kind "ControllerManaged" --location "eastus" --system-assigned "true" --user-assigned "/subscriptions/example-subscription-id/resourceGroups/example-rg/providers/Microsoft.ManagedIdentity/userAssignedIdentities/example-identity"
+  requiredParameters:
+  - isRequired: true
+    name: --kind
+    acceptedValues: ControllerManaged, PlatformManaged, UserManaged
+    summary: |-
+      Fabric kind: which party drives the switches. Set at create time and immutable.
+    groupName: Body Arguments
+  - isRequired: true
+    name: --resource-group -g
+    summary: |-
+      Name of resource group. You can configure the default group using `az configure --defaults group=<name>`.
+  - isRequired: true
+    name: --resource-name
+    summary: |-
+      Name of the Fabric.
+  optionalParameters:
+  - name: --acquire-policy-token
+    summary: |-
+      Acquiring an Azure Policy token automatically for this resource operation.
+    groupName: Global Policy Arguments
+  - name: --change-reference
+    summary: |-
+      The related change reference ID for this resource operation.
+    groupName: Global Policy Arguments
+  - name: --cl-id --custom-location-id
+    summary: |-
+      ARM resource ID of the custom location where controller-managed child resources are projected.
+    groupName: Properties Arguments
+  - name: --cm-config --cmc --controller-managed-config
+    summary: |-
+      SDN-controller connection configuration. Required when kind is controllerManaged; must be omitted otherwise.  Support shorthand-syntax, json-file and yaml-file. Try "??" to show more.
+    groupName: Properties Arguments
+  - name: --desc --description
+    summary: |-
+      Free-text description. Max 1024 characters.
+    groupName: Properties Arguments
+  - name: --fabric-sku
+    summary: |-
+      Predefined topology identifier.
+    groupName: Properties Arguments
+  - name: --infra --infrastructure
+    summary: |-
+      Infrastructure configuration: networks, proxy, DNS, and NTP.  Support shorthand-syntax, json-file and yaml-file. Try "??" to show more.
+    groupName: Properties Arguments
+  - name: --location -l
+    summary: |-
+      The geo-location where the resource lives  When not specified, the location of the resource group will be used.
+    groupName: Body Arguments
+  - name: --mi-system-assigned --system-assigned
+    summary: |-
+      Set the system managed identity.
+    groupName: Identity Arguments
+  - name: --mi-user-assigned --user-assigned
+    summary: |-
+      Set the user managed identities.  Support shorthand-syntax, json-file and yaml-file. Try "??" to show more.
+    groupName: Identity Arguments
+  - name: --no-wait
+    acceptedValues: 0, 1, f, false, n, no, t, true, y, yes
+    summary: |-
+      Do not wait for the long-running operation to finish.
+  - name: --tags
+    summary: |-
+      Resource tags.  Support shorthand-syntax, json-file and yaml-file. Try "??" to show more.
+    groupName: Body Arguments
+  - name: --tenant
+    summary: |-
+      Tenant/workload configuration: proxy network and proxy endpoint.  Support shorthand-syntax, json-file and yaml-file. Try "??" to show more.
+    groupName: Properties Arguments
+  globalParameters:
+  - name: --debug
+    defaultValue: "False"
+    summary: |-
+      Increase logging verbosity to show all debug logs.
+  - name: --help -h
+    summary: |-
+      Show this help message and exit.
+  - name: --only-show-errors
+    defaultValue: "False"
+    summary: |-
+      Only show errors, suppressing warnings.
+  - name: --output -o
+    defaultValue: json
+    acceptedValues: json, jsonc, none, table, tsv, yaml, yamlc
+    summary: |-
+      Output format.
+  - name: --query
+    summary: |-
+      JMESPath query string. See http://jmespath.org/ for more information and examples.
+  - name: --subscription
+    summary: |-
+      Name or ID of subscription. You can configure the default subscription using `az account set -s NAME_OR_ID`.
+  - name: --verbose
+    defaultValue: "False"
+    summary: |-
+      Increase logging verbosity. Use --debug for full debug logs.
+- uid: az_networkfabric_fabric-v2_delete
+  name: az networkfabric fabric-v2 delete
+  summary: |-
+    Delete the specified Fabric.
+  status: GA
+  sourceType: Extension
+  syntax: >-
+    az networkfabric fabric-v2 delete [--acquire-policy-token]
+                                      [--change-reference]
+                                      [--ids]
+                                      [--no-wait {0, 1, f, false, n, no, t, true, y, yes}]
+                                      [--resource-group]
+                                      [--resource-name]
+                                      [--subscription]
+  examples:
+  - summary: |-
+      Delete a Fabric resource
+    syntax: az networkfabric fabric-v2 delete --resource-group "example-rg" --resource-name "example-fabric"
+  optionalParameters:
+  - name: --acquire-policy-token
+    summary: |-
+      Acquiring an Azure Policy token automatically for this resource operation.
+    groupName: Global Policy Arguments
+  - name: --change-reference
+    summary: |-
+      The related change reference ID for this resource operation.
+    groupName: Global Policy Arguments
+  - name: --ids
+    summary: |-
+      One or more resource IDs (space-delimited). It should be a complete resource ID containing all information of 'Resource Id' arguments. You should provide either --ids or other 'Resource Id' arguments.
+    groupName: Resource Id Arguments
+  - name: --no-wait
+    acceptedValues: 0, 1, f, false, n, no, t, true, y, yes
+    summary: |-
+      Do not wait for the long-running operation to finish.
+  - name: --resource-group -g
+    summary: |-
+      Name of resource group. You can configure the default group using `az configure --defaults group=<name>`.
+    groupName: Resource Id Arguments
+  - name: --resource-name
+    summary: |-
+      Name of the Fabric.
+    groupName: Resource Id Arguments
+  - name: --subscription
+    summary: |-
+      Name or ID of subscription. You can configure the default subscription using `az account set -s NAME_OR_ID`.
+    groupName: Resource Id Arguments
+  globalParameters:
+  - name: --debug
+    defaultValue: "False"
+    summary: |-
+      Increase logging verbosity to show all debug logs.
+  - name: --help -h
+    summary: |-
+      Show this help message and exit.
+  - name: --only-show-errors
+    defaultValue: "False"
+    summary: |-
+      Only show errors, suppressing warnings.
+  - name: --output -o
+    defaultValue: json
+    acceptedValues: json, jsonc, none, table, tsv, yaml, yamlc
+    summary: |-
+      Output format.
+  - name: --query
+    summary: |-
+      JMESPath query string. See http://jmespath.org/ for more information and examples.
+  - name: --verbose
+    defaultValue: "False"
+    summary: |-
+      Increase logging verbosity. Use --debug for full debug logs.
+- uid: az_networkfabric_fabric-v2_list
+  name: az networkfabric fabric-v2 list
+  summary: |-
+    List Fabrics by resource group.
+  status: GA
+  sourceType: Extension
+  syntax: >-
+    az networkfabric fabric-v2 list [--max-items]
+                                    [--next-token]
+                                    [--resource-group]
+  examples:
+  - summary: |-
+      List Fabric resources by resource group
+    syntax: az networkfabric fabric-v2 list --resource-group "example-rg"
+  optionalParameters:
+  - name: --max-items
+    summary: |-
+      Total number of items to return in the command's output. If the total number of items available is more than the value specified, a token is provided in the command's output. To resume pagination, provide the token value in `--next-token` argument of a subsequent command.
+    groupName: Pagination Arguments
+  - name: --next-token
+    summary: |-
+      Token to specify where to start paginating. This is the token value from a previously truncated response.
+    groupName: Pagination Arguments
+  - name: --resource-group -g
+    summary: |-
+      Name of resource group. You can configure the default group using `az configure --defaults group=<name>`.
+  globalParameters:
+  - name: --debug
+    defaultValue: "False"
+    summary: |-
+      Increase logging verbosity to show all debug logs.
+  - name: --help -h
+    summary: |-
+      Show this help message and exit.
+  - name: --only-show-errors
+    defaultValue: "False"
+    summary: |-
+      Only show errors, suppressing warnings.
+  - name: --output -o
+    defaultValue: json
+    acceptedValues: json, jsonc, none, table, tsv, yaml, yamlc
+    summary: |-
+      Output format.
+  - name: --query
+    summary: |-
+      JMESPath query string. See http://jmespath.org/ for more information and examples.
+  - name: --subscription
+    summary: |-
+      Name or ID of subscription. You can configure the default subscription using `az account set -s NAME_OR_ID`.
+  - name: --verbose
+    defaultValue: "False"
+    summary: |-
+      Increase logging verbosity. Use --debug for full debug logs.
+- uid: az_networkfabric_fabric-v2_show
+  name: az networkfabric fabric-v2 show
+  summary: |-
+    Get the specified Fabric.
+  status: GA
+  sourceType: Extension
+  syntax: >-
+    az networkfabric fabric-v2 show [--ids]
+                                    [--resource-group]
+                                    [--resource-name]
+                                    [--subscription]
+  examples:
+  - summary: |-
+      Show a Fabric resource
+    syntax: az networkfabric fabric-v2 show --resource-group "example-rg" --resource-name "example-fabric"
+  optionalParameters:
+  - name: --ids
+    summary: |-
+      One or more resource IDs (space-delimited). It should be a complete resource ID containing all information of 'Resource Id' arguments. You should provide either --ids or other 'Resource Id' arguments.
+    groupName: Resource Id Arguments
+  - name: --resource-group -g
+    summary: |-
+      Name of resource group. You can configure the default group using `az configure --defaults group=<name>`.
+    groupName: Resource Id Arguments
+  - name: --resource-name
+    summary: |-
+      Name of the Fabric.
+    groupName: Resource Id Arguments
+  - name: --subscription
+    summary: |-
+      Name or ID of subscription. You can configure the default subscription using `az account set -s NAME_OR_ID`.
+    groupName: Resource Id Arguments
+  globalParameters:
+  - name: --debug
+    defaultValue: "False"
+    summary: |-
+      Increase logging verbosity to show all debug logs.
+  - name: --help -h
+    summary: |-
+      Show this help message and exit.
+  - name: --only-show-errors
+    defaultValue: "False"
+    summary: |-
+      Only show errors, suppressing warnings.
+  - name: --output -o
+    defaultValue: json
+    acceptedValues: json, jsonc, none, table, tsv, yaml, yamlc
+    summary: |-
+      Output format.
+  - name: --query
+    summary: |-
+      JMESPath query string. See http://jmespath.org/ for more information and examples.
+  - name: --verbose
+    defaultValue: "False"
+    summary: |-
+      Increase logging verbosity. Use --debug for full debug logs.
+- uid: az_networkfabric_fabric-v2_update
+  name: az networkfabric fabric-v2 update
+  summary: |-
+    Update a Fabric.
+  status: GA
+  sourceType: Extension
+  syntax: >-
+    az networkfabric fabric-v2 update [--acquire-policy-token]
+                                      [--change-reference]
+                                      [--cl-id --custom-location-id]
+                                      [--cm-config --cmc --controller-managed-config]
+                                      [--desc --description]
+                                      [--ids]
+                                      [--infra --infrastructure]
+                                      [--mi-system-assigned --system-assigned]
+                                      [--mi-user-assigned --user-assigned]
+                                      [--no-wait {0, 1, f, false, n, no, t, true, y, yes}]
+                                      [--resource-group]
+                                      [--resource-name]
+                                      [--subscription]
+                                      [--tags]
+                                      [--tenant]
+  examples:
+  - summary: |-
+      Update a Fabric resource
+    syntax: az networkfabric fabric-v2 update --resource-group "mock-resource-group" --resource-name "fabric-v2-test" --description "Updated Fabric v2 test" --tags environment="updated" --controller-managed-config "{controllerKind:AristaCloudVision,credentialSecretRef:{name:fabric-secret},endpoints:[{role:primary,url:'https://'}],hydration:Enabled}" --custom-location-id "/subscriptions/<subscription-id>/resourceGroups/mock-resource-group/providers/Microsoft.ExtendedLocation/customLocations/fabric-v2-test" --infrastructure "{dnsServers:['10.0.0.10'],networks:[{name:management,purpose:management,useDhcp:True,vlanId:100}],ntpServers:['10.0.0.11'],proxyConfigs:[{httpProxy:'http://proxy.example.com',httpsProxy:'https://proxy.example.com',noProxy:['localhost'],purpose:platformProxy}]}" --tenant "{network:{name:tenant,ipv4Subnet:'10.1.0.0/24',ipv4Gateway:'10.1.0.1',ipv4StartAddr:'10.1.0.10',ipv4EndAddr:'10.1.0.20',ipv4Mtu:1500,vlanId:200},proxyConfig:{httpProxy:'http://proxy.example.com',httpsProxy:'https://proxy.example.com',noProxy:['localhost']}}" --tags environment="updated"
+  - summary: |-
+      Update a Fabric with system-assigned and user-assigned identities
+    syntax: az networkfabric fabric-v2 update --resource-name "fabric-v2-test" --resource-group "mock-resource-group" --system-assigned "true" --user-assigned "/subscriptions/example-subscription-id/resourceGroups/example-rg/providers/Microsoft.ManagedIdentity/userAssignedIdentities/example-identity"
+  optionalParameters:
+  - name: --acquire-policy-token
+    summary: |-
+      Acquiring an Azure Policy token automatically for this resource operation.
+    groupName: Global Policy Arguments
+  - name: --change-reference
+    summary: |-
+      The related change reference ID for this resource operation.
+    groupName: Global Policy Arguments
+  - name: --cl-id --custom-location-id
+    summary: |-
+      ARM resource ID of the custom location where controller-managed child resources are projected.
+    groupName: Properties Arguments
+  - name: --cm-config --cmc --controller-managed-config
+    summary: |-
+      SDN-controller connection configuration. Required when kind is controllerManaged; must be omitted otherwise.  Support shorthand-syntax, json-file and yaml-file. Try "??" to show more.
+    groupName: Properties Arguments
+  - name: --desc --description
+    summary: |-
+      Free-text description. Max 1024 characters.
+    groupName: Properties Arguments
+  - name: --ids
+    summary: |-
+      One or more resource IDs (space-delimited). It should be a complete resource ID containing all information of 'Resource Id' arguments. You should provide either --ids or other 'Resource Id' arguments.
+    groupName: Resource Id Arguments
+  - name: --infra --infrastructure
+    summary: |-
+      Infrastructure configuration: networks, proxy, DNS, and NTP.  Support shorthand-syntax, json-file and yaml-file. Try "??" to show more.
+    groupName: Properties Arguments
+  - name: --mi-system-assigned --system-assigned
+    summary: |-
+      Set the system managed identity.
+    groupName: Identity Arguments
+  - name: --mi-user-assigned --user-assigned
+    summary: |-
+      Set the user managed identities.  Support shorthand-syntax, json-file and yaml-file. Try "??" to show more.
+    groupName: Identity Arguments
+  - name: --no-wait
+    acceptedValues: 0, 1, f, false, n, no, t, true, y, yes
+    summary: |-
+      Do not wait for the long-running operation to finish.
+  - name: --resource-group -g
+    summary: |-
+      Name of resource group. You can configure the default group using `az configure --defaults group=<name>`.
+    groupName: Resource Id Arguments
+  - name: --resource-name
+    summary: |-
+      Name of the Fabric.
+    groupName: Resource Id Arguments
+  - name: --subscription
+    summary: |-
+      Name or ID of subscription. You can configure the default subscription using `az account set -s NAME_OR_ID`.
+    groupName: Resource Id Arguments
+  - name: --tags
+    summary: |-
+      Resource tags.  Support shorthand-syntax, json-file and yaml-file. Try "??" to show more.
+    groupName: Body Arguments
+  - name: --tenant
+    summary: |-
+      Tenant/workload configuration.  Support shorthand-syntax, json-file and yaml-file. Try "??" to show more.
+    groupName: Properties Arguments
+  globalParameters:
+  - name: --debug
+    defaultValue: "False"
+    summary: |-
+      Increase logging verbosity to show all debug logs.
+  - name: --help -h
+    summary: |-
+      Show this help message and exit.
+  - name: --only-show-errors
+    defaultValue: "False"
+    summary: |-
+      Only show errors, suppressing warnings.
+  - name: --output -o
+    defaultValue: json
+    acceptedValues: json, jsonc, none, table, tsv, yaml, yamlc
+    summary: |-
+      Output format.
+  - name: --query
+    summary: |-
+      JMESPath query string. See http://jmespath.org/ for more information and examples.
+  - name: --verbose
+    defaultValue: "False"
+    summary: |-
+      Increase logging verbosity. Use --debug for full debug logs.
+- uid: az_networkfabric_fabric-v2_wait
+  name: az networkfabric fabric-v2 wait
+  summary: |-
+    Place the CLI in a waiting state until a condition is met.
+  status: GA
+  sourceType: Extension
+  syntax: >-
+    az networkfabric fabric-v2 wait [--acquire-policy-token]
+                                    [--change-reference]
+                                    [--created]
+                                    [--custom]
+                                    [--deleted]
+                                    [--exists]
+                                    [--ids]
+                                    [--interval]
+                                    [--resource-group]
+                                    [--resource-name]
+                                    [--subscription]
+                                    [--timeout]
+                                    [--updated]
+  optionalParameters:
+  - name: --acquire-policy-token
+    summary: |-
+      Acquiring an Azure Policy token automatically for this resource operation.
+    groupName: Global Policy Arguments
+  - name: --change-reference
+    summary: |-
+      The related change reference ID for this resource operation.
+    groupName: Global Policy Arguments
+  - name: --created
+    defaultValue: "False"
+    summary: |-
+      Wait until created with 'provisioningState' at 'Succeeded'.
+    groupName: Wait Condition Arguments
+  - name: --custom
+    summary: |-
+      Wait until the condition satisfies a custom JMESPath query. E.g. provisioningState!='InProgress', instanceView.statuses[?code=='PowerState/running'].
+    groupName: Wait Condition Arguments
+  - name: --deleted
+    defaultValue: "False"
+    summary: |-
+      Wait until deleted.
+    groupName: Wait Condition Arguments
+  - name: --exists
+    defaultValue: "False"
+    summary: |-
+      Wait until the resource exists.
+    groupName: Wait Condition Arguments
+  - name: --ids
+    summary: |-
+      One or more resource IDs (space-delimited). It should be a complete resource ID containing all information of 'Resource Id' arguments. You should provide either --ids or other 'Resource Id' arguments.
+    groupName: Resource Id Arguments
+  - name: --interval
+    defaultValue: "30"
+    summary: |-
+      Polling interval in seconds.
+    groupName: Wait Condition Arguments
+  - name: --resource-group -g
+    summary: |-
+      Name of resource group. You can configure the default group using `az configure --defaults group=<name>`.
+    groupName: Resource Id Arguments
+  - name: --resource-name
+    summary: |-
+      Name of the Fabric.
+    groupName: Resource Id Arguments
+  - name: --subscription
+    summary: |-
+      Name or ID of subscription. You can configure the default subscription using `az account set -s NAME_OR_ID`.
+    groupName: Resource Id Arguments
+  - name: --timeout
+    defaultValue: "3600"
+    summary: |-
+      Maximum wait in seconds.
+    groupName: Wait Condition Arguments
+  - name: --updated
+    defaultValue: "False"
+    summary: |-
+      Wait until updated with provisioningState at 'Succeeded'.
+    groupName: Wait Condition Arguments
+  globalParameters:
+  - name: --debug
+    defaultValue: "False"
+    summary: |-
+      Increase logging verbosity to show all debug logs.
+  - name: --help -h
+    summary: |-
+      Show this help message and exit.
+  - name: --only-show-errors
+    defaultValue: "False"
+    summary: |-
+      Only show errors, suppressing warnings.
+  - name: --output -o
+    defaultValue: json
+    acceptedValues: json, jsonc, none, table, tsv, yaml, yamlc
+    summary: |-
+      Output format.
+  - name: --query
+    summary: |-
+      JMESPath query string. See http://jmespath.org/ for more information and examples.
+  - name: --verbose
+    defaultValue: "False"
+    summary: |-
+      Increase logging verbosity. Use --debug for full debug logs.
+commands:
+- az_networkfabric_fabric-v2_create
+- az_networkfabric_fabric-v2_delete
+- az_networkfabric_fabric-v2_list
+- az_networkfabric_fabric-v2_show
+- az_networkfabric_fabric-v2_update
+- az_networkfabric_fabric-v2_vlan
+- az_networkfabric_fabric-v2_vlan_create
+- az_networkfabric_fabric-v2_vlan_delete
+- az_networkfabric_fabric-v2_vlan_list
+- az_networkfabric_fabric-v2_vlan_show
+- az_networkfabric_fabric-v2_vlan_update
+- az_networkfabric_fabric-v2_vlan_wait
+- az_networkfabric_fabric-v2_vrf
+- az_networkfabric_fabric-v2_vrf_create
+- az_networkfabric_fabric-v2_vrf_delete
+- az_networkfabric_fabric-v2_vrf_list
+- az_networkfabric_fabric-v2_vrf_network
+- az_networkfabric_fabric-v2_vrf_network_create
+- az_networkfabric_fabric-v2_vrf_network_delete
+- az_networkfabric_fabric-v2_vrf_network_list
+- az_networkfabric_fabric-v2_vrf_network_show
+- az_networkfabric_fabric-v2_vrf_network_update
+- az_networkfabric_fabric-v2_vrf_network_wait
+- az_networkfabric_fabric-v2_vrf_show
+- az_networkfabric_fabric-v2_vrf_update
+- az_networkfabric_fabric-v2_vrf_wait
+- az_networkfabric_fabric-v2_wait
+metadata:
+  description: Manage Fabric.

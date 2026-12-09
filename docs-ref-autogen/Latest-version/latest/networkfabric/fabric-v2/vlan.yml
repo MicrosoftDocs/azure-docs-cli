@@ -1,85 +1,91 @@
 ### YamlMime:AzureCLIGroup
-uid: az_afd_auth-policy
-name: az afd auth-policy
+uid: az_networkfabric_fabric-v2_vlan
+name: az networkfabric fabric-v2 vlan
 extensionInformation: |-
   > [!NOTE]
-  > This reference is part of the **cdn** extension for the Azure CLI (version 2.85.0 or higher). The extension will automatically install the first time you run an **az afd auth-policy** command. [Learn more](https://learn.microsoft.com/cli/azure/azure-cli-extensions-overview) about extensions.
+  > This reference is part of the **managednetworkfabric** extension for the Azure CLI (version 2.75.0 or higher). The extension will automatically install the first time you run an **az networkfabric fabric-v2 vlan** command. [Learn more](https://learn.microsoft.com/cli/azure/azure-cli-extensions-overview) about extensions.
 summary: |-
-  Manage authentication policies within an Azure Front Door profile.
-status: Preview
-isPreview: true
-previewOrExperimentalInfo: 'This command group is in preview and under development. Reference and support levels: https://aka.ms/CLI_refstatus'
+  Manage Vlan.
+status: GA
 sourceType: Extension
 directCommands:
-- uid: az_afd_auth-policy_create
-  name: az afd auth-policy create
+- uid: az_networkfabric_fabric-v2_vlan_create
+  name: az networkfabric fabric-v2 vlan create
   summary: |-
-    Create an authorization policy within the specified profile.
-  status: Preview
-  isPreview: true
-  previewOrExperimentalInfo: "Command group 'az afd auth-policy' is in preview and under development. Reference and support levels: https://aka.ms/CLI_refstatus"
+    Create a Vlan.
+  status: GA
   sourceType: Extension
   syntax: >-
-    az afd auth-policy create --auth-policy-name --name
-                              --profile-name
-                              --resource-group
-                              [--acquire-policy-token]
-                              [--action {Block, Log}]
-                              [--associations]
-                              [--auth-configs]
-                              [--change-reference]
-                              [--forward-token --forward-token-to-origin {0, 1, f, false, n, no, t, true, y, yes}]
-                              [--no-wait {0, 1, f, false, n, no, t, true, y, yes}]
+    az networkfabric fabric-v2 vlan create --fabric-v2 --fabric-v2-name
+                                           --resource-group
+                                           --resource-name
+                                           --vlan-id
+                                           [--acquire-policy-token]
+                                           [--change-reference]
+                                           [--desc --description]
+                                           [--location]
+                                           [--management-policy --mgt-policy {Manage, Observe}]
+                                           [--mtu]
+                                           [--no-wait {0, 1, f, false, n, no, t, true, y, yes}]
+                                           [--tags]
   examples:
   - summary: |-
-      AuthPolicies_Create
-    syntax: az afd auth-policy create --resource-group RG --profile-name profile1 --auth-policy-name authPolicy1 --action Block --forward-token-to-origin True --associations "{domains:[{id:/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/RG/providers/Microsoft.Cdn/profiles/profile1/customDomains/domain1}],is-profile-level:False,routes:[{id:/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/RG/providers/Microsoft.Cdn/profiles/profile1/afdEndpoints/endpoint1/routes/route1}]}" --auth-configs "[{entra-id:{audiences:[11111111-1111-1111-1111-111111111111],auth-location:Header,auth-location-selector:Authorization,issuer:'https://login.microsoftonline.com/00000000-0000-0000-0000-000000000000/v2.0'}}]"
+      Create a VLAN resource
+    syntax: az networkfabric fabric-v2 vlan create --resource-group "example-rg" --fabric-v2-name "example-fabric" --resource-name "example-vlan" --vlan-id "100" --mtu "9000" --management-policy "Manage" --location "eastus" --tags environment="updated" --desc "example-description"
   requiredParameters:
   - isRequired: true
-    name: --auth-policy-name --name -n
+    name: --fabric-v2 --fabric-v2-name
     summary: |-
-      Name of the authorization policy under the profile.
-  - isRequired: true
-    name: --profile-name
-    summary: |-
-      Name of the Azure Front Door Standard or Azure Front Door Premium or CDN profile which is unique within the resource group.
+      Name of the Fabric.
   - isRequired: true
     name: --resource-group -g
     summary: |-
       Name of resource group. You can configure the default group using `az configure --defaults group=<name>`.
+  - isRequired: true
+    name: --resource-name
+    summary: |-
+      Name of the Vlan.
+  - isRequired: true
+    name: --vlan-id
+    summary: |-
+      IEEE 802.1Q VLAN identifier (1-4094). Immutable after creation.
+    groupName: Properties Arguments
   optionalParameters:
   - name: --acquire-policy-token
     summary: |-
       Acquiring an Azure Policy token automatically for this resource operation.
     groupName: Global Policy Arguments
-  - name: --action
-    defaultValue: Block
-    acceptedValues: Block, Log
-    summary: |-
-      Action to apply when authorization fails.
-    groupName: Properties Arguments
-  - name: --associations
-    summary: |-
-      Resource associations for the authorization policy.  Support shorthand-syntax, json-file and yaml-file. Try "??" to show more.
-    groupName: Properties Arguments
-  - name: --auth-configs
-    summary: |-
-      Authorization configurations for the policy.  Support shorthand-syntax, json-file and yaml-file. Try "??" to show more.
-    groupName: Properties Arguments
   - name: --change-reference
     summary: |-
       The related change reference ID for this resource operation.
     groupName: Global Policy Arguments
-  - name: --forward-token --forward-token-to-origin
-    defaultValue: "True"
-    acceptedValues: 0, 1, f, false, n, no, t, true, y, yes
+  - name: --desc --description
     summary: |-
-      Whether to forward the authentication token to the origin. Defaults to true.
+      Free-text description. Max 1024 characters.
+    groupName: Properties Arguments
+  - name: --location -l
+    summary: |-
+      The geo-location where the resource lives  When not specified, the location of the resource group will be used.
+    groupName: Resource Arguments
+  - name: --management-policy --mgt-policy
+    defaultValue: Observe
+    acceptedValues: Manage, Observe
+    summary: |-
+      Operator management policy; defaults to Observe. Manage lets the operator configure the VLAN on devices; Observe reports state only.
+    groupName: Properties Arguments
+  - name: --mtu
+    defaultValue: "1500"
+    summary: |-
+      Maximum transmission unit in bytes (1500-9000). Defaults to 1500.
     groupName: Properties Arguments
   - name: --no-wait
     acceptedValues: 0, 1, f, false, n, no, t, true, y, yes
     summary: |-
       Do not wait for the long-running operation to finish.
+  - name: --tags
+    summary: |-
+      Resource tags.  Support shorthand-syntax, json-file and yaml-file. Try "??" to show more.
+    groupName: Resource Arguments
   globalParameters:
   - name: --debug
     defaultValue: "False"
@@ -107,41 +113,38 @@ directCommands:
     defaultValue: "False"
     summary: |-
       Increase logging verbosity. Use --debug for full debug logs.
-- uid: az_afd_auth-policy_delete
-  name: az afd auth-policy delete
+- uid: az_networkfabric_fabric-v2_vlan_delete
+  name: az networkfabric fabric-v2 vlan delete
   summary: |-
-    Delete an existing authorization policy within a profile.
-  status: Preview
-  isPreview: true
-  previewOrExperimentalInfo: "Command group 'az afd auth-policy' is in preview and under development. Reference and support levels: https://aka.ms/CLI_refstatus"
+    Delete the specified Vlan.
+  status: GA
   sourceType: Extension
   syntax: >-
-    az afd auth-policy delete [--acquire-policy-token]
-                              [--auth-policy-name --name]
-                              [--change-reference]
-                              [--ids]
-                              [--no-wait {0, 1, f, false, n, no, t, true, y, yes}]
-                              [--profile-name]
-                              [--resource-group]
-                              [--subscription]
-                              [--yes]
+    az networkfabric fabric-v2 vlan delete [--acquire-policy-token]
+                                           [--change-reference]
+                                           [--fabric-v2 --fabric-v2-name]
+                                           [--ids]
+                                           [--no-wait {0, 1, f, false, n, no, t, true, y, yes}]
+                                           [--resource-group]
+                                           [--resource-name]
+                                           [--subscription]
   examples:
   - summary: |-
-      AuthPolicies_Delete
-    syntax: az afd auth-policy delete --resource-group RG --profile-name profile1 --auth-policy-name authPolicy1
+      Delete a VLAN resource
+    syntax: az networkfabric fabric-v2 vlan delete --resource-group "example-rg" --fabric-v2-name "example-fabric" --resource-name "example-vlan"
   optionalParameters:
   - name: --acquire-policy-token
     summary: |-
       Acquiring an Azure Policy token automatically for this resource operation.
     groupName: Global Policy Arguments
-  - name: --auth-policy-name --name -n
-    summary: |-
-      Name of the authorization policy under the profile.
-    groupName: Resource Id Arguments
   - name: --change-reference
     summary: |-
       The related change reference ID for this resource operation.
     groupName: Global Policy Arguments
+  - name: --fabric-v2 --fabric-v2-name
+    summary: |-
+      Name of the Fabric.
+    groupName: Resource Id Arguments
   - name: --ids
     summary: |-
       One or more resource IDs (space-delimited). It should be a complete resource ID containing all information of 'Resource Id' arguments. You should provide either --ids or other 'Resource Id' arguments.
@@ -150,22 +153,18 @@ directCommands:
     acceptedValues: 0, 1, f, false, n, no, t, true, y, yes
     summary: |-
       Do not wait for the long-running operation to finish.
-  - name: --profile-name
-    summary: |-
-      Name of the Azure Front Door Standard or Azure Front Door Premium or CDN profile which is unique within the resource group.
-    groupName: Resource Id Arguments
   - name: --resource-group -g
     summary: |-
       Name of resource group. You can configure the default group using `az configure --defaults group=<name>`.
+    groupName: Resource Id Arguments
+  - name: --resource-name
+    summary: |-
+      Name of the Vlan.
     groupName: Resource Id Arguments
   - name: --subscription
     summary: |-
       Name or ID of subscription. You can configure the default subscription using `az account set -s NAME_OR_ID`.
     groupName: Resource Id Arguments
-  - name: --yes -y
-    defaultValue: "False"
-    summary: |-
-      Do not prompt for confirmation.
   globalParameters:
   - name: --debug
     defaultValue: "False"
@@ -190,28 +189,26 @@ directCommands:
     defaultValue: "False"
     summary: |-
       Increase logging verbosity. Use --debug for full debug logs.
-- uid: az_afd_auth-policy_list
-  name: az afd auth-policy list
+- uid: az_networkfabric_fabric-v2_vlan_list
+  name: az networkfabric fabric-v2 vlan list
   summary: |-
-    List authorization policies associated with the profile.
-  status: Preview
-  isPreview: true
-  previewOrExperimentalInfo: "Command group 'az afd auth-policy' is in preview and under development. Reference and support levels: https://aka.ms/CLI_refstatus"
+    List Vlans by Fabric.
+  status: GA
   sourceType: Extension
   syntax: >-
-    az afd auth-policy list --profile-name
-                            --resource-group
-                            [--max-items]
-                            [--next-token]
+    az networkfabric fabric-v2 vlan list --fabric-v2 --fabric-v2-name
+                                         --resource-group
+                                         [--max-items]
+                                         [--next-token]
   examples:
   - summary: |-
-      AuthPolicies_ListByProfile
-    syntax: az afd auth-policy list --resource-group RG --profile-name profile1
+      List VLAN resources by Fabric
+    syntax: az networkfabric fabric-v2 vlan list --resource-group "example-rg" --fabric-v2-name "example-fabric"
   requiredParameters:
   - isRequired: true
-    name: --profile-name
+    name: --fabric-v2 --fabric-v2-name
     summary: |-
-      Name of the Azure Front Door Standard or Azure Front Door Premium or CDN profile which is unique within the resource group.
+      Name of the Fabric.
   - isRequired: true
     name: --resource-group -g
     summary: |-
@@ -252,40 +249,38 @@ directCommands:
     defaultValue: "False"
     summary: |-
       Increase logging verbosity. Use --debug for full debug logs.
-- uid: az_afd_auth-policy_show
-  name: az afd auth-policy show
+- uid: az_networkfabric_fabric-v2_vlan_show
+  name: az networkfabric fabric-v2 vlan show
   summary: |-
-    Get an existing authorization policy within a profile.
-  status: Preview
-  isPreview: true
-  previewOrExperimentalInfo: "Command group 'az afd auth-policy' is in preview and under development. Reference and support levels: https://aka.ms/CLI_refstatus"
+    Get the specified Vlan.
+  status: GA
   sourceType: Extension
   syntax: >-
-    az afd auth-policy show [--auth-policy-name --name]
-                            [--ids]
-                            [--profile-name]
-                            [--resource-group]
-                            [--subscription]
+    az networkfabric fabric-v2 vlan show [--fabric-v2 --fabric-v2-name]
+                                         [--ids]
+                                         [--resource-group]
+                                         [--resource-name]
+                                         [--subscription]
   examples:
   - summary: |-
-      AuthPolicies_Get
-    syntax: az afd auth-policy show --resource-group RG --profile-name profile1 --auth-policy-name authPolicy1
+      Show a VLAN resource
+    syntax: az networkfabric fabric-v2 vlan show --resource-group "example-rg" --fabric-v2-name "example-fabric" --resource-name "example-vlan"
   optionalParameters:
-  - name: --auth-policy-name --name -n
+  - name: --fabric-v2 --fabric-v2-name
     summary: |-
-      Name of the authorization policy under the profile.
+      Name of the Fabric.
     groupName: Resource Id Arguments
   - name: --ids
     summary: |-
       One or more resource IDs (space-delimited). It should be a complete resource ID containing all information of 'Resource Id' arguments. You should provide either --ids or other 'Resource Id' arguments.
     groupName: Resource Id Arguments
-  - name: --profile-name
-    summary: |-
-      Name of the Azure Front Door Standard or Azure Front Door Premium or CDN profile which is unique within the resource group.
-    groupName: Resource Id Arguments
   - name: --resource-group -g
     summary: |-
       Name of resource group. You can configure the default group using `az configure --defaults group=<name>`.
+    groupName: Resource Id Arguments
+  - name: --resource-name
+    summary: |-
+      Name of the Vlan.
     groupName: Resource Id Arguments
   - name: --subscription
     summary: |-
@@ -315,103 +310,79 @@ directCommands:
     defaultValue: "False"
     summary: |-
       Increase logging verbosity. Use --debug for full debug logs.
-- uid: az_afd_auth-policy_update
-  name: az afd auth-policy update
+- uid: az_networkfabric_fabric-v2_vlan_update
+  name: az networkfabric fabric-v2 vlan update
   summary: |-
-    Update an authorization policy within the specified profile.
-  status: Preview
-  isPreview: true
-  previewOrExperimentalInfo: "Command group 'az afd auth-policy' is in preview and under development. Reference and support levels: https://aka.ms/CLI_refstatus"
+    Update a Vlan.
+  status: GA
   sourceType: Extension
   syntax: >-
-    az afd auth-policy update [--acquire-policy-token]
-                              [--action {Block, Log}]
-                              [--add]
-                              [--associations]
-                              [--auth-configs]
-                              [--auth-policy-name --name]
-                              [--change-reference]
-                              [--force-string {0, 1, f, false, n, no, t, true, y, yes}]
-                              [--forward-token --forward-token-to-origin {0, 1, f, false, n, no, t, true, y, yes}]
-                              [--ids]
-                              [--no-wait {0, 1, f, false, n, no, t, true, y, yes}]
-                              [--profile-name]
-                              [--remove]
-                              [--resource-group]
-                              [--set]
-                              [--subscription]
+    az networkfabric fabric-v2 vlan update [--acquire-policy-token]
+                                           [--change-reference]
+                                           [--desc --description]
+                                           [--fabric-v2 --fabric-v2-name]
+                                           [--ids]
+                                           [--management-policy --mgt-policy {Manage, Observe}]
+                                           [--mtu]
+                                           [--no-wait {0, 1, f, false, n, no, t, true, y, yes}]
+                                           [--resource-group]
+                                           [--resource-name]
+                                           [--subscription]
+                                           [--tags]
   examples:
   - summary: |-
-      AuthPolicies_Create
-    syntax: az afd auth-policy update --resource-group RG --profile-name profile1 --auth-policy-name authPolicy1 --action Block --forward-token-to-origin True --associations "{domains:[{id:/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/RG/providers/Microsoft.Cdn/profiles/profile1/customDomains/domain1}],is-profile-level:False,routes:[{id:/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/RG/providers/Microsoft.Cdn/profiles/profile1/afdEndpoints/endpoint1/routes/route1}]}" --auth-configs "[{entra-id:{audiences:[11111111-1111-1111-1111-111111111111],auth-location:Header,auth-location-selector:Authorization,issuer:'https://login.microsoftonline.com/00000000-0000-0000-0000-000000000000/v2.0'}}]"
+      Update a VLAN resource
+    syntax: az networkfabric fabric-v2 vlan update --resource-group "mock-resource-group" --fabric-v2 "fabric-v2-test" --resource-name "fabric-v2-vlan-test" --description "Updated VLAN test" --management-policy "Allow" --mtu "9100" --tags environment="updated"
   optionalParameters:
   - name: --acquire-policy-token
     summary: |-
       Acquiring an Azure Policy token automatically for this resource operation.
     groupName: Global Policy Arguments
-  - name: --action
-    acceptedValues: Block, Log
-    summary: |-
-      Action to apply when authorization fails.
-    groupName: Properties Arguments
-  - name: --add
-    summary: |-
-      Add an object to a list of objects by specifying a path and key value pairs.  Example: `--add property.listProperty <key=value, string or JSON string>`.
-    groupName: Generic Update Arguments
-  - name: --associations
-    summary: |-
-      Resource associations for the authorization policy.  Support shorthand-syntax, json-file and yaml-file. Try "??" to show more.
-    groupName: Properties Arguments
-  - name: --auth-configs
-    summary: |-
-      Authorization configurations for the policy.  Support shorthand-syntax, json-file and yaml-file. Try "??" to show more.
-    groupName: Properties Arguments
-  - name: --auth-policy-name --name -n
-    summary: |-
-      Name of the authorization policy under the profile.
-    groupName: Resource Id Arguments
   - name: --change-reference
     summary: |-
       The related change reference ID for this resource operation.
     groupName: Global Policy Arguments
-  - name: --force-string
-    acceptedValues: 0, 1, f, false, n, no, t, true, y, yes
+  - name: --desc --description
     summary: |-
-      When using 'set' or 'add', preserve string literals instead of attempting to convert to JSON.
-    groupName: Generic Update Arguments
-  - name: --forward-token --forward-token-to-origin
-    acceptedValues: 0, 1, f, false, n, no, t, true, y, yes
-    summary: |-
-      Whether to forward the authentication token to the origin. Defaults to true.
+      Free-text description. Max 1024 characters.
     groupName: Properties Arguments
+  - name: --fabric-v2 --fabric-v2-name
+    summary: |-
+      Name of the Fabric.
+    groupName: Resource Id Arguments
   - name: --ids
     summary: |-
       One or more resource IDs (space-delimited). It should be a complete resource ID containing all information of 'Resource Id' arguments. You should provide either --ids or other 'Resource Id' arguments.
     groupName: Resource Id Arguments
+  - name: --management-policy --mgt-policy
+    acceptedValues: Manage, Observe
+    summary: |-
+      Operator management policy.
+    groupName: Properties Arguments
+  - name: --mtu
+    summary: |-
+      Maximum transmission unit in bytes (1500-9000).
+    groupName: Properties Arguments
   - name: --no-wait
     acceptedValues: 0, 1, f, false, n, no, t, true, y, yes
     summary: |-
       Do not wait for the long-running operation to finish.
-  - name: --profile-name
-    summary: |-
-      Name of the Azure Front Door Standard or Azure Front Door Premium or CDN profile which is unique within the resource group.
-    groupName: Resource Id Arguments
-  - name: --remove
-    summary: |-
-      Remove a property or an element from a list.  Example: `--remove property.list <indexToRemove>` OR `--remove propertyToRemove`.
-    groupName: Generic Update Arguments
   - name: --resource-group -g
     summary: |-
       Name of resource group. You can configure the default group using `az configure --defaults group=<name>`.
     groupName: Resource Id Arguments
-  - name: --set
+  - name: --resource-name
     summary: |-
-      Update an object by specifying a property path and value to set.  Example: `--set property1.property2=<value>`.
-    groupName: Generic Update Arguments
+      Name of the Vlan.
+    groupName: Resource Id Arguments
   - name: --subscription
     summary: |-
       Name or ID of subscription. You can configure the default subscription using `az account set -s NAME_OR_ID`.
     groupName: Resource Id Arguments
+  - name: --tags
+    summary: |-
+      Resource tags.  Support shorthand-syntax, json-file and yaml-file. Try "??" to show more.
+    groupName: Properties Arguments
   globalParameters:
   - name: --debug
     defaultValue: "False"
@@ -436,38 +407,32 @@ directCommands:
     defaultValue: "False"
     summary: |-
       Increase logging verbosity. Use --debug for full debug logs.
-- uid: az_afd_auth-policy_wait
-  name: az afd auth-policy wait
+- uid: az_networkfabric_fabric-v2_vlan_wait
+  name: az networkfabric fabric-v2 vlan wait
   summary: |-
     Place the CLI in a waiting state until a condition is met.
-  status: Preview
-  isPreview: true
-  previewOrExperimentalInfo: "Command group 'az afd auth-policy' is in preview and under development. Reference and support levels: https://aka.ms/CLI_refstatus"
+  status: GA
   sourceType: Extension
   syntax: >-
-    az afd auth-policy wait [--acquire-policy-token]
-                            [--auth-policy-name --name]
-                            [--change-reference]
-                            [--created]
-                            [--custom]
-                            [--deleted]
-                            [--exists]
-                            [--ids]
-                            [--interval]
-                            [--profile-name]
-                            [--resource-group]
-                            [--subscription]
-                            [--timeout]
-                            [--updated]
+    az networkfabric fabric-v2 vlan wait [--acquire-policy-token]
+                                         [--change-reference]
+                                         [--created]
+                                         [--custom]
+                                         [--deleted]
+                                         [--exists]
+                                         [--fabric-v2 --fabric-v2-name]
+                                         [--ids]
+                                         [--interval]
+                                         [--resource-group]
+                                         [--resource-name]
+                                         [--subscription]
+                                         [--timeout]
+                                         [--updated]
   optionalParameters:
   - name: --acquire-policy-token
     summary: |-
       Acquiring an Azure Policy token automatically for this resource operation.
     groupName: Global Policy Arguments
-  - name: --auth-policy-name --name -n
-    summary: |-
-      Name of the authorization policy under the profile.
-    groupName: Resource Id Arguments
   - name: --change-reference
     summary: |-
       The related change reference ID for this resource operation.
@@ -491,6 +456,10 @@ directCommands:
     summary: |-
       Wait until the resource exists.
     groupName: Wait Condition Arguments
+  - name: --fabric-v2 --fabric-v2-name
+    summary: |-
+      Name of the Fabric.
+    groupName: Resource Id Arguments
   - name: --ids
     summary: |-
       One or more resource IDs (space-delimited). It should be a complete resource ID containing all information of 'Resource Id' arguments. You should provide either --ids or other 'Resource Id' arguments.
@@ -500,13 +469,13 @@ directCommands:
     summary: |-
       Polling interval in seconds.
     groupName: Wait Condition Arguments
-  - name: --profile-name
-    summary: |-
-      Name of the Azure Front Door Standard or Azure Front Door Premium or CDN profile which is unique within the resource group.
-    groupName: Resource Id Arguments
   - name: --resource-group -g
     summary: |-
       Name of resource group. You can configure the default group using `az configure --defaults group=<name>`.
+    groupName: Resource Id Arguments
+  - name: --resource-name
+    summary: |-
+      Name of the Vlan.
     groupName: Resource Id Arguments
   - name: --subscription
     summary: |-
@@ -547,11 +516,11 @@ directCommands:
     summary: |-
       Increase logging verbosity. Use --debug for full debug logs.
 commands:
-- az_afd_auth-policy_create
-- az_afd_auth-policy_delete
-- az_afd_auth-policy_list
-- az_afd_auth-policy_show
-- az_afd_auth-policy_update
-- az_afd_auth-policy_wait
+- az_networkfabric_fabric-v2_vlan_create
+- az_networkfabric_fabric-v2_vlan_delete
+- az_networkfabric_fabric-v2_vlan_list
+- az_networkfabric_fabric-v2_vlan_show
+- az_networkfabric_fabric-v2_vlan_update
+- az_networkfabric_fabric-v2_vlan_wait
 metadata:
-  description: Manage authentication policies within an Azure Front Door profile.
+  description: Manage Vlan.

@@ -75,7 +75,6 @@ directCommands:
     az networkfabric device reboot [--acquire-policy-token]
                                    [--change-reference]
                                    [--ids]
-                                   [--network-device-name]
                                    [--no-wait {0, 1, f, false, n, no, t, true, y, yes}]
                                    [--reboot-type {GracefulRebootWithZTP, GracefulRebootWithoutZTP, UngracefulRebootWithZTP, UngracefulRebootWithoutZTP}]
                                    [--resource-group]
@@ -97,12 +96,6 @@ directCommands:
   - name: --ids
     summary: |-
       One or more resource IDs (space-delimited). It should be a complete resource ID containing all information of 'Resource Id' arguments. You should provide either --ids or other 'Resource Id' arguments.
-    groupName: Resource Id Arguments
-  - name: --network-device-name
-    summary: |-
-      Name of the Network Device.
-    isDeprecated: true
-    deprecateInfo: Option '--network-device-name' has been deprecated and will be removed in 10.0.x. Use '--resource-name' instead.
     groupName: Resource Id Arguments
   - name: --no-wait
     acceptedValues: 0, 1, f, false, n, no, t, true, y, yes
@@ -149,26 +142,24 @@ directCommands:
     defaultValue: "False"
     summary: |-
       Increase logging verbosity. Use --debug for full debug logs.
-- uid: az_networkfabric_device_refresh-configuration
-  name: az networkfabric device refresh-configuration
+- uid: az_networkfabric_device_refresh-config
+  name: az networkfabric device refresh-config
   summary: |-
     Refreshes the configuration the Network Device.
-  status: Deprecated
-  isDeprecated: true
-  deprecateInfo: This command has been deprecated and will be removed in 10.0.x. Use 'networkfabric device refresh-config' instead.
+  status: GA
   sourceType: Extension
   syntax: >-
-    az networkfabric device refresh-configuration [--acquire-policy-token]
-                                                  [--change-reference]
-                                                  [--ids]
-                                                  [--network-device-name --resource-name]
-                                                  [--no-wait {0, 1, f, false, n, no, t, true, y, yes}]
-                                                  [--resource-group]
-                                                  [--subscription]
+    az networkfabric device refresh-config [--acquire-policy-token]
+                                           [--change-reference]
+                                           [--ids]
+                                           [--no-wait {0, 1, f, false, n, no, t, true, y, yes}]
+                                           [--resource-group]
+                                           [--resource-name]
+                                           [--subscription]
   examples:
   - summary: |-
       Run refresh configuration on the Network Device
-    syntax: az networkfabric device refresh-configuration --resource-group "example-rg" --resource-name "example-device"
+    syntax: az networkfabric device refresh-config --resource-group "example-rg" --resource-name "example-device"
   optionalParameters:
   - name: --acquire-policy-token
     summary: |-
@@ -182,10 +173,6 @@ directCommands:
     summary: |-
       One or more resource IDs (space-delimited). It should be a complete resource ID containing all information of 'Resource Id' arguments. You should provide either --ids or other 'Resource Id' arguments.
     groupName: Resource Id Arguments
-  - name: --network-device-name --resource-name
-    summary: |-
-      Name of the Network Device.
-    groupName: Resource Id Arguments
   - name: --no-wait
     acceptedValues: 0, 1, f, false, n, no, t, true, y, yes
     summary: |-
@@ -193,6 +180,10 @@ directCommands:
   - name: --resource-group -g
     summary: |-
       Name of resource group. You can configure the default group using `az configure --defaults group=<name>`.
+    groupName: Resource Id Arguments
+  - name: --resource-name
+    summary: |-
+      Name of the Network Device.
     groupName: Resource Id Arguments
   - name: --subscription
     summary: |-
@@ -340,6 +331,95 @@ directCommands:
     summary: |-
       Name or ID of subscription. You can configure the default subscription using `az account set -s NAME_OR_ID`.
     groupName: Resource Id Arguments
+  globalParameters:
+  - name: --debug
+    defaultValue: "False"
+    summary: |-
+      Increase logging verbosity to show all debug logs.
+  - name: --help -h
+    summary: |-
+      Show this help message and exit.
+  - name: --only-show-errors
+    defaultValue: "False"
+    summary: |-
+      Only show errors, suppressing warnings.
+  - name: --output -o
+    defaultValue: json
+    acceptedValues: json, jsonc, none, table, tsv, yaml, yamlc
+    summary: |-
+      Output format.
+  - name: --query
+    summary: |-
+      JMESPath query string. See http://jmespath.org/ for more information and examples.
+  - name: --verbose
+    defaultValue: "False"
+    summary: |-
+      Increase logging verbosity. Use --debug for full debug logs.
+- uid: az_networkfabric_device_run-diagnostic
+  name: az networkfabric device run-diagnostic
+  summary: |-
+    Runs a diagnostics operation on the Network Device.
+  status: GA
+  sourceType: Extension
+  syntax: >-
+    az networkfabric device run-diagnostic --operation-type {CollectRuntimeConfiguration, CollectSupportBundle}
+                                           [--acquire-policy-token]
+                                           [--change-reference]
+                                           [--ids]
+                                           [--no-wait {0, 1, f, false, n, no, t, true, y, yes}]
+                                           [--resource-group]
+                                           [--resource-name]
+                                           [--runtime-config]
+                                           [--subscription]
+                                           [--support-bundle]
+  examples:
+  - summary: |-
+      Run diagnostics on a Network Device
+    syntax: az networkfabric device run-diagnostic --resource-group "example-rg" --resource-name "example-device" --operation-type "CollectSupportBundle" --support-bundle "{support-case-number:2026-07-01T17-00-00}"
+  requiredParameters:
+  - isRequired: true
+    name: --operation-type
+    acceptedValues: CollectRuntimeConfiguration, CollectSupportBundle
+    summary: |-
+      Type of diagnostics operation to be performed on the Network Device.
+    groupName: Body Arguments
+  optionalParameters:
+  - name: --acquire-policy-token
+    summary: |-
+      Acquiring an Azure Policy token automatically for this resource operation.
+    groupName: Global Policy Arguments
+  - name: --change-reference
+    summary: |-
+      The related change reference ID for this resource operation.
+    groupName: Global Policy Arguments
+  - name: --ids
+    summary: |-
+      One or more resource IDs (space-delimited). It should be a complete resource ID containing all information of 'Resource Id' arguments. You should provide either --ids or other 'Resource Id' arguments.
+    groupName: Resource Id Arguments
+  - name: --no-wait
+    acceptedValues: 0, 1, f, false, n, no, t, true, y, yes
+    summary: |-
+      Do not wait for the long-running operation to finish.
+  - name: --resource-group -g
+    summary: |-
+      Name of resource group. You can configure the default group using `az configure --defaults group=<name>`.
+    groupName: Resource Id Arguments
+  - name: --resource-name
+    summary: |-
+      Name of the Network Device.
+    groupName: Resource Id Arguments
+  - name: --runtime-config
+    summary: |-
+      RuntimeConfigurationRequest for the Network Fabric. Required when operationType is RuntimeConfiguration.  Support shorthand-syntax, json-file and yaml-file. Try "??" to show more.
+    groupName: Body Arguments
+  - name: --subscription
+    summary: |-
+      Name or ID of subscription. You can configure the default subscription using `az account set -s NAME_OR_ID`.
+    groupName: Resource Id Arguments
+  - name: --support-bundle
+    summary: |-
+      Support bundle collection request for the Network Device. Required when operationType is CollectSupportBundle.  Support shorthand-syntax, json-file and yaml-file. Try "??" to show more.
+    groupName: Body Arguments
   globalParameters:
   - name: --debug
     defaultValue: "False"
@@ -521,6 +601,108 @@ directCommands:
     defaultValue: "False"
     summary: |-
       Increase logging verbosity. Use --debug for full debug logs.
+- uid: az_networkfabric_device_run-validation
+  name: az networkfabric device run-validation
+  summary: |-
+    Runs validation on the Network Device for the specified operation.
+  status: GA
+  sourceType: Extension
+  syntax: >-
+    az networkfabric device run-validation --validation-type {UpgradePostcheck, UpgradePrecheck, UpgradeStageGate}
+                                           [--acquire-policy-token]
+                                           [--change-reference]
+                                           [--command-config]
+                                           [--ids]
+                                           [--metrics-config]
+                                           [--no-wait {0, 1, f, false, n, no, t, true, y, yes}]
+                                           [--override-checks]
+                                           [--resource-group]
+                                           [--resource-name]
+                                           [--subscription]
+                                           [--target-version]
+  examples:
+  - summary: |-
+      Run validation on a Network Device - Inline commands
+    syntax: az networkfabric device run-validation --resource-name "example-device" --resource-group "example-rg" --validation-type "UpgradePrecheck" --target-version "2.0.0" --command-config '{"inline":{"commands":[{"check-name":"show-version","command":"show version","description":"Verify the device software version"}]}}' --metrics-config "[{bucket-aggregation:Average,check-name:cpu-check,description:'Check CPU utilization',dimension-filters:[{dimension-name:FabricId,value:example-fabric}],expected-value:0,max-allowed-failures:0,metric-name:CpuUtilizationMax,namespace:NfaDeviceMetrics,operator:GreaterThan,per-result-dimension-name:DeviceId,sampling-interval-minutes:15,sampling-type:Max,time-window-minutes:15}]" --override-checks "[{check-name:cpu-check,justification:'Waived for scenario testing'}]"
+  - summary: |-
+      Run validation on a Network Device - File
+    syntax: "az networkfabric device run-validation --resource-name \"example-device\" --resource-group \"example-rg\" --validation-type \"UpgradePrecheck\" --target-version \"2.0.0\" --command-config '{\"file\": {\"commands-url\":\"https://example.blob.core.windows.net/commands/upgrade-precheck.json\"}}' --metrics-config \"[{bucket-aggregation:Average,check-name:cpu-check,description:'Check CPU utilization',dimension-filters:[{dimension-name:FabricId,value:example-fabric}],expected-value:0,max-allowed-failures:0,metric-name:CpuUtilizationMax,namespace:NfaDeviceMetrics,operator:GreaterThan,per-result-dimension-name:DeviceId,sampling-interval-minutes:15,sampling-type:Max,time-window-minutes:15}]\" --override-checks \"[{check-name:cpu-check,justification:'Waived for scenario testing'}]\""
+  requiredParameters:
+  - isRequired: true
+    name: --validation-type
+    acceptedValues: UpgradePostcheck, UpgradePrecheck, UpgradeStageGate
+    summary: |-
+      Type of validation to perform.
+    groupName: Body Arguments
+  optionalParameters:
+  - name: --acquire-policy-token
+    summary: |-
+      Acquiring an Azure Policy token automatically for this resource operation.
+    groupName: Global Policy Arguments
+  - name: --change-reference
+    summary: |-
+      The related change reference ID for this resource operation.
+    groupName: Global Policy Arguments
+  - name: --command-config
+    summary: |-
+      Device command configuration specifying how validation commands are provided.  Support shorthand-syntax, json-file and yaml-file. Try "??" to show more.
+    groupName: Body Arguments
+  - name: --ids
+    summary: |-
+      One or more resource IDs (space-delimited). It should be a complete resource ID containing all information of 'Resource Id' arguments. You should provide either --ids or other 'Resource Id' arguments.
+    groupName: Resource Id Arguments
+  - name: --metrics-config
+    summary: |-
+      Custom metric validation rules to evaluate device metrics as part of validation.  Support shorthand-syntax, json-file and yaml-file. Try "??" to show more.
+    groupName: Body Arguments
+  - name: --no-wait
+    acceptedValues: 0, 1, f, false, n, no, t, true, y, yes
+    summary: |-
+      Do not wait for the long-running operation to finish.
+  - name: --override-checks
+    summary: |-
+      List of validation checks to waive for this run even if they fail or warn, each with an optional operator-provided justification captured for audit. Waived checks are recorded in the detailed validation report.  Support shorthand-syntax, json-file and yaml-file. Try "??" to show more.
+    groupName: Body Arguments
+  - name: --resource-group -g
+    summary: |-
+      Name of resource group. You can configure the default group using `az configure --defaults group=<name>`.
+    groupName: Resource Id Arguments
+  - name: --resource-name
+    summary: |-
+      Name of the Network Device.
+    groupName: Resource Id Arguments
+  - name: --subscription
+    summary: |-
+      Name or ID of subscription. You can configure the default subscription using `az account set -s NAME_OR_ID`.
+    groupName: Resource Id Arguments
+  - name: --target-version
+    summary: |-
+      Target version for upgrade validation in semantic versioning format (e.g., '4.1.0'). Required for upgrade-related validation types.
+    groupName: Body Arguments
+  globalParameters:
+  - name: --debug
+    defaultValue: "False"
+    summary: |-
+      Increase logging verbosity to show all debug logs.
+  - name: --help -h
+    summary: |-
+      Show this help message and exit.
+  - name: --only-show-errors
+    defaultValue: "False"
+    summary: |-
+      Only show errors, suppressing warnings.
+  - name: --output -o
+    defaultValue: json
+    acceptedValues: json, jsonc, none, table, tsv, yaml, yamlc
+    summary: |-
+      Output format.
+  - name: --query
+    summary: |-
+      JMESPath query string. See http://jmespath.org/ for more information and examples.
+  - name: --verbose
+    defaultValue: "False"
+    summary: |-
+      Increase logging verbosity. Use --debug for full debug logs.
 - uid: az_networkfabric_device_show
   name: az networkfabric device show
   summary: |-
@@ -601,7 +783,13 @@ directCommands:
   examples:
   - summary: |-
       Update the Network Device
-    syntax: az networkfabric device update --resource-group "example-rg" --resource-name "example-device" --host-name "AustinNF-AR-CE1" --serial-number "Arista;DCS-7280DR3-24;12.05;JPE21115446"
+    syntax: az networkfabric device update --resource-group "example-rg" --resource-name "example-device" --host-name "AustinNF-AR-CE1" --serial-number "Arista;DCS-7280DR3-24;12.05;JPE21115446" --tags "{key:value}" --annotation "example-annotation"
+  - summary: |-
+      Update a Network Device with identity selector
+    syntax: az networkfabric device update --resource-group "example-rg" --resource-name "example-device" --identity-selector "{identityType:SystemAssignedIdentity}"
+  - summary: |-
+      Update a Network Device with system-assigned and user-assigned identities
+    syntax: az networkfabric device update --resource-name "example-device" --resource-group "example-rg" --system-assigned "true" --user-assigned "/subscriptions/example-subscription-id/resourceGroups/example-rg/providers/Microsoft.ManagedIdentity/userAssignedIdentities/example-identity"
   optionalParameters:
   - name: --acquire-policy-token
     summary: |-
@@ -701,8 +889,11 @@ directCommands:
                                                [--subscription]
   examples:
   - summary: |-
-      Update the admin state of the Network Device
+      Updates the Administrative state of the Network Device
     syntax: az networkfabric device update-admin-state --resource-name "example-device-name" --resource-group "example-RG" --state "UnderMaintenance"
+  - summary: |-
+      Updates the Administrative state of the Network Device with resource ids parameter
+    syntax: az networkfabric device update-admin-state --resource-name "example-device-name" --resource-group "example-RG" --resource-ids "[/Subscriptions/example-subscription-id/resourceGroups/example-rg/providers/Microsoft.ManagedNetworkFabric/networkDevices/example-device-name-1]" --state "UnderMaintenance"
   optionalParameters:
   - name: --acquire-policy-token
     summary: |-
@@ -954,11 +1145,13 @@ directCommands:
 commands:
 - az_networkfabric_device_list
 - az_networkfabric_device_reboot
-- az_networkfabric_device_refresh-configuration
+- az_networkfabric_device_refresh-config
 - az_networkfabric_device_resync-certificate
 - az_networkfabric_device_resync-password
+- az_networkfabric_device_run-diagnostic
 - az_networkfabric_device_run-ro
 - az_networkfabric_device_run-rw
+- az_networkfabric_device_run-validation
 - az_networkfabric_device_show
 - az_networkfabric_device_update
 - az_networkfabric_device_update-admin-state
