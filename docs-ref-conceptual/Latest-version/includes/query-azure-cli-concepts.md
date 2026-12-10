@@ -437,8 +437,11 @@ WinTest  winadmin  127
 For large arrays, it may be faster to apply the filter before selecting data.
 
 > [!IMPORTANT]
-> In JMESPath, strings are always surrounded by single quotes (`'`) or escape characters (`` ` ``).
-> If you use double quotes as part of a string in a filter predicate, you'll get empty output.
+> In JMESPath, string values are surrounded by single quotes (`'`), and JSON literals such as numbers and
+> booleans by backticks (`` ` ``). Double quotes mean something different: they mark a *quoted identifier*,
+> which is a field name. `"Japan"` in a filter predicate is read as the name of a field, not as the text
+> `Japan`, so a predicate that compares against `"Japan"` matches nothing unless the input has a field with
+> that name. Use `'Japan'` when you mean the string.
 
 ## JMESPath functions
 
