@@ -121,6 +121,7 @@ directCommands:
                                     [--location]
                                     [--maintenance-policy-patch-strategy --patch-strategy {Regular, VirtualCanary}]
                                     [--name]
+                                    [--outbound-subnet --private-outbound-subnet]
                                     [--private-dns-zone]
                                     [--public-access]
                                     [--resource-group]
@@ -137,6 +138,9 @@ directCommands:
                                     [--yes]
                                     [--zone]
   examples:
+  - summary: |-
+      Create a server with private outbound connectivity using an existing delegated subnet.
+    syntax: az mysql flexible-server create --resource-group testGroup --name testserver --public-access None --private-outbound-subnet /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/testGroup/providers/Microsoft.Network/virtualNetworks/outboundVnet/subnets/outboundSubnet
   - summary: |-
       Create a MySQL flexible server with custom parameters
     syntax: >-
@@ -301,7 +305,7 @@ directCommands:
       The password of the administrator. Minimum 8 characters and maximum 128 characters. Password must contain characters from three of the following categories: English uppercase letters, English lowercase letters, numbers, and non-alphanumeric characters.
     groupName: Authentication Arguments
   - name: --admin-user -u
-    defaultValue: stingyplover5
+    defaultValue: eagergelding1
     summary: |-
       Administrator username for the server. Once set, it cannot be changed.
     groupName: Authentication Arguments
@@ -362,6 +366,10 @@ directCommands:
   - name: --name -n
     summary: |-
       Name of the server. The name can contain only lowercase letters, numbers, and the hyphen (-) character. Minimum 3 characters and maximum 63 characters.
+  - name: --outbound-subnet --private-outbound-subnet
+    summary: |-
+      Full ARM resource ID of an existing subnet delegated to Microsoft.DBforMySQL/flexibleServers for private outbound connectivity. Requires service support. Does not change inbound access or create a private DNS zone. Cannot be used with VNet-integrated private access.
+    isPreview: true
   - name: --private-dns-zone
     summary: |-
       This parameter only applies if you are creating cross region replica server with private access. For in-region read replica with private access, source server settings are carried over and this parameter is ignored. The name or id of new or existing private dns zone. You can use the private dns zone from same resource group, different resource group, or different subscription. If you want to use a zone from different resource group or subscription, please provide resource Id. CLI creates a new private dns zone within the same resource group as virtual network if not provided by users.
@@ -1230,7 +1238,7 @@ directCommands:
       Name of resource group. You can configure the default group using `az configure --defaults group=<name>`.
     groupName: Resource Id Arguments
   - name: --restore-time
-    defaultValue: 2026-12-10T11:14:51+00:00
+    defaultValue: 2026-12-10T23:11:54+00:00
     summary: |-
       The point in time in UTC to restore from (ISO8601 format), e.g., 2017-04-26T02:10:00+00:00The default value is set to current time.
   - name: --sku-name
@@ -1608,6 +1616,7 @@ directCommands:
                                     [--maintenance-policy-patch-strategy --patch-strategy {Regular, VirtualCanary}]
                                     [--maintenance-window]
                                     [--name]
+                                    [--outbound-subnet --private-outbound-subnet]
                                     [--public-access {Disabled, Enabled}]
                                     [--remove]
                                     [--replication-role]
@@ -1621,6 +1630,9 @@ directCommands:
                                     [--tags]
                                     [--tier]
   examples:
+  - summary: |-
+      Configure private outbound connectivity without changing inbound network access.
+    syntax: az mysql flexible-server update --resource-group testGroup --name testserver --private-outbound-subnet /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/testGroup/providers/Microsoft.Network/virtualNetworks/outboundVnet/subnets/outboundSubnet
   - summary: |-
       Update a flexible server's sku, using local context for server and resource group.
     syntax: az mysql flexible-server update --sku-name Standard_D4ds_v4 --tier GeneralPurpose
@@ -1749,6 +1761,10 @@ directCommands:
     summary: |-
       Name of the server. The name can contain only lowercase letters, numbers, and the hyphen (-) character. Minimum 3 characters and maximum 63 characters.
     groupName: Resource Id Arguments
+  - name: --outbound-subnet --private-outbound-subnet
+    summary: |-
+      Full ARM resource ID of an existing subnet delegated to Microsoft.DBforMySQL/flexibleServers for private outbound connectivity. Requires service support. Does not change inbound access or create a private DNS zone. Cannot be used with VNet-integrated private access.
+    isPreview: true
   - name: --public-access
     acceptedValues: Disabled, Enabled
     summary: |-
