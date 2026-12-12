@@ -193,7 +193,7 @@ az network public-ip list --query "[?ipAddress!=null]|[?contains(ipAddress, '$IP
 ### [Cmd](#tab/cmd)
 
 ```azurecli-interactive
-Set IP="20.127"
+set IP=20.127
 az network public-ip list --query "[?ipAddress!=null]|[?contains(ipAddress, '%IP%')].[id]" --output tsv
 ```
 
