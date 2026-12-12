@@ -131,7 +131,7 @@ and PowerShell don't.
   bypass the shell's interpretation mechanisms.
 
   ```azurecli
-  az ad app create --display-name myName --native-app --required-resource-accesses @manifest.json
+  az ad app create --display-name myName --is-fallback-public-client --required-resource-accesses @manifest.json
   ```
 
 Here are the accepted JSON format patterns for Bash, PowerShell and Cmd:
