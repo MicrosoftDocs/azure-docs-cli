@@ -162,7 +162,7 @@ When you try to sign into Azure by using a password, this is known as ROPC flow 
 Password Credential). This authentication method is not supported with MFA. Here's an example:
 
 ```
-az login --username $username –password $password
+az login --username $username --password $password
 ```
 
 If MFA is required for the user, the above command fails with the following error message:
