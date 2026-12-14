@@ -806,6 +806,13 @@ directCommands:
     After the foundation layer has been installed the `az iot ops create` command should
     be used to deploy an instance.
 
+    Cluster readiness checks are off by default. Enable them with --check-cluster to
+    check Arc configuration, Kubernetes version, and node architecture, allocatable CPU,
+    and allocatable memory. Leaving these checks disabled can leave an unsuitable
+    cluster undetected. Other pre-flight
+    checks, including resource provider registration and cluster health validation,
+    remain enabled by default.
+
     Note: --*-config options allow override of default config settings.
 
     The default config settings for secret store are:
@@ -868,7 +875,7 @@ directCommands:
   - name: --check-cluster
     acceptedValues: false, true
     summary: |-
-      Enforce a check for minimum cluster requirements before bootstrapping.
+      Enforce a check for minimum cluster requirements before bootstrapping. Off by default. Other pre-flight checks still apply when cluster readiness checks are not enabled.
     isPreview: true
   - name: --cm-config
     summary: |-
@@ -1245,12 +1252,16 @@ directCommands:
     and `az iot ops create`.
     Version-pinned upgrades and repairs require `autoUpgradeMinorVersion=false`.
     Disable Arc automatic upgrades explicitly before proceeding.
+    A connectors.image.tag extension config override pins the OPC UA connector image
+    independently of the AIO release. The command warns when this pin remains.
+    Use --clear-connector-tag (--cct) to remove only this override during upgrade.
   status: GA
   sourceType: Extension
   syntax: >-
     az iot ops upgrade --name
                        --resource-group
                        [--acquire-policy-token]
+                       [--cct --clear-connector-tag {false, true}]
                        [--change-reference]
                        [--cm-config]
                        [--no-cm-install {false, true}]
@@ -1266,6 +1277,9 @@ directCommands:
   - summary: |-
       Skip the confirmation prompt for instance upgrade. Useful for CI scenarios.
     syntax: az iot ops upgrade --name myinstance -g myresourcegroup -y
+  - summary: |-
+      Clear an OPC UA connector image hotfix pin while upgrading, preserving unrelated settings.
+    syntax: az iot ops upgrade --name myinstance -g myresourcegroup --clear-connector-tag
   - summary: |-
       Set extension config settings that apply should be during upgrade. To remove a setting provide the key with no value.
     syntax: az iot ops upgrade --name myinstance -g myresourcegroup --ops-config key1=value1 deletekey
@@ -1283,6 +1297,11 @@ directCommands:
     summary: |-
       Acquiring an Azure Policy token automatically for this resource operation.
     groupName: Global Policy Arguments
+  - name: --cct --clear-connector-tag
+    acceptedValues: false, true
+    summary: |-
+      Remove the connectors.image.tag extension config override so the OPC UA connector uses the image version selected by the AIO release. Preserves unrelated settings.
+    groupName: Extension Config Arguments
   - name: --change-reference
     summary: |-
       The related change reference ID for this resource operation.
