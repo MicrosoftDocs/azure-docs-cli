@@ -19,6 +19,12 @@ directCommands:
   summary: |-
     Disable Live Data for an IoT Operations instance.
   description: |-
+    Prompts for confirmation before deleting resources; use --yes for automation.
+    Users lose live data access in the operations experience and VS Code, and
+    active sessions stop receiving data. Assets, devices, unrelated data flows,
+    shared namespaces, and other instances' live data configuration are preserved.
+    The Event Grid namespace's per-identity MQTT session limit is not reduced.
+
     Tears down the dedicated dataflow profile, the EG dataflow endpoint, and the
     observability topic space, then removes this instance's observability endpoint
     entry from the Device Registry namespace last so an interrupted disable can be
@@ -31,10 +37,10 @@ directCommands:
     the topic space that may require manual cleanup.
 
     Event Grid namespace-scoped role assignments, including those created for
-    --subscriber-object-ids, are preserved; topic-space-scoped assignments are removed together with the topic
-    space. Reader assignments created for --user-object-ids are always scoped to the Device
-    Registry namespace, are unaffected by --ra-scope, and are preserved. Use the assignment
-    IDs returned by enable if explicit cleanup is required.
+    --eg-subscriber-object-ids, are preserved. Topic-space-scoped assignments are removed with
+    the topic space. Reader assignments created for --adr-reader-object-ids are always scoped to
+    the Device Registry namespace, are unaffected by --ra-scope, and are preserved. Use the
+    assignment IDs returned by enable if explicit cleanup is required.
   status: Preview
   isPreview: true
   previewOrExperimentalInfo: "Command group 'iot ops live-data' is in preview and under development. Reference and support levels: https://aka.ms/CLI_refstatus"
@@ -118,6 +124,24 @@ directCommands:
     - Device Registry Namespace: the outbound identity and the per-instance observability
       endpoint entry (keyed by the instance's custom location).
 
+    Prompts for confirmation before making changes; use --yes for automation.
+    The prompt is written to stderr. If confirmation input is unavailable, the
+    command fails with guidance to use --yes, without making changes.
+    The confirmation summary lists requested roles, principals, and effective scopes.
+    Authorized users can view selected data in the operations experience and VS Code.
+    Viewing live data sends data through Azure Event Grid, uses cluster resources,
+    and may increase Azure spend.
+
+    Raises the Event Grid namespace's per-identity MQTT session limit
+    (topicSpacesConfiguration.maximumClientSessionsPerAuthenticationName) to 10 when
+    it is lower, including the default of 1. Limits of 10 or higher are preserved.
+    A lower limit is rechecked after confirmation before updating the namespace.
+    This namespace-wide setting applies separately to every authentication identity,
+    including identities used by other applications. Updating it requires
+    Microsoft.EventGrid/namespaces/write permission, even with --skip-ra.
+    The additional allowance does not replace cleanup of abandoned live data sessions
+    or guarantee ten concurrent viewing sessions when identities are shared.
+
     The command is idempotent. Re-running converges to the desired state without
     overwriting unrelated entries. Sets namespace observability enabled to true and adds
     the instance's observability endpoint entry. Per-instance enablement is determined
@@ -133,14 +157,14 @@ directCommands:
     scope. Use --ra-scope topic-space for least-privilege assignments scoped to the topic
     space, or --skip-ra to skip role assignment creation.
 
-    Use --user-object-ids to grant Reader directly to one or more Microsoft Entra users from
+    Use --adr-reader-object-ids to grant Reader directly to one or more Microsoft Entra users from
     the resource tenant at the Device Registry namespace scope. These assignments are
     additive, idempotent, unaffected by --ra-scope, and preserved on disable. The command
     returns their assignment IDs for explicit cleanup. --skip-ra takes precedence and skips
     these assignments. Individual user assignments are required during Public Preview when
     group-based authorization is unavailable.
 
-    Use --subscriber-object-ids to grant Event Grid TopicSpaces Subscriber directly to
+    Use --eg-subscriber-object-ids to grant Event Grid TopicSpaces Subscriber directly to
     Microsoft Entra users or groups from the resource tenant for direct MQTT access, such
     as through VS Code. These assignments supplement the ADR identity's Subscriber access;
     they do not grant Reader on ADR. Supply object IDs, not display names or application
@@ -153,6 +177,9 @@ directCommands:
     assignments remain in place and their IDs are included in the error, separated into
     newly created and pre-existing lists. To undo access added by this invocation, delete
     only the newly created assignments and leave pre-existing assignments unchanged.
+
+    The previous names --user-object-ids and --subscriber-object-ids remain supported as
+    compatibility aliases for --adr-reader-object-ids and --eg-subscriber-object-ids, respectively.
   status: Preview
   isPreview: true
   previewOrExperimentalInfo: "Command group 'iot ops live-data' is in preview and under development. Reference and support levels: https://aka.ms/CLI_refstatus"
@@ -162,19 +189,23 @@ directCommands:
                                 --instance
                                 --resource-group
                                 [--acquire-policy-token]
+                                [--adr-reader-object-ids --user-object-ids]
                                 [--adr-role-ids]
                                 [--change-reference]
+                                [--eg-subscriber-object-ids --subscriber-object-ids]
                                 [--mi-user-assigned]
                                 [--no-progress {false, true}]
                                 [--ops-role-ids]
                                 [--ra-scope {namespace, topic-space}]
                                 [--skip-ra {false, true}]
-                                [--subscriber-object-ids]
-                                [--user-object-ids]
+                                [--yes {false, true}]
   examples:
   - summary: |-
       Enable Live Data using a system-assigned managed identity and default roles.
     syntax: az iot ops live-data enable --instance myinstance -g myresourcegroup --eg-resource-id $EG_NAMESPACE_RESOURCE_ID
+  - summary: |-
+      Enable Live Data without a confirmation prompt.
+    syntax: az iot ops live-data enable --instance myinstance -g myresourcegroup --eg-resource-id $EG_NAMESPACE_RESOURCE_ID --yes
   - summary: |-
       Enable Live Data using a user-assigned managed identity for outbound auth.
     syntax: az iot ops live-data enable --instance myinstance -g myresourcegroup --eg-resource-id $EG_NAMESPACE_RESOURCE_ID --mi-user-assigned $UA_MI_RESOURCE_ID
@@ -182,14 +213,14 @@ directCommands:
       Enable Live Data with least-privilege, topic-space-scoped role assignments.
     syntax: az iot ops live-data enable --instance myinstance -g myresourcegroup --eg-resource-id $EG_NAMESPACE_RESOURCE_ID --ra-scope topic-space
   - summary: |-
-      Enable Live Data and grant Reader directly to Microsoft Entra users.
-    syntax: az iot ops live-data enable --instance myinstance -g myresourcegroup --eg-resource-id $EG_NAMESPACE_RESOURCE_ID --user-object-ids $USER_OBJECT_ID_1 $USER_OBJECT_ID_2
+      Enable Live Data and grant ADR namespace Reader access directly to Microsoft Entra users.
+    syntax: az iot ops live-data enable --instance myinstance -g myresourcegroup --eg-resource-id $EG_NAMESPACE_RESOURCE_ID --adr-reader-object-ids $USER_OBJECT_ID_1 $USER_OBJECT_ID_2
   - summary: |-
       Enable Live Data and skip role assignments.
     syntax: az iot ops live-data enable --instance myinstance -g myresourcegroup --eg-resource-id $EG_NAMESPACE_RESOURCE_ID --skip-ra
   - summary: |-
-      Enable Live Data and grant direct subscription access to a user and a group.
-    syntax: az iot ops live-data enable --instance myinstance -g myresourcegroup --eg-resource-id $EG_NAMESPACE_RESOURCE_ID --subscriber-object-ids $USER_OBJECT_ID $GROUP_OBJECT_ID
+      Enable Live Data and grant direct Event Grid MQTT Subscriber access to a user and a group.
+    syntax: az iot ops live-data enable --instance myinstance -g myresourcegroup --eg-resource-id $EG_NAMESPACE_RESOURCE_ID --eg-subscriber-object-ids $USER_OBJECT_ID $GROUP_OBJECT_ID
   requiredParameters:
   - isRequired: true
     name: --eg-resource-id
@@ -208,6 +239,10 @@ directCommands:
     summary: |-
       Acquiring an Azure Policy token automatically for this resource operation.
     groupName: Global Policy Arguments
+  - name: --adr-reader-object-ids --user-object-ids
+    summary: |-
+      Microsoft Entra user object IDs from the resource tenant to grant Reader on the Azure Device Registry (ADR) namespace. Assignments are additive and preserved on disable. Ignored when --skip-ra is used.
+    groupName: Role Assignment Arguments
   - name: --adr-role-ids
     summary: |-
       Custom role Ids for the ADR namespace identity (Subscriber) against the EG namespace. Default: 'Event Grid TopicSpaces Subscriber'.
@@ -216,6 +251,10 @@ directCommands:
     summary: |-
       The related change reference ID for this resource operation.
     groupName: Global Policy Arguments
+  - name: --eg-subscriber-object-ids --subscriber-object-ids
+    summary: |-
+      Space-separated Microsoft Entra user or group object IDs from the resource tenant to grant Event Grid TopicSpaces Subscriber access for direct MQTT subscriptions, not ADR Reader access. Assignments are additive and follow --ra-scope. Namespace-scoped assignments are preserved on disable; topic-space-scoped assignments are removed with the topic space. Ignored when --skip-ra is used.
+    groupName: Role Assignment Arguments
   - name: --mi-user-assigned
     summary: |-
       User-assigned managed identity resource Id for the EG dataflow endpoint and ADR namespace outbound identity. Default: system-assigned managed identity.
@@ -237,14 +276,10 @@ directCommands:
     summary: |-
       When used the role assignment step of the operation will be skipped.
     groupName: Role Assignment Arguments
-  - name: --subscriber-object-ids
+  - name: --yes -y
+    acceptedValues: false, true
     summary: |-
-      Space-separated Microsoft Entra user or group object IDs from the resource tenant to grant Event Grid TopicSpaces Subscriber access. Assignments are additive and follow --ra-scope. Namespace-scoped assignments are preserved on disable; topic-space-scoped assignments are removed with the topic space. Ignored when --skip-ra is used.
-    groupName: Role Assignment Arguments
-  - name: --user-object-ids
-    summary: |-
-      Microsoft Entra user object IDs from the resource tenant to grant Reader on the Device Registry namespace. Assignments are additive and preserved on disable. Ignored when --skip-ra is used.
-    groupName: Role Assignment Arguments
+      Confirm [y]es without a prompt. Useful for CI and automation scenarios.
   globalParameters:
   - name: --debug
     defaultValue: "False"
