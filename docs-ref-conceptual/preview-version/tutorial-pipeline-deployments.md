@@ -1,8 +1,8 @@
 ---
 title: "Tutorial: Run repeatable deployments from a pipeline with Azure CLI (preview)"
 description: "Plan federated pipeline authentication, repeat a test deployment, detect a failure, and clean up with Azure CLI preview."
-author: msmbaldwin
-ms.author: mbaldwin
+author: diberry
+ms.author: diberry
 ms.service: azure-cli
 ms.topic: tutorial
 ms.date: 11/10/2026

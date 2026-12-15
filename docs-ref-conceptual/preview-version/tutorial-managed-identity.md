@@ -1,8 +1,8 @@
 ---
 title: "Tutorial: Access a Key Vault secret with a managed identity with Azure CLI (preview)"
 description: "Create a managed identity, grant access to a test Key Vault secret, verify access, and revoke it with Azure CLI preview."
-author: msmbaldwin
-ms.author: mbaldwin
+author: diberry
+ms.author: diberry
 ms.service: azure-cli
 ms.topic: tutorial
 ms.date: 11/16/2026

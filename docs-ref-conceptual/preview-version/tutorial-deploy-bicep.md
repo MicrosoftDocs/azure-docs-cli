@@ -1,8 +1,8 @@
 ---
 title: "Tutorial: Deploy and troubleshoot a Bicep template with Azure CLI (preview)"
 description: "Preview and deploy a Bicep template, repeat the deployment, investigate an error, and clean up with Azure CLI preview."
-author: msmbaldwin
-ms.author: mbaldwin
+author: diberry
+ms.author: diberry
 ms.service: azure-cli
 ms.topic: tutorial
 ms.date: 11/16/2026
