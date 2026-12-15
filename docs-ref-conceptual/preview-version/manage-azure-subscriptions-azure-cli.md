@@ -1,8 +1,8 @@
 ---
 title: Manage Azure subscriptions with the Azure CLI (preview)
 description: Learn how the next-generation Azure CLI preview selects a subscription, and how to switch subscriptions, target one subscription for a single command, and list the subscriptions you can access.
-author: msmbaldwin
-ms.author: mbaldwin
+author: diberry
+ms.author: diberry
 ms.service: azure-cli
 ms.topic: how-to
 ms.date: 11/16/2026

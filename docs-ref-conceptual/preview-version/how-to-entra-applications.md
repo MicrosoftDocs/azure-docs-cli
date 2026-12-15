@@ -1,8 +1,8 @@
 ---
 title: "Find identities and register a Microsoft Entra application with Azure CLI (preview)"
 description: "Look up test identities, register a single-tenant Microsoft Entra application, and remove it with Azure CLI preview."
-author: msmbaldwin
-ms.author: mbaldwin
+author: diberry
+ms.author: diberry
 ms.service: azure-cli
 ms.topic: how-to
 ms.date: 10/28/2026

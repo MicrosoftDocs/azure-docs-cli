@@ -1,8 +1,8 @@
 ---
 title: Output formats for Azure CLI commands (preview)
 description: Learn about the output formats in the next-generation Azure CLI preview, how to choose one for each command, and how to set a default format and color behavior.
-author: msmbaldwin
-ms.author: mbaldwin
+author: diberry
+ms.author: diberry
 ms.service: azure-cli
 ms.topic: concept-article
 ms.date: 11/16/2026

@@ -1,8 +1,8 @@
 ---
 title: Query Azure CLI command output (preview)
 description: Learn how to use the --query parameter and JMESPath in the next-generation Azure CLI preview to select properties, filter results, and capture values in variables.
-author: msmbaldwin
-ms.author: mbaldwin
+author: diberry
+ms.author: diberry
 ms.service: azure-cli
 ms.topic: concept-article
 ms.date: 11/16/2026

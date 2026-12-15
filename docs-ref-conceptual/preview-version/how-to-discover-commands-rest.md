@@ -1,8 +1,8 @@
 ---
 title: "Discover commands and call Azure REST APIs with Azure CLI (preview)"
 description: "Find Azure CLI preview commands, create a resource with an authenticated REST request, and check installed extensions."
-author: msmbaldwin
-ms.author: mbaldwin
+author: diberry
+ms.author: diberry
 ms.service: azure-cli
 ms.topic: how-to
 ms.date: 11/16/2026
