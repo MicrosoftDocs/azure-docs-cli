@@ -1,8 +1,8 @@
 ---
 title: Sign in interactively with the Azure CLI (preview)
 description: Learn how to sign in to the next-generation Azure CLI preview interactively with az login, save the sign-in as a profile, refresh it, and sign out.
-author: msmbaldwin
-ms.author: mbaldwin
+author: diberry
+ms.author: diberry
 ms.service: azure-cli
 ms.topic: how-to
 ms.date: 11/16/2026

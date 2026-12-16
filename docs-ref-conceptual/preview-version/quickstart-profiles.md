@@ -1,8 +1,8 @@
 ---
 title: "Quickstart: Set up and switch sign-in profiles with Azure CLI (preview)"
 description: "Set up named sign-in profiles, switch tenants and subscriptions, and remove test profiles with Azure CLI preview."
-author: msmbaldwin
-ms.author: mbaldwin
+author: diberry
+ms.author: diberry
 ms.service: azure-cli
 ms.topic: quickstart
 ms.date: 11/16/2026

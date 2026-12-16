@@ -1,8 +1,8 @@
 ---
 title: "Tutorial: Deploy and manage a virtual machine application with Azure CLI (preview)"
 description: "Deploy a web application on a virtual machine, verify a stop and start cycle, and clean up with Azure CLI preview."
-author: msmbaldwin
-ms.author: mbaldwin
+author: diberry
+ms.author: diberry
 ms.service: azure-cli
 ms.topic: tutorial
 ms.date: 11/16/2026

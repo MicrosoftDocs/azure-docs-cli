@@ -1,8 +1,8 @@
 ---
 title: "Recover from command failures with AI troubleshooting in Azure CLI (preview)"
 description: "Use AI troubleshooting in Azure CLI preview to explain a failed command and recover from it manually, interactively, or automatically."
-author: msmbaldwin
-ms.author: mbaldwin
+author: diberry
+ms.author: diberry
 ms.service: azure-cli
 ms.topic: how-to
 ms.date: 11/10/2026
