@@ -9,11 +9,12 @@ To install the Azure CLI using PowerShell, start PowerShell **as administrator**
 following command:
 
    ```PowerShell
-   $ProgressPreference = 'SilentlyContinue'; Invoke-WebRequest -Uri https://aka.ms/installazurecliwindowsx64 -OutFile .\AzureCLI.msi; Start-Process msiexec.exe -Wait -ArgumentList '/I AzureCLI.msi /quiet'; Remove-Item .\AzureCLI.msi
+   $ProgressPreference = 'SilentlyContinue'; Invoke-WebRequest -Uri https://aka.ms/installazurecliwindows -OutFile .\AzureCLI.msi; Start-Process msiexec.exe -Wait -ArgumentList '/I AzureCLI.msi /quiet'; Remove-Item .\AzureCLI.msi
    ```
 
-This command downloads and installs the latest 64-bit MSI for Windows. If the Azure CLI is already
-installed, the installer updates the existing installation.
+This will download and install the latest 32-bit installer of the Azure CLI for Windows. If you
+prefer a 64-bit install, change URL to `https://aka.ms/installazurecliwindowsx64`. If the Azure CLI
+is already installed, the installer will overwrite the existing version.
 
 To install a specific version, replace the `-Uri` argument with the URL described in the next
 section. Here is an example of using the 32-bit installer of the Azure CLI version

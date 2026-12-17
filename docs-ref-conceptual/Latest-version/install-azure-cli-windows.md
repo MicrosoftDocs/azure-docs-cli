@@ -26,7 +26,8 @@ install manually under WSL.
 > [!IMPORTANT]
 > Starting with Azure CLI 2.94.1, the 32-bit (x86) MSI is no longer available for new releases.
 > If you have the 32-bit Azure CLI installed on 64-bit Windows, [migrate to the 64-bit Azure CLI][04].
-> If you use 32-bit Windows, see the [retirement announcement][08] for alternatives.
+> If you use 32-bit Windows, run the Azure CLI in [Azure Cloud Shell](https://shell.azure.com/).
+> For other options, see the [retirement announcement][08].
 
 ## Install or update
 
