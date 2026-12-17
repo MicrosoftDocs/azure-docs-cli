@@ -23,6 +23,11 @@ manually under WSL.
 
 [!INCLUDE [current-version](../Latest-version/includes/current-version.md)]
 
+> [!IMPORTANT]
+> Starting with Azure CLI 2.94.1, the 32-bit (x86) MSI is no longer available for new releases.
+> If you use Azure Stack Hub, see the [Azure CLI support lifecycle](./azure-cli-support-lifecycle.md)
+> before choosing a version.
+
 ## Install or update
 
 The MSI and ZIP distributable are used for installing or updating the Azure CLI on Windows. You
@@ -124,9 +129,8 @@ version to the _same location_.
 
 ## Migrate to 64-bit Azure CLI
 
-Starting from 2.51.0, Azure CLI also provides 64-bit MSI which is recommended for better performance.
+If you're running the 32-bit Azure CLI on 64-bit Windows, follow these steps to migrate:
 
-Follow these steps to migrate to Azure CLI 64-bit:
 1. Check your current CLI version and installed extensions by running `az --version`.
 1. Extensions will need to be reinstalled. It is recommended to perform a backup of the current
    extension folder `%userprofile%\.azure\cliextensions` by renaming it in case you choose to revert
@@ -138,9 +142,9 @@ Follow these steps to migrate to Azure CLI 64-bit:
    extension on first use. For more information on installing extensions, see [How to install
    extensions](/cli/azure/azure-cli-extensions-overview#how-to-install-extensions).
 
-If you have issues after migration, you can uninstall the 64-bit and reinstall the 32-bit MSI. If
-you have made a backup of your 32-bit extension folder, restore (rename) your extension folder after
-the change.
+If you need to return to a previous 32-bit LTS installation, uninstall the 64-bit Azure CLI and
+reinstall the MSI for your previous version. If you backed up your 32-bit extension folder, restore
+it after reinstalling.
 
 ## Uninstall
 

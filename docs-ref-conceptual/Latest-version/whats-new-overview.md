@@ -11,6 +11,15 @@ keywords: Azure CLI, new articles, new references, new samples, announcements
 
 This page highlights new features and upcoming changes for Azure CLI.
 
+## Retirement of 32-bit Windows packages
+
+Starting with [Azure CLI 2.94.1][24], Azure CLI no longer publishes a 32-bit (x86) MSI for
+Windows. The 64-bit (x64) MSI and ZIP packages are still available. This change doesn't affect
+Linux or macOS packages.
+
+- If you use the 32-bit Azure CLI on 64-bit Windows, [migrate to the 64-bit Azure CLI][21].
+- If you use 32-bit Windows, use [Azure Cloud Shell][09] or run Azure CLI on a supported platform.
+
 ## Important notice for Azure Stack Hub customers
 
 > [!IMPORTANT]
@@ -80,13 +89,6 @@ With the release of Azure CLI version 2.54.0, the size of the Docker image of `a
 from 1.1 GB to 700 MB. This reduction is a 36.3% decrease, resulting in improved download speed and
 faster startup. For more information, see "Trim Azure CLI's docker image size" in
 [Azure Command-line Tools Ignite 2023 Announcement][20].
-
-## 64-bit Windows install
-
-You can now [install the Azure CLI on Windows][21] with a 64-bit MSI. The 32-bit MSI, PowerShell
-command, and Windows Package Manager are still available, but the 64-bit MSI is new. Anytime you
-install the Azure CLI, previously installed versions are updated automatically. This behavior allows
-you to try out the 64-bit install but reinstall the 32-bit MSI if you choose.
 
 ## ZIP file Windows install
 
@@ -160,6 +162,7 @@ find code examples in the A to Z indexes.
 [17]: https://aka.ms/MicrosoftCopilotforAzureDocs
 [18]: https://aka.ms/MSCopilotforAzurePreviewRequest
 [20]: https://techcommunity.microsoft.com/t5/azure-tools-blog/azure-command-line-tools-ignite-2023-announcement/ba-p/3984502
-[21]: install-azure-cli-windows.md
+[21]: ./install-azure-cli-windows.md#migrate-to-64-bit-azure-cli
 [22]: reference-docs-index.md
 [23]: samples-index.md
+[24]: ./release-notes-azure-cli.md#december-08-2026

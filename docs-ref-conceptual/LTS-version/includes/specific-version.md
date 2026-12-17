@@ -7,6 +7,8 @@ To download the MSI installer for a specific version, change the version segment
 `https://azcliprod.blob.core.windows.net/msi/azure-cli-<version>.msi` (32-bit) or
 `https://azcliprod.blob.core.windows.net/msi/azure-cli-<version>-x64.msi` (64-bit).
 
+The 32-bit MSI isn't available for Azure CLI 2.94.1 or later.
+
 For example, to install the 32-bit MSI of Azure CLI version
 [2.51.0](/cli/azure/release-notes-azure-cli#august-01-2023), your URL would be
 `https://azcliprod.blob.core.windows.net/msi/azure-cli-2.51.0.msi`. The corresponding 64-bit install
