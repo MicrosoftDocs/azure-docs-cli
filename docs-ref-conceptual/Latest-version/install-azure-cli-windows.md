@@ -23,6 +23,12 @@ install manually under WSL.
 
 [!INCLUDE [current-version](includes/current-version.md)]
 
+> [!IMPORTANT]
+> Starting with Azure CLI 2.94.1, the 32-bit (x86) MSI is no longer available for new releases.
+> If you have the 32-bit Azure CLI installed on 64-bit Windows, [migrate to the 64-bit Azure CLI][04].
+> If you use 32-bit Windows, run the Azure CLI in [Azure Cloud Shell](https://shell.azure.com/).
+> For other options, see the [retirement announcement][08].
+
 ## Install or update
 
 The MSI and ZIP distributable are used for installing or updating the Azure CLI on Windows. You
@@ -127,24 +133,17 @@ to the _same location_.
 
 ## Migrate to 64-bit Azure CLI
 
-Starting from 2.51.0, Azure CLI also provides a 64-bit MSI, which is recommended for better
-performance.
-
-Follow these steps to migrate to the 64-bit version of Azure CLI:
+If you're running the 32-bit Azure CLI on 64-bit Windows, follow these steps to migrate:
 
 1. Check your current Azure CLI version and installed extensions by running `az --version`.
 1. Extensions require reinstallation. Back up the current extension folder
-   `%userprofile%\.azure\cliextensions` by renaming it in case you decide to revert to the 32-bit
-   version. This folder is created automatically when you reinstall an extension.
+   `%userprofile%\.azure\cliextensions` by renaming it. The Azure CLI creates a new folder when you
+   reinstall an extension.
 1. Download and install the latest 64-bit installer as described in [Install or update][03]. The
    32-bit MSI is automatically uninstalled.
 1. Install extensions by running `az extension add --name <extension> --version <version>`. If you
    don't want to reinstall extensions manually, the Azure CLI prompts you to install an extension on
    first use. For more information on installing extensions, see [How to install extensions][02].
-
-If you experience issues after migration, you can uninstall the 64-bit version and reinstall the
-32-bit MSI. If you made a backup of your 32-bit extensions folder, restore or rename your extension
-folder after the change.
 
 ## Uninstall
 
@@ -184,3 +183,4 @@ Now that you installed the Azure CLI on Windows, learn about the different ways 
 [05]: authenticate-azure-cli.md
 [06]: https://github.com/Azure/azure-cli/issues
 [07]: install-azure-cli.md
+[08]: ./whats-new-overview.md#retirement-of-32-bit-windows-packages

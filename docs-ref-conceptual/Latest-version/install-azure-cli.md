@@ -38,10 +38,10 @@ in a Docker container and Azure Cloud Shell.
 
 ### Where is the Azure CLI installed?
 
-When installing the Azure CLI, you can't select an install location. In Windows, the 32-bit Azure
-CLI installs in `C:\Program Files (x86)\Microsoft SDKs\Azure\CLI2` and the 64-bit in
-`C:\Program Files\Microsoft SDKs\Azure\CLI2`. In Linux, the Azure CLI is installed in `/opt/az/` on
-Ubuntu and Debian, and in `/lib64/az/` on CentOS Stream, RHEL, and Azure Linux.
+When installing the Azure CLI, you can't select an install location. On Windows, the 64-bit MSI
+installs to `C:\Program Files\Microsoft SDKs\Azure\CLI2`. Existing 32-bit MSI installations use
+`C:\Program Files (x86)\Microsoft SDKs\Azure\CLI2`. On Linux, the Azure CLI is installed in
+`/opt/az/` on Ubuntu and Debian, and in `/lib64/az/` on CentOS Stream, RHEL, and Azure Linux.
 
 User-specific configuration files are located in `$HOME/.azure` on Linux and macOS, and
 `%USERPROFILE%\.azure` on Windows. These locations are known as the `AZURE_CONFIG_DIR`.

@@ -18,7 +18,7 @@ Version 2.94.1
 * Upgrade cryptography to 50.0.2 and pyOpenSSL to 26.4.0 to resolve CVE-2026-69249
 * Upgrade urllib3 to 2.8.0 to resolve CVE-2026-97687
 * Upgrade OAuthLib to 4.0.1
-* Retire Windows 32-bit packages; retain x64 MSI and ZIP packages
+* Retire Windows 32-bit (x86) packages; retain x64 MSI and ZIP packages. See [Retirement of 32-bit Windows packages](./whats-new-overview.md#retirement-of-32-bit-windows-packages).
 
 ## December 01, 2026
 
