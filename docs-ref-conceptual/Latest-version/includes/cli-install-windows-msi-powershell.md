@@ -10,22 +10,21 @@ following command:
 
    ```powershell
    $ProgressPreference = 'SilentlyContinue'
-   Invoke-WebRequest -Uri https://aka.ms/installazurecliwindows -OutFile .\AzureCLI.msi
+   Invoke-WebRequest -Uri https://aka.ms/installazurecliwindowsx64 -OutFile .\AzureCLI.msi
    Start-Process msiexec.exe -Wait -ArgumentList '/I', 'AzureCLI.msi', '/quiet'
    Remove-Item .\AzureCLI.msi
    ```
 
-This will download and install the latest 32-bit installer of the Azure CLI for Windows. If you
-prefer a 64-bit install, change URL to `https://aka.ms/installazurecliwindowsx64`. If the Azure CLI
-is already installed, the installer will overwrite the existing version.
+This command downloads and installs the latest 64-bit MSI for Windows. If the Azure CLI is already
+installed, the installer updates the existing installation.
 
 To install a specific version, replace the `-Uri` argument with the URL described in the next
-section. Here is an example of using the 32-bit installer of the Azure CLI version [2.51.0][05] in
+section. Here is an example of using the 64-bit installer of the Azure CLI version [2.51.0][05] in
 PowerShell:
 
    ```powershell
    $ProgressPreference = 'SilentlyContinue'
-   Invoke-WebRequest -Uri https://azcliprod.blob.core.windows.net/msi/azure-cli-2.51.0.msi -OutFile .\AzureCLI.msi
+   Invoke-WebRequest -Uri https://azcliprod.blob.core.windows.net/msi/azure-cli-2.51.0-x64.msi -OutFile .\AzureCLI.msi
    Start-Process msiexec.exe -Wait -ArgumentList '/I', 'AzureCLI.msi', '/quiet'
    Remove-Item .\AzureCLI.msi
    ```
