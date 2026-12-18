@@ -17,24 +17,31 @@ directCommands:
   sourceType: Extension
   syntax: >-
     az workload-manager workload-space capability create --capability-name --name
+                                                         --kind {AgentSandbox, PodSnapshotRestore}
                                                          --resource-group
                                                          --space-name
                                                          [--acquire-policy-token]
                                                          [--change-reference]
-                                                         [--kind {AgentSandbox, PodSnapshotRestore}]
                                                          [--location]
                                                          [--no-wait {0, 1, f, false, n, no, t, true, y, yes}]
+                                                         [--settings]
                                                          [--tags]
                                                          [--version-policy {ServiceManaged}]
   examples:
   - summary: |-
       Enable the Agent Sandbox capability
-    syntax: az workload-manager workload-space capability create --resource-group rg-workload --space-name managed-agents-prod --capability-name agentSandbox --location eastus2 --kind AgentSandbox --version-policy ServiceManaged
+    syntax: az workload-manager workload-space capability create --resource-group rg-workload --space-name managed-agents-prod --capability-name agentSandbox --kind AgentSandbox --version-policy ServiceManaged
   requiredParameters:
   - isRequired: true
     name: --capability-name --name -n
     summary: |-
       The name of the Capability.
+  - isRequired: true
+    name: --kind
+    acceptedValues: AgentSandbox, PodSnapshotRestore
+    summary: |-
+      Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type; e.g. ApiApps are a kind of Microsoft.Web/sites type.  If supported, the resource provider must validate and persist this value.
+    groupName: Resource Arguments
   - isRequired: true
     name: --resource-group -g
     summary: |-
@@ -52,23 +59,20 @@ directCommands:
     summary: |-
       The related change reference ID for this resource operation.
     groupName: Global Policy Arguments
-  - name: --kind
-    acceptedValues: AgentSandbox, PodSnapshotRestore
-    summary: |-
-      Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type; e.g. ApiApps are a kind of Microsoft.Web/sites type.  If supported, the resource provider must validate and persist this value.
-    groupName: Resource Arguments
   - name: --location -l
     summary: |-
-      The geo-location where the resource lives  When not specified, the location of the resource group will be used.
-    groupName: Resource Arguments
+      Deprecated and ignored. Set location on the workload space.
   - name: --no-wait
     acceptedValues: 0, 1, f, false, n, no, t, true, y, yes
     summary: |-
       Do not wait for the long-running operation to finish.
+  - name: --settings
+    summary: |-
+      Capability-specific configuration entries. AKS core capabilities require this collection to be empty or omitted.  Support shorthand-syntax, json-file and yaml-file. Try "??" to show more.
+    groupName: Properties Arguments
   - name: --tags
     summary: |-
-      Resource tags.  Support shorthand-syntax, json-file and yaml-file. Try "??" to show more.
-    groupName: Resource Arguments
+      Deprecated and ignored. Set tags on the workload space.  Support shorthand-syntax, json-file and yaml-file. Try "??" to show more.
   - name: --version-policy
     acceptedValues: ServiceManaged
     summary: |-
@@ -316,6 +320,7 @@ directCommands:
                                                          [--ids]
                                                          [--no-wait {0, 1, f, false, n, no, t, true, y, yes}]
                                                          [--resource-group]
+                                                         [--settings]
                                                          [--space-name]
                                                          [--subscription]
                                                          [--tags]
@@ -349,6 +354,10 @@ directCommands:
     summary: |-
       Name of resource group. You can configure the default group using `az configure --defaults group=<name>`.
     groupName: Resource Id Arguments
+  - name: --settings
+    summary: |-
+      Capability-specific configuration entries. AKS core capabilities require this collection to be empty or omitted.  Support shorthand-syntax, json-file and yaml-file. Try "??" to show more.
+    groupName: Properties Arguments
   - name: --space-name
     summary: |-
       The name of the WorkloadSpace.
@@ -359,8 +368,7 @@ directCommands:
     groupName: Resource Id Arguments
   - name: --tags
     summary: |-
-      Resource tags.  Support shorthand-syntax, json-file and yaml-file. Try "??" to show more.
-    groupName: Properties Arguments
+      Deprecated and ignored. Set tags on the workload space.  Support shorthand-syntax, json-file and yaml-file. Try "??" to show more.
   - name: --version-policy
     acceptedValues: ServiceManaged
     summary: |-
