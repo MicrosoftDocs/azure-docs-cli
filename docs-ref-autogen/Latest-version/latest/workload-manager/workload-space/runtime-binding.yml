@@ -17,12 +17,12 @@ directCommands:
   sourceType: Extension
   syntax: >-
     az workload-manager workload-space runtime-binding create --binding-name --name
+                                                              --kind {Kubernetes, ServerlessContainers}
                                                               --resource-group
                                                               --space-name
                                                               [--acquire-policy-token]
                                                               [--change-reference]
                                                               [--identity-profile]
-                                                              [--kind {Kubernetes, ServerlessContainers}]
                                                               [--location]
                                                               [--managed]
                                                               [--network-profile]
@@ -32,18 +32,24 @@ directCommands:
   examples:
   - summary: |-
       Attach a referenced Kubernetes runtime binding
-    syntax: az workload-manager workload-space runtime-binding create --resource-group rg-workload --space-name managed-agents-prod --binding-name customer-aks --location eastus2 --kind Kubernetes --referenced "{resource-id:/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/aks-rg/providers/Microsoft.ContainerService/managedClusters/aks-prod}"
+    syntax: az workload-manager workload-space runtime-binding create --resource-group rg-workload --space-name managed-agents-prod --binding-name customer-aks --kind Kubernetes --referenced "{resource-id:/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/aks-rg/providers/Microsoft.ContainerService/managedClusters/aks-prod}"
   - summary: |-
       Create a managed Kubernetes runtime binding
-    syntax: az workload-manager workload-space runtime-binding create --resource-group rg-workload --space-name managed-agents-prod --binding-name kubernetes-default --location eastus2 --kind Kubernetes --managed "{managed-profile:{offering:Automatic}}"
+    syntax: az workload-manager workload-space runtime-binding create --resource-group rg-workload --space-name managed-agents-prod --binding-name kubernetes-default --kind Kubernetes --managed "{managed-profile:{offering:Automatic}}"
   - summary: |-
       Create a managed serverless container runtime binding
-    syntax: az workload-manager workload-space runtime-binding create --resource-group rg-workload --space-name managed-agents-prod --binding-name serverless-default --location eastus2 --kind ServerlessContainers --managed "{managed-profile:{provider:ACI}}" --identity-profile "{execution-identity:{service-managed:{},scope:SandboxGroup}}"
+    syntax: az workload-manager workload-space runtime-binding create --resource-group rg-workload --space-name managed-agents-prod --binding-name serverless-default --kind ServerlessContainers --managed "{managed-profile:{provider:ACI}}" --identity-profile "{execution-identity:{service-managed:{},scope:SandboxGroup}}"
   requiredParameters:
   - isRequired: true
     name: --binding-name --name -n
     summary: |-
       The name of the RuntimeBinding.
+  - isRequired: true
+    name: --kind
+    acceptedValues: Kubernetes, ServerlessContainers
+    summary: |-
+      Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type; e.g. ApiApps are a kind of Microsoft.Web/sites type.  If supported, the resource provider must validate and persist this value.
+    groupName: Resource Arguments
   - isRequired: true
     name: --resource-group -g
     summary: |-
@@ -65,15 +71,9 @@ directCommands:
     summary: |-
       The runtime identity configuration for a managed runtime.  Support shorthand-syntax, json-file and yaml-file. Try "??" to show more.
     groupName: Properties Arguments
-  - name: --kind
-    acceptedValues: Kubernetes, ServerlessContainers
-    summary: |-
-      Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type; e.g. ApiApps are a kind of Microsoft.Web/sites type.  If supported, the resource provider must validate and persist this value.
-    groupName: Resource Arguments
   - name: --location -l
     summary: |-
-      The geo-location where the resource lives  When not specified, the location of the resource group will be used.
-    groupName: Resource Arguments
+      Deprecated and ignored. Set location on the workload space.
   - name: --managed
     summary: |-
       Support shorthand-syntax, json-file and yaml-file. Try "??" to show more.
@@ -92,8 +92,7 @@ directCommands:
     groupName: Properties Arguments
   - name: --tags
     summary: |-
-      Resource tags.  Support shorthand-syntax, json-file and yaml-file. Try "??" to show more.
-    groupName: Resource Arguments
+      Deprecated and ignored. Set tags on the workload space.  Support shorthand-syntax, json-file and yaml-file. Try "??" to show more.
   globalParameters:
   - name: --debug
     defaultValue: "False"
@@ -388,8 +387,7 @@ directCommands:
     groupName: Resource Id Arguments
   - name: --tags
     summary: |-
-      Resource tags.  Support shorthand-syntax, json-file and yaml-file. Try "??" to show more.
-    groupName: Properties Arguments
+      Deprecated and ignored. Set tags on the workload space.  Support shorthand-syntax, json-file and yaml-file. Try "??" to show more.
   globalParameters:
   - name: --debug
     defaultValue: "False"
