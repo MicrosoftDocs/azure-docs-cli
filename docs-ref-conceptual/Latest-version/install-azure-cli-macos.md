@@ -64,11 +64,11 @@ source $(brew --prefix)/etc/bash_completion.d/az
 
 There might be a minor version mismatch or other issue during homebrew installation. The Azure CLI
 doesn't use a Python virtual environment, so it relies on finding the installed Python version. A
-possible fix is to install and relink the `python@3.10` dependency from Homebrew.
+possible fix is to install and relink the `python@3.11` dependency from Homebrew.
 
 ```bash
-brew update && brew install python@3.10 && brew upgrade python@3.10
-brew link --overwrite python@3.10
+brew update && brew install python@3.11 && brew upgrade python@3.11
+brew link --overwrite python@3.11
 ```
 
 ### Azure CLI version 1.x is installed
