@@ -17,6 +17,7 @@ directCommands:
   sourceType: Extension
   syntax: >-
     az workload-manager workload-space runtime-link create --link-name --name
+                                                           --orchestrator-binding --orchestrator-binding-resource-id
                                                            --resource-group
                                                            --space-name
                                                            [--acquire-policy-token]
@@ -26,21 +27,25 @@ directCommands:
                                                            [--integration-profile]
                                                            [--location]
                                                            [--no-wait {0, 1, f, false, n, no, t, true, y, yes}]
-                                                           [--orchestrator-binding --orchestrator-binding-resource-id]
                                                            [--subnet-resource-id]
                                                            [--tags]
   examples:
   - summary: |-
       Create a Kubernetes-only runtime link
-    syntax: az workload-manager workload-space runtime-link create --resource-group rg-workload --space-name managed-agents-prod --link-name kubernetes-only --location eastus2 --orchestrator-binding /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-workload/providers/Microsoft.Compute/workloadSpaces/managed-agents-prod/runtimeBindings/customer-aks
+    syntax: az workload-manager workload-space runtime-link create --resource-group rg-workload --space-name managed-agents-prod --link-name kubernetes-only --orchestrator-binding /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-workload/providers/Microsoft.Compute/workloadSpaces/managed-agents-prod/runtimeBindings/customer-aks
   - summary: |-
       Create a runtime link between Kubernetes and serverless containers
-    syntax: az workload-manager workload-space runtime-link create --resource-group rg-workload --space-name managed-agents-prod --link-name default --location eastus2 --orchestrator-binding /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-workload/providers/Microsoft.Compute/workloadSpaces/managed-agents-prod/runtimeBindings/kubernetes-default --execution-binding /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-workload/providers/Microsoft.Compute/workloadSpaces/managed-agents-prod/runtimeBindings/serverless-default --capacity-profile "{minimum-nodes:1,maximum-nodes:100}"
+    syntax: az workload-manager workload-space runtime-link create --resource-group rg-workload --space-name managed-agents-prod --link-name default --orchestrator-binding /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-workload/providers/Microsoft.Compute/workloadSpaces/managed-agents-prod/runtimeBindings/kubernetes-default --execution-binding /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-workload/providers/Microsoft.Compute/workloadSpaces/managed-agents-prod/runtimeBindings/serverless-default --capacity-profile "{minimum-nodes:1,maximum-nodes:100}"
   requiredParameters:
   - isRequired: true
     name: --link-name --name -n
     summary: |-
       The name of the RuntimeLink.
+  - isRequired: true
+    name: --orchestrator-binding --orchestrator-binding-resource-id
+    summary: |-
+      The sibling runtime binding that provides orchestration.
+    groupName: Properties Arguments
   - isRequired: true
     name: --resource-group -g
     summary: |-
@@ -72,24 +77,18 @@ directCommands:
     groupName: Properties Arguments
   - name: --location -l
     summary: |-
-      The geo-location where the resource lives  When not specified, the location of the resource group will be used.
-    groupName: Resource Arguments
+      Deprecated and ignored. Set location on the workload space.
   - name: --no-wait
     acceptedValues: 0, 1, f, false, n, no, t, true, y, yes
     summary: |-
       Do not wait for the long-running operation to finish.
-  - name: --orchestrator-binding --orchestrator-binding-resource-id
-    summary: |-
-      The sibling runtime binding that provides orchestration.
-    groupName: Properties Arguments
   - name: --subnet-resource-id
     summary: |-
-      Resource ID of the subnet used by the runtime link.
+      The dedicated managed virtual node pool subnet in the bindings' shared virtual network. Required for customer networks; otherwise uses the space-owned subnet. Immutable after creation.
     groupName: Properties Arguments
   - name: --tags
     summary: |-
-      Resource tags.  Support shorthand-syntax, json-file and yaml-file. Try "??" to show more.
-    groupName: Resource Arguments
+      Deprecated and ignored. Set tags on the workload space.  Support shorthand-syntax, json-file and yaml-file. Try "??" to show more.
   globalParameters:
   - name: --debug
     defaultValue: "False"
@@ -379,8 +378,7 @@ directCommands:
     groupName: Resource Id Arguments
   - name: --tags
     summary: |-
-      Resource tags.  Support shorthand-syntax, json-file and yaml-file. Try "??" to show more.
-    groupName: Properties Arguments
+      Deprecated and ignored. Set tags on the workload space.  Support shorthand-syntax, json-file and yaml-file. Try "??" to show more.
   globalParameters:
   - name: --debug
     defaultValue: "False"
