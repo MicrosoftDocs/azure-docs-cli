@@ -1,7 +1,7 @@
 ---
 title: Azure CLI upcoming breaking changes | Microsoft Docs
 description: Learn about upcoming breaking changes to Azure CLI command groups, references, and parameters.
-ms.date: 12/10/2026
+ms.date: 12/21/2026
 ms.topic: concept-article
 ms.service: azure-cli
 ms.custom: devx-track-azurecli
@@ -68,14 +68,6 @@ The breaking changes listed in this section are planned for the next major relea
 [Link to batch node reference group](/cli/azure/batch/node)
 
 - The value 'retaineddata' of '--node-deallocation-option' has been deprecated and will be removed in 2.100.0 (June 2027), because Azure Batch API version 2026-10-01 removes it. Upload task data to Azure Storage in your task and use 'taskcompletion' instead.
-
-## cognitiveservices
-
-### `cognitiveservices agent`
-
-[Link to cognitiveservices agent reference group](/cli/azure/cognitiveservices/agent)
-
-- 'cognitiveservices agent' has been deprecated and will be removed in the first release after February 28, 2027.
 
 ## compute_recommender
 
