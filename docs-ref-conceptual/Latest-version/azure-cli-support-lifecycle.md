@@ -129,15 +129,15 @@ the public announcement of the retirement.
 
 ## Python dependency
 
-Azure CLI depends on Python version 3.10 or above. The following table summarizes the expected end
+Azure CLI depends on Python version 3.11 or above. The following table summarizes the expected end
 of support for each version of Python:
 
 | Python version | End of support date |
 |----------------|---------------------|
-| 3.10           | October 2026        |
 | 3.11           | October 2027        |
 | 3.12           | October 2028        |
 | 3.13           | October 2029        |
+| 3.14           | October 2030        |
 
 Azure CLI can only be supported on operating systems where the above versions of Python are
 supported.
