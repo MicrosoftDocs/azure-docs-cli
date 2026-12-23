@@ -279,6 +279,9 @@ directCommands:
   - summary: |-
       Initialize backup instance request for an AzureElasticSAN volume group
     syntax: az dataprotection backup-instance initialize --datasource-type AzureElasticSAN -l southeastasia --policy-id {esan_policy_id} --datasource-id {volume_group_id} --friendly-name myEsanBackupInstance --backup-configuration {backup_configuration}
+  - summary: |-
+      Initialize backup instance request for an Azure Database for PostgreSQL Flexible Server with physical backup
+    syntax: az dataprotection backup-instance initialize --datasource-type AzureDatabaseForPostgreSQLFlexibleServer -l centralus --policy-id {pgflex_policy_id} --datasource-id {pgflex_server_id} --backup-configuration backupconfig.json
   requiredParameters:
   - isRequired: true
     name: --datasource-id
@@ -304,7 +307,7 @@ directCommands:
     groupName: Global Policy Arguments
   - name: --backup-configuration
     summary: |-
-      Backup configuration for backup. Use this parameter to configure protection for AzureKubernetesService.
+      Backup configuration for backup. Use this parameter to configure protection for AzureKubernetesService, or to select the backup solution type (logical or physical) for AzureDatabaseForPostgreSQLFlexibleServer.
   - name: --change-reference
     summary: |-
       The related change reference ID for this resource operation.
@@ -362,7 +365,7 @@ directCommands:
 - uid: az_dataprotection_backup-instance_initialize-backupconfig
   name: az dataprotection backup-instance initialize-backupconfig
   summary: |-
-    Initialize JSON request body for initializing and configuring backup for AzureKubernetesService, AzureElasticSAN or AzureBlobs (for vaulted backups) resources. The generated JSON is meant for use with other CLI commands, and may not work as an input for non-CLI scenarios without modification.
+    Initialize JSON request body for initializing and configuring backup for AzureKubernetesService, AzureElasticSAN, AzureDatabaseForPostgreSQLFlexibleServer or AzureBlobs (for vaulted backups) resources. The generated JSON is meant for use with other CLI commands, and may not work as an input for non-CLI scenarios without modification.
   status: GA
   sourceType: Extension
   syntax: >-
@@ -371,6 +374,7 @@ directCommands:
                                                               [--auto-protection {false, true}]
                                                               [--auto-protection-exclusion-prefixes --exclusion-prefixes]
                                                               [--backup-hook-references --backup-hook-refs]
+                                                              [--backup-solution-type {LogicalBackup, PhysicalBackup}]
                                                               [--change-reference]
                                                               [--container-list --vaulted-backup-containers]
                                                               [--excluded-namespaces]
@@ -403,6 +407,9 @@ directCommands:
   - summary: |-
       Initialize backup configuration for AzureElasticSAN
     syntax: az dataprotection backup-instance initialize-backupconfig --datasource-type AzureElasticSAN --resource-selectors volume001
+  - summary: |-
+      Initialize backup configuration for physical backup of an Azure Database for PostgreSQL Flexible Server
+    syntax: az dataprotection backup-instance initialize-backupconfig --datasource-type AzureDatabaseForPostgreSQLFlexibleServer --backup-solution-type PhysicalBackup
   requiredParameters:
   - isRequired: true
     name: --datasource-type
@@ -424,6 +431,10 @@ directCommands:
   - name: --backup-hook-references --backup-hook-refs
     summary: |-
       Property sets the hook reference to be executed during backup.
+  - name: --backup-solution-type
+    acceptedValues: LogicalBackup, PhysicalBackup
+    summary: |-
+      Type of backup to be taken (logical or physical). Use this parameter for DatasourceType AzureDatabaseForPostgreSQLFlexibleServer.
   - name: --change-reference
     summary: |-
       The related change reference ID for this resource operation.
