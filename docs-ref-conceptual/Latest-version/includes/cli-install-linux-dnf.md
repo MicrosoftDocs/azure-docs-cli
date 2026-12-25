@@ -6,7 +6,7 @@ ms.custom: devx-track-azurecli, linux-related-content
 ## Before you begin
 
 - Azure CLI [2.38.2][04] (released on June 21, 2024) is the last version supported on RHEL 7 and
-  Centos 7. Microsoft is no longer providing updates or bug fixes for these distributions.
+  CentOS 7. Microsoft is no longer providing updates or bug fixes for these distributions.
 
 - Use the `yum` package manager if you're using a Linux system that doesn't support the `dnf`
   package manager.

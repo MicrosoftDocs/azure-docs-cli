@@ -65,7 +65,7 @@ az ad sp list --display-name "Microsoft Graph" --query "[0].appRoles[?value=='Us
 
 This section shows example queries for storage accounts.
 
-- This example returns the primary endpoints for all tables a storage account.
+- This example returns the primary endpoints for all tables in a storage account.
 
 ### [Bash](#tab/bash)
 
@@ -105,7 +105,7 @@ az vm list --resource-group QueryDemo --query "[?storageProfile.osDisk.diskSizeG
 az vm list --resource-group QueryDemo --query "[?storageProfile.osDisk.diskSizeGb >=``50``].{Name:name,  admin:osProfile.adminUsername, DiskSize:storageProfile.osDisk.diskSizeGb }" --output table
 ```
 
-Notice the extra escape characters (`` ` ``) surrounding the 50 in the command previous. The extra
+Notice the extra escape characters (`` ` ``) surrounding the 50 in the previous command. The extra
 escape characters are present because Azure CLI commands are considered Command Prompt scripts. Take
 into consideration the built-in parsing of both PowerShell and of a Command Prompt. Azure CLI will
 only receive a symbol if it still exists after 2 rounds of parsing. For more information about other

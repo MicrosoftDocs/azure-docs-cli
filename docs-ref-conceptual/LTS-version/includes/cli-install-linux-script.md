@@ -5,7 +5,7 @@ ms.custom: devx-track-azurecli, linux-related-content
 
 ## Before you begin
 
-It's strongly recommend to install the CLI with a package manager. A package manager makes sure you always get the latest updates, and guarantees the stability of CLI components. Check and see if there's a package for your distribution before installing manually.
+It's strongly recommended to install the CLI with a package manager. A package manager makes sure you always get the latest updates, and guarantees the stability of CLI components. Check and see if there's a package for your distribution before installing manually.
 
 The install script for the Azure CLI requires the following software:
 
