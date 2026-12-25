@@ -198,7 +198,7 @@ When a certificate is broken or outdated on a machine, you might receive an erro
 curl failed to verify the legitimacy of the server, and therefore couldn't establish a secure
 connection. Update your certificate to correct the problem.
 
-```bach
+```bash
 sudo zypper update-ca-certificates
 ```
 
