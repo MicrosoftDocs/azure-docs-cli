@@ -66,6 +66,9 @@ source ~/.bashrc   # or: source ~/.zshrc
 
 ## PowerShell
 
+> [!IMPORTANT]
+> `Switch-Az` requires PowerShell 7.6 or later. Windows PowerShell 5.1 isn't supported and uses a different `$PROFILE` file.
+
 ### 1. Create the profile if needed
 
 Run this command in your PowerShell terminal. It creates the profile only if it doesn't already exist:
