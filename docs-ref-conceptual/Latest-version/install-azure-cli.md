@@ -30,9 +30,24 @@ in a Docker container and Azure Cloud Shell.
 
 - [Install on macOS][18]
 
+- [Install with Python (`pip`)](#install-with-python-pip)
+
 - [Run in Docker container][20]
 
 - [Run in Azure Cloud Shell][16]
+
+### Install with Python (`pip`)
+
+When a native OS package manager isn't available or you want an isolated user-space installation, you can install the Azure CLI on Windows, Linux, or macOS using Python and `pip` inside a virtual environment:
+
+```bash
+python3 -m venv azure-cli-env
+source azure-cli-env/bin/activate  # On Windows: azure-cli-env\Scripts\activate
+pip install azure-cli
+```
+
+> [!NOTE]
+> Installing with `pip` isn't officially supported as a primary distribution channel on all platforms, and you're responsible for managing Python dependencies and upgrades (`pip install --upgrade azure-cli`).
 
 ## FAQ
 
