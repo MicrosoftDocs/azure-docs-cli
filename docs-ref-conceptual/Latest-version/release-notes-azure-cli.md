@@ -4586,8 +4586,8 @@ Version 2.49.0
 
 ### NetAppFiles
 
-* [BREAKING CHANGE] `az netappfiles volume create`: Remove optional parameter `--vault-id` as this is not longer needed
-* [BREAKING CHANGE] `az netappfiles vault list`: Remove command `vault list` as this is not longer needed
+* [BREAKING CHANGE] `az netappfiles volume create`: Remove optional parameter `--vault-id` as this is no longer needed
+* [BREAKING CHANGE] `az netappfiles vault list`: Remove command `vault list` as this is no longer needed
 * `az netappfiles account create`: Add optional parameter `--identity-type`
 * `az netappfiles account ad add`: Add optional parameter `--preferred-servers-for-ldap-client`
 * `az netappfiles volume create`: Add optional parameter `--is-large-volume`
