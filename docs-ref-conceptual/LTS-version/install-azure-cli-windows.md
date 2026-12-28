@@ -124,7 +124,7 @@ version to the _same location_.
 
 ## Migrate to 64-bit Azure CLI
 
-Starting from 2.51.0, Azure CLI also provides 64-bit MSI which is recommended for better performance.
+Starting from 2.51.0, Azure CLI also provides a 64-bit MSI, which is recommended for better performance.
 
 Follow these steps to migrate to Azure CLI 64-bit:
 1. Check your current CLI version and installed extensions by running `az --version`.
