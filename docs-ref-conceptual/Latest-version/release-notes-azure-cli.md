@@ -1,13 +1,165 @@
 ---
 title: Release notes & updates – Azure CLI | Microsoft Docs
 description: Learn about the latest Azure Command-Line Interface (CLI) release notes and updates for both the current and beta versions of the CLI
-ms.date: 12/08/2026
+ms.date: 01/05/2027
 ms.service: azure-cli
 ms.custom: devx-track-azurecli
 keywords: azure cli updates, azure cli notes, azure cli versions
 ---
 
 # Azure CLI release notes
+
+## January 05, 2027
+
+Version 2.95.0
+
+### ACR
+
+* `az acr network-rule`: Remove outdated subnet argument deprecation warnings
+* `az acr build`: Fix recursive `.dockerignore` matching at the context root
+
+### AKS
+
+* [BREAKING CHANGE] `az aks create`, `az aks update`: Resolve `--attach-acr` names in the cluster resource group and require a full registry ID for other scopes
+* [BREAKING CHANGE] `az aks create`, `az aks update`, `az aks nodepool add`, `az aks command invoke`: Require regular files without links for local upload inputs
+* [BREAKING CHANGE] `az aks install-cli`: Require HTTPS and matching SHA-256 checksums for direct kubectl and kubelogin downloads
+* `az aks install-cli`: Install kubectl and kubelogin from `mcr.azure.cn` in AzureChinaCloud
+* `az aks create`, `az aks update`: Add support for service tags in `--api-server-authorized-ip-ranges`
+* `az aks create`: Let AKS provision the managed system pool for Automatic clusters. Initial pool settings such as `--node-vm-size` and `--node-count` no longer apply. The CLI warns when `--enable-fips-image` or `--enable-encryption-at-host` is ignored. For custom VNets, use `--system-node-subnet-id`, `--node-subnet-id` and `--apiserver-subnet-id` together instead of `--vnet-subnet-id`. Enable Azure Container Storage v1 after adding a supported User pool.
+* `az aks nodepool update`: Apply Secure Boot and maximum unavailable settings when profiles are absent
+* `az aks install-cli`: Validate kubectl and kubelogin versions before download
+
+### App Config
+
+* `az appconfig enhanced-feature-flag set`: Save object, number and bool filter parameters in `--flag` as JSON strings
+* Enhanced Feature Flag Import/Export
+* `az appconfig enhanced-feature-flag list/delete`: Fix null label filter
+
+### App Service
+
+* `az functionapp flex-migration start`: Reuse the source app's existing storage access when no storage account is specified
+* `az webapp create`: Log app-setting names instead of values at INFO
+* `az webapp deployment slot create`: Copy storage mount access keys from the configuration source when using `--configuration-source`
+* `az functionapp deployment slot create`: Copy storage mount access keys from the configuration source when using `--configuration-source`
+* `az webapp show-runtime-version`: Add preview command to show the resolved platform runtime version running on a Linux web app
+* `az webapp deployment rollback list-targets`: Add preview command to list previous deployments that a web app can be rolled-back to
+* `az webapp deployment rollback start`: Add preview command to roll back a web app to a previous deployment
+* Fix #34518: `az webapp traffic-routing set`: Fix wrong slot host name for apps with a unique default hostname
+
+### ARM
+
+* `az bicep`: Fix pinned compiler startup failure during installation
+
+### ARO
+
+* `az aro`: Fix requests being sent to the public cloud endpoint in sovereign clouds
+
+### Backup
+
+* `az backup restore files mount-rp`: Fix failure when tracking the recovery point provisioning operation
+
+### Batch
+
+* Upgrade azure-mgmt-batch from 17.3.0 to 19.0.0
+* `az batch account create`, `az batch account set`: `--public-network-access` accepts `SecuredByPerimeter`
+* `az batch job set`, `az batch job reset`, `az batch job-schedule set`, `az batch job-schedule reset`, `az batch pool set`, `az batch node user reset`: Ask for the properties to set, as arguments or in a non-empty `--json-file`, instead of showing a traceback
+* `az batch pool create`: Name `--upgrade-policy-mode` instead of `--mode` in argument errors
+* `az batch account network-profile set`, `az batch account network-profile network-rule add`, `az batch account network-profile network-rule delete`: Ask for `--profile` instead of showing a traceback when it's missing
+* `az batch account create`, `az batch account set`: Show the missing `--encryption-key-identifier` error without a traceback when `--encryption-key-source` is `Microsoft.KeyVault`
+* `az batch account show`, `az batch account network-profile show`, `az batch account network-profile set`, `az batch account network-profile network-rule list`, `az batch account network-profile network-rule add`, `az batch account network-profile network-rule delete`: Name `--resource-group` and `--name` in the error when the saved account can't be found, and show it without a traceback
+* `az batch task create`: Report a missing `--task-id` or `--command-line` without a traceback when no `--json-file` is given
+
+### Cognitive Services
+
+* [BREAKING CHANGE] `az cognitiveservices account costcontrol`:  Use short flags `--name` and `-n` for account name to align with other Cognitive Services commands. Use short flag `-c` for Cost Control name.
+* [BREAKING CHANGE] `az cognitiveservices account project costcontrol`: Use short flags `--name` and `-n` for account name to align with other Cognitive Services commands. Use short flag `-c` for Cost Control name. Use short flag `-p` for Foundry project name.
+* `az cognitiveservices agent`: [BREAKING CHANGE] Remove the deprecated command group. Customers should use `azd ai agent` commands instead in the azd CLI
+* `az cognitiveservices account project`: Add short flag `-p` for Foundry project name in all commands in this group
+* `az cognitiveservices account recover`: Preserve identity for BYO AKS accounts
+
+### Compute
+
+* `az vm create/update`: Add `--imds-use-local-file-rules` to configure IMDS local file rules
+* `az vmss create/update`: Add `--imds-use-local-file-rules` to configure IMDS local file rules
+* `az vm/vmss identity assign`: Fix unnecessary assignment-permission checks on existing user-assigned identities by submitting only requested identities
+* `az vm boot-diagnostics enable/disable`: Fix output flattening errors on VMs with extensions
+* `az vm/vmss create`: Suppress Trusted Launch upgrade advisory for confidential VMs
+* `az compute-recommender compute-placement-score`: Add new command to generate placement scores for regular-priority VMs
+* `az vm create`: Fix rejection of `Auto` for `--zone-placement-policy`
+
+### Container app
+
+* `az containerapp create/update/up`, `az containerapp revision copy`, `az containerapp job create/update/start`: Accept JSON for `--env-vars`, `--set-env-vars` and `--replace-env-vars`, also from a file with `@<file>`
+* `az containerapp create`, `az containerapp secret set`, `az containerapp job create`, `az containerapp job secret set`: Accept JSON for `--secrets`, also from a file with `@<file>`
+* `az containerapp up`: Use safely resolved Docker executable paths for local buildpack checks, ACR login, and image pushes
+* Fix #33548: `az containerapp job start`: Fix `--image` being replaced with the quickstart image when `--registry-identity` is `system`
+* `az containerapp create/update`: Fix `--env-vars` to treat a value as a secret reference only when it starts with `secretref`
+
+### Cosmos DB
+
+* `az cosmosdb sql role assignment create`: Fix scopes and role definition IDs with different casing (e.g. `resourcegroups`) being prefixed with the account path again
+
+### Event Hubs
+
+* Fix #31046: `az eventhubs namespace network-rule-set virtual-network-rule add`: Fix KeyError when `ignore-missing-endpoint` is not given
+
+### Key Vault
+
+* `az keyvault`: Validate vault and Managed HSM endpoints against the active cloud’s DNS suffixes to prevent exposing tokens if the endpoint is injected. Command will print a warning if it detects mismatch, and we plan to block the execution in a future release.
+* `az keyvault ekm-connection private-endpoint`: Add preview commands to manage EKM private endpoints and inspect operation status
+* `az keyvault ekm-connection create/update`: Add preview `--connectivity-mode` support for EKM Private Link
+
+### Monitor
+
+* `az monitor metrics list`: Fix `--namespace` and `--metadata` being ignored
+
+### MySQL
+
+* `az mysql flexible-server create/update`: Add `--private-outbound-subnet` for private outbound connectivity
+* `az mysql flexible-server create/update`: Validate private outbound subnet arguments before command execution
+
+### Network
+
+* `az network application-gateway create`: Add `--enable-confidential-compute` to support Confidential Compute
+* `az network application-gateway update`: Add `--deployment-tier` parameter
+* `az network express-route auth/port authorization list-keys`: Add commands to retrieve authorization key
+* `az network virtual-appliance create/update`: Add `--address-family` for IPv4-only and dual-stack deployments
+* `az network virtual-appliance show/list`: Expose IPv6 address properties
+
+### Packaging
+
+* [BREAKING CHANGE] Drop Python 3.10 support
+* Run Azure CLI in Python safe path mode for RPM, Homebrew cask and Linux/macOS pip installations
+
+### Policy
+
+* `az policy definition create/version create`: Make `--rules` required, since the service rejects definitions without a policy rule
+
+### PostgreSQL
+
+* [BREAKING CHANGE] az postgres flexible-server create/update: Remove --fips-mode argument
+
+### Profile
+
+* `az login`: Add `--federated-credential-provider github` to refresh GitHub Actions OIDC tokens automatically in long-running jobs
+
+### Role
+
+* [BREAKING CHANGE] `az ad sp create-for-rbac`, `az ad app credential reset`, `az ad sp credential reset`: Key Vault certificates created with `--create-cert` and `--keyvault` now always use a new key, including when Key Vault renews them
+* [BREAKING CHANGE] `az ad sp create-for-rbac`, `az ad app credential reset`, `az ad sp credential reset`: Fail with `--create-cert` and `--keyvault` if the Key Vault certificate is not created successfully, without changing existing credentials
+* `az role assignment create`: Make `--condition`, `--condition-version`, and `--description` GA
+
+### Service Bus
+
+* Fix #31046: `az servicebus namespace network-rule-set virtual-network-rule add`: Fix KeyError when `ignore-missing-endpoint` is not given
+
+### Service Fabric
+
+* Fix #34577: `az sf application update`: Fix health policy update crash and field mapping
+
+### Storage
+
+* `az storage copy`: Use a SAS scoped to the copy source instead of an account SAS when the CLI generates the source SAS
 
 ## December 08, 2026
 
