@@ -66,6 +66,8 @@ directCommands:
   name: az keyvault ekm-connection create
   summary: |-
     Create the EKM connection.
+  description: |-
+    In PrivateEndpoint mode, host is the name of an EKM private endpoint whose connection has been approved by the Private Link Service owner. The proxy CA certificates are required in both modes.
   status: GA
   sourceType: Core
   editLink: https://github.com/Azure/azure-cli/blob/dev/src/azure-cli/azure/cli/command_modules/keyvault/_help.py
@@ -74,15 +76,23 @@ directCommands:
                                       --server-ca-certificate
                                       [--acquire-policy-token]
                                       [--change-reference]
+                                      [--connectivity-mode {PrivateEndpoint, Public}]
                                       [--hsm-name]
                                       [--id]
                                       [--path-prefix]
                                       [--server-cn --server-subject-common-name]
+  examples:
+  - summary: |-
+      Connect to an EKM proxy over the public network.
+    syntax: az keyvault ekm-connection create --hsm-name MyHSM --host proxy.example.com --path-prefix /api/v1 --server-ca-certificate proxy-ca.pem
+  - summary: |-
+      Connect to an approved EKM private endpoint.
+    syntax: az keyvault ekm-connection create --hsm-name MyHSM --host ekm-proxy-pe --connectivity-mode PrivateEndpoint --path-prefix /api/v1 --server-ca-certificate proxy-ca.pem --server-cn proxy.example.com
   requiredParameters:
   - isRequired: true
     name: --host
     summary: |-
-      EKM proxy host (FQDN or FQDN:port). If port is omitted, 443 is assumed.
+      EKM proxy host (FQDN) in Public mode, or the private endpoint name in PrivateEndpoint mode. Use port 443 for Public mode.
     groupName: EKM Connection Arguments
   - isRequired: true
     name: --server-ca-certificate
@@ -98,6 +108,12 @@ directCommands:
     summary: |-
       The related change reference ID for this resource operation.
     groupName: Global Policy Arguments
+  - name: --connectivity-mode
+    acceptedValues: PrivateEndpoint, Public
+    summary: |-
+      Connectivity mode for the EKM proxy. The service defaults to Public when omitted.
+    isPreview: true
+    groupName: EKM Connection Arguments
   - name: --hsm-name
     summary: |-
       Name of the HSM. Can be omitted if --id is specified.
@@ -247,18 +263,28 @@ directCommands:
   name: az keyvault ekm-connection update
   summary: |-
     Update the EKM connection.
+  description: |-
+    Omitted fields retain their current values. Specify host when changing connectivity mode.
   status: GA
   sourceType: Core
   editLink: https://github.com/Azure/azure-cli/blob/dev/src/azure-cli/azure/cli/command_modules/keyvault/_help.py
   syntax: >-
     az keyvault ekm-connection update [--acquire-policy-token]
                                       [--change-reference]
+                                      [--connectivity-mode {PrivateEndpoint, Public}]
                                       [--host]
                                       [--hsm-name]
                                       [--id]
                                       [--path-prefix]
                                       [--server-ca-certificate]
                                       [--server-cn --server-subject-common-name]
+  examples:
+  - summary: |-
+      Switch an EKM connection to an approved private endpoint.
+    syntax: az keyvault ekm-connection update --hsm-name MyHSM --connectivity-mode PrivateEndpoint --host ekm-proxy-pe
+  - summary: |-
+      Switch an EKM connection back to a public proxy.
+    syntax: az keyvault ekm-connection update --hsm-name MyHSM --connectivity-mode Public --host proxy.example.com
   optionalParameters:
   - name: --acquire-policy-token
     summary: |-
@@ -268,9 +294,15 @@ directCommands:
     summary: |-
       The related change reference ID for this resource operation.
     groupName: Global Policy Arguments
+  - name: --connectivity-mode
+    acceptedValues: PrivateEndpoint, Public
+    summary: |-
+      Connectivity mode for the EKM proxy. Preserves the existing mode when omitted.
+    isPreview: true
+    groupName: EKM Connection Arguments
   - name: --host
     summary: |-
-      EKM proxy host (FQDN or FQDN:port). If port is omitted, 443 is assumed.
+      EKM proxy host (FQDN) in Public mode, or the private endpoint name in PrivateEndpoint mode. Required when changing connectivity mode. Use port 443 for Public mode.
     groupName: EKM Connection Arguments
   - name: --hsm-name
     summary: |-
@@ -325,8 +357,16 @@ commands:
 - az_keyvault_ekm-connection_check
 - az_keyvault_ekm-connection_create
 - az_keyvault_ekm-connection_delete
+- az_keyvault_ekm-connection_private-endpoint
+- az_keyvault_ekm-connection_private-endpoint_create
+- az_keyvault_ekm-connection_private-endpoint_delete
+- az_keyvault_ekm-connection_private-endpoint_list
+- az_keyvault_ekm-connection_private-endpoint_operation
+- az_keyvault_ekm-connection_private-endpoint_operation_show
+- az_keyvault_ekm-connection_private-endpoint_show
+- az_keyvault_ekm-connection_private-endpoint_wait
 - az_keyvault_ekm-connection_show
 - az_keyvault_ekm-connection_update
 metadata:
-  ms.date: 10/15/2026
+  ms.date: 12/22/2026
   description: Manage External Key Manager (EKM) connection for a Managed HSM.

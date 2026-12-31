@@ -264,7 +264,7 @@ directCommands:
     groupName: Dapr Arguments
   - name: --env-vars
     summary: |-
-      A list of environment variable(s) for the container. Space-separated values in 'key=value' format. Empty string to clear existing values. Prefix value with 'secretref:' to reference a secret.
+      A list of environment variable(s) for the container. Space-separated values in 'key=value' format. Empty string to clear existing values. Prefix value with 'secretref:' to reference a secret. Also accepts JSON, inline or from a file with `@<file>`: an object {"key": "value"} or a list of {"name": ..., "value": ...} and {"name": ..., "secretRef": ...} items, the format of 'properties.template.containers[].env' in 'az containerapp show'.
     groupName: Container Arguments
   - name: --environment
     summary: |-
@@ -349,7 +349,7 @@ directCommands:
       Path to mount all secrets e.g. mnt/secrets.
   - name: --secrets -s
     summary: |-
-      A list of secret(s) for the container app. Space-separated values in 'key=value' format.
+      A list of secret(s) for the container app. Space-separated values in 'key=value' format. Also accepts JSON, inline or from a file with `@<file>`: an object {"key": "value"} or a list of {"name": ..., "value": ...} and {"name": ..., "keyVaultUrl": ..., "identity": ...} items, the format of 'secret list --show-values'.
     groupName: Configuration Arguments
   - name: --system-assigned
     defaultValue: "False"
@@ -710,7 +710,7 @@ directCommands:
     groupName: Runtime Arguments
   - name: --env-vars
     summary: |-
-      A list of environment variable(s) for the container. Space-separated values in 'key=value' format. Empty string to clear existing values. Prefix value with 'secretref:' to reference a secret.
+      A list of environment variable(s) for the container. Space-separated values in 'key=value' format. Empty string to clear existing values. Prefix value with 'secretref:' to reference a secret. Also accepts JSON, inline or from a file with `@<file>`: an object {"key": "value"} or a list of {"name": ..., "value": ...} and {"name": ..., "secretRef": ...} items, the format of 'properties.template.containers[].env' in 'az containerapp show'.
     groupName: Container Arguments
   - name: --environment
     summary: |-
@@ -825,7 +825,7 @@ directCommands:
       Path to mount all secrets e.g. mnt/secrets.
   - name: --secrets -s
     summary: |-
-      A list of secret(s) for the container app. Space-separated values in 'key=value' format.
+      A list of secret(s) for the container app. Space-separated values in 'key=value' format. Also accepts JSON, inline or from a file with `@<file>`: an object {"key": "value"} or a list of {"name": ..., "value": ...} and {"name": ..., "keyVaultUrl": ..., "identity": ...} items, the format of 'secret list --show-values'.
     groupName: Configuration Arguments
   - name: --service-principal-client-id --sp-cid
     summary: |-
@@ -1661,7 +1661,7 @@ directCommands:
     groupName: Github Repo Arguments
   - name: --env-vars
     summary: |-
-      A list of environment variable(s) for the container. Space-separated values in 'key=value' format. Empty string to clear existing values. Prefix value with 'secretref:' to reference a secret.
+      A list of environment variable(s) for the container. Space-separated values in 'key=value' format. Empty string to clear existing values. Prefix value with 'secretref:' to reference a secret. Also accepts JSON, inline or from a file with `@<file>`: an object {"key": "value"} or a list of {"name": ..., "value": ...} and {"name": ..., "secretRef": ...} items, the format of 'properties.template.containers[].env' in 'az containerapp show'.
     groupName: Container Arguments
   - name: --environment
     summary: |-
@@ -1872,7 +1872,7 @@ directCommands:
     isPreview: true
   - name: --env-vars
     summary: |-
-      A list of environment variable(s) for the container. Space-separated values in 'key=value' format. Empty string to clear existing values. Prefix value with 'secretref:' to reference a secret.
+      A list of environment variable(s) for the container. Space-separated values in 'key=value' format. Empty string to clear existing values. Prefix value with 'secretref:' to reference a secret. Also accepts JSON, inline or from a file with `@<file>`: an object {"key": "value"} or a list of {"name": ..., "value": ...} and {"name": ..., "secretRef": ...} items, the format of 'properties.template.containers[].env' in 'az containerapp show'.
     groupName: Container Arguments
   - name: --environment
     summary: |-
@@ -2073,6 +2073,16 @@ directCommands:
           --scale-rule-type my-custom-type \
           --scale-rule-metadata key=value key2=value2 \
           --scale-rule-auth triggerparam=secretref triggerparam=secretref
+  - summary: |-
+      Add or update environment variables from a JSON file such as {"KEY1":"value1","KEY2":"secretref:mysecret"}. In PowerShell, quote the argument ('@env.json').
+    syntax: >-
+      az containerapp update -n my-containerapp -g MyResourceGroup \
+          --set-env-vars @env.json
+  - summary: |-
+      Replace all environment variables with the ones in a JSON file, such as the env list of another container app exported with 'az containerapp show'.
+    syntax: >-
+      az containerapp update -n my-containerapp -g MyResourceGroup \
+          --replace-env-vars @env.json
   optionalParameters:
   - name: --acquire-policy-token
     summary: |-
@@ -2137,7 +2147,7 @@ directCommands:
     groupName: Environment variables Arguments
   - name: --replace-env-vars
     summary: |-
-      Replace environment variable(s) in container. Other existing environment variables are removed. Space-separated values in 'key=value' format. If stored as a secret, value must start with 'secretref:' followed by the secret name.
+      Replace environment variable(s) in container. Other existing environment variables are removed. Space-separated values in 'key=value' format. If stored as a secret, value must start with 'secretref:' followed by the secret name. Also accepts JSON, inline or from a file with `@<file>`: an object {"key": "value"} or a list of {"name": ..., "value": ...} and {"name": ..., "secretRef": ...} items, the format of 'properties.template.containers[].env' in 'az containerapp show'.
     groupName: Environment variables Arguments
   - name: --resource-group -g
     summary: |-
@@ -2173,7 +2183,7 @@ directCommands:
     groupName: Container Arguments
   - name: --set-env-vars
     summary: |-
-      Add or update environment variable(s) in container. Existing environment variables are not modified. Space-separated values in 'key=value' format. If stored as a secret, value must start with 'secretref:' followed by the secret name.
+      Add or update environment variable(s) in container. Existing environment variables are not modified. Space-separated values in 'key=value' format. If stored as a secret, value must start with 'secretref:' followed by the secret name. Also accepts JSON, inline or from a file with `@<file>`: an object {"key": "value"} or a list of {"name": ..., "value": ...} and {"name": ..., "secretRef": ...} items, the format of 'properties.template.containers[].env' in 'az containerapp show'.
     groupName: Environment variables Arguments
   - name: --subscription
     summary: |-
@@ -2408,7 +2418,7 @@ directCommands:
     groupName: Environment variables Arguments
   - name: --replace-env-vars
     summary: |-
-      Replace environment variable(s) in container. Other existing environment variables are removed. Space-separated values in 'key=value' format. If stored as a secret, value must start with 'secretref:' followed by the secret name.
+      Replace environment variable(s) in container. Other existing environment variables are removed. Space-separated values in 'key=value' format. If stored as a secret, value must start with 'secretref:' followed by the secret name. Also accepts JSON, inline or from a file with `@<file>`: an object {"key": "value"} or a list of {"name": ..., "value": ...} and {"name": ..., "secretRef": ...} items, the format of 'properties.template.containers[].env' in 'az containerapp show'.
     groupName: Environment variables Arguments
   - name: --resource-group -g
     summary: |-
@@ -2459,7 +2469,7 @@ directCommands:
     groupName: Container Arguments
   - name: --set-env-vars
     summary: |-
-      Add or update environment variable(s) in container. Existing environment variables are not modified. Space-separated values in 'key=value' format. If stored as a secret, value must start with 'secretref:' followed by the secret name.
+      Add or update environment variable(s) in container. Existing environment variables are not modified. Space-separated values in 'key=value' format. If stored as a secret, value must start with 'secretref:' followed by the secret name. Also accepts JSON, inline or from a file with `@<file>`: an object {"key": "value"} or a list of {"name": ..., "value": ...} and {"name": ..., "secretRef": ...} items, the format of 'properties.template.containers[].env' in 'az containerapp show'.
     groupName: Environment variables Arguments
   - name: --source
     summary: |-

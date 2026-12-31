@@ -724,6 +724,9 @@ directCommands:
       Create a kubernetes cluster with authorized apiserver IP ranges.
     syntax: az aks create -g MyResourceGroup -n MyManagedCluster --api-server-authorized-ip-ranges 193.168.1.0/24,194.168.1.0/24,195.168.1.0
   - summary: |-
+      Create a cluster allowing an Azure service tag and a CIDR range to access the API server.
+    syntax: az aks create -g MyResourceGroup -n MyManagedCluster --api-server-authorized-ip-ranges AzureCloud.eastus2,193.168.1.0/24
+  - summary: |-
       Create a kubernetes cluster which enables managed identity.
     syntax: az aks create -g MyResourceGroup -n MyManagedCluster --enable-managed-identity
   - summary: |-
@@ -880,7 +883,9 @@ directCommands:
       Resource ID of Azure Monitor Private Link scope for Monitoring Addon.
   - name: --api-server-authorized-ip-ranges
     summary: |-
-      Comma-separated list of authorized apiserver IP ranges. Set to 0.0.0.0/32 to restrict apiserver traffic to node pools.
+      Comma-separated list of authorized API server IP ranges or service tags. Set to 0.0.0.0/32 to restrict apiserver traffic to node pools.
+    description: |-
+      AKS validates service tag names and combinations. Service tags are supported for public clusters, including those using API Server VNet Integration.
   - name: --apiserver-subnet-id
     summary: |-
       The ID of a subnet in an existing VNet into which to assign control plane apiserver pods(requires --enable-apiserver-vnet-integration).
@@ -916,7 +921,7 @@ directCommands:
       Specify an existing user assigned identity for kubelet's usage, which is typically used to pull image from ACR.
   - name: --attach-acr
     summary: |-
-      Grant the 'acrpull' role assignment to the ACR specified by name or resource ID.
+      Grant AcrPull on a registry in the cluster resource group by name. For other resource groups or subscriptions, use the full registry resource ID.
   - name: --auto-upgrade-channel
     acceptedValues: node-image, none, patch, rapid, stable
     summary: |-
@@ -948,7 +953,7 @@ directCommands:
       Configure container registry resource ID. Must use "Cache" as bootstrap artifact source.
   - name: --ca-certs --custom-ca-trust-certificates
     summary: |-
-      Path to a file containing up to 10 blank line separated certificates. Only valid for Linux nodes.
+      Path to a regular file without symbolic links containing up to 10 certificates separated by blank lines. Only valid for Linux nodes.
     description: |-
       These certificates are used by Custom CA Trust feature and will be added to trust stores of nodes.
   - name: --ca-profile --cluster-autoscaler-profile
@@ -1158,8 +1163,8 @@ directCommands:
     summary: |-
       (Automatic SKU) Explicitly opt in to a Managed System Pool for the Automatic cluster.
     description: |-
-      Only valid with `--sku automatic`. Use this flag when you want to deterministically
-      request a Managed System Pool regardless of region defaults. It is also implied when
+      Only valid with `--sku automatic`. AKS provisions the Managed System Pool by default.
+      This flag is optional and is implied when
       you supply the bring-your-own VNet subnet trio (`--system-node-subnet-id`,
       `--node-subnet-id`, `--apiserver-subnet-id`).
   - name: --enable-image-cleaner
@@ -1266,7 +1271,7 @@ directCommands:
   - name: --generate-ssh-keys
     defaultValue: "False"
     summary: |-
-      Generate SSH public and private key files if missing. The keys will be stored in the ~/.ssh directory.
+      Generate missing SSH keys in ~/.ssh by default. Use paths without symbolic links or junctions for both key files.
   - name: --gmsa-dns-server
     summary: |-
       Specify DNS server for Windows gmsa for this cluster.
@@ -1387,7 +1392,7 @@ directCommands:
       If not specified, defaults based on network-plugin. 30 for "azure", 110 for "kubenet", or 250 for "none".
   - name: --message-of-the-day
     summary: |-
-      Path to a file containing the desired message of the day. Only valid for linux nodes. Will be written to /etc/motd.
+      Path to a regular file without symbolic links. Its contents are written to /etc/motd on Linux nodes.
   - name: --min-count
     summary: |-
       Minimum nodes count used for autoscaler, when "--enable-cluster-autoscaler" specified. Please specify the value in the range of [1, 1000].
@@ -1610,7 +1615,7 @@ directCommands:
   - name: --sku
     acceptedValues: automatic, base
     summary: |-
-      Specify SKU name for managed clusters. Use '--sku base' enables a base managed cluster. Use '--sku automatic' enables an automatic managed cluster.
+      Choose 'base' or 'automatic'. With '--sku automatic', AKS manages the system pool and ignores initial node pool settings such as '--node-vm-size' and '--node-count'.
   - name: --snapshot-id
     summary: |-
       The source snapshot id used to create this cluster.
@@ -1624,6 +1629,7 @@ directCommands:
     summary: |-
       Public key path or key contents to install on node VMs for SSH access. For example, 'ssh-rsa AAAAB...snip...UcyupgH azureuser@linuxvm'.
     description: |-
+      For file input, use a regular file without symbolic links in the path.
       If omitted:
           - The CLI will use '~/.ssh/id_rsa.pub' when present
           - If that file is not present the CLI will default to server-side generated keys (equivalent to using --no-ssh-key).
@@ -4383,6 +4389,8 @@ directCommands:
   name: az aks install-cli
   summary: |-
     Download and install kubectl, the Kubernetes command-line tool. Download and install kubelogin, a client-go credential (exec) plugin implementing azure authentication.
+  description: |-
+    Direct downloads require HTTPS and a matching SHA-256 checksum before installation. If you use --base-src-url or --kubelogin-base-src-url, use a trusted mirror that serves kubectl.sha256 (kubectl.exe.sha256 on Windows) or kubelogin.zip.sha256 next to the corresponding file. The checksum must contain a single SHA-256 digest, optionally followed by the file name. If verification fails, the existing installation of that tool is not replaced. The default AzureChinaCloud registry source uses OCI digests instead.
   status: GA
   sourceType: Core
   editLink: https://github.com/Azure/azure-cli/blob/dev/src/azure-cli/azure/cli/command_modules/acs/_help.py
@@ -4411,7 +4419,7 @@ directCommands:
   - name: --client-version
     defaultValue: latest
     summary: |-
-      Version of kubectl to install.
+      Full kubectl version, such as 1.34.1, or "latest".
   - name: --gh-token
     summary: |-
       GitHub authentication token used when downloading kubelogin binaries from GitHub releases. Supplying a token helps avoid GitHub API rate limits.
@@ -4429,7 +4437,7 @@ directCommands:
   - name: --kubelogin-version
     defaultValue: latest
     summary: |-
-      Version of kubelogin to install.
+      Full kubelogin version, such as 0.2.2, or "latest".
   globalParameters:
   - name: --debug
     defaultValue: "False"
@@ -5746,6 +5754,9 @@ directCommands:
       Update a kubernetes cluster with authorized apiserver ip ranges.
     syntax: az aks update -g MyResourceGroup -n MyManagedCluster --api-server-authorized-ip-ranges 193.168.1.0/24,194.168.1.0/24
   - summary: |-
+      Update a cluster to allow an Azure service tag and a CIDR range to access the API server.
+    syntax: az aks update -g MyResourceGroup -n MyManagedCluster --api-server-authorized-ip-ranges AzureCloud.eastus2,193.168.1.0/24
+  - summary: |-
       Disable authorized apiserver ip ranges feature for a kubernetes cluster.
     syntax: az aks update -g MyResourceGroup -n MyManagedCluster --api-server-authorized-ip-ranges ""
   - summary: |-
@@ -5865,7 +5876,9 @@ directCommands:
       Resource ID of Azure Monitor Private Link scope for Monitoring Addon.
   - name: --api-server-authorized-ip-ranges
     summary: |-
-      Comma-separated list of authorized apiserver IP ranges. Set to "" to allow all traffic on a previously restricted cluster. Set to 0.0.0.0/32 to restrict apiserver traffic to node pools.
+      Comma-separated list of authorized API server IP ranges or service tags. Set to "" to allow all traffic on a previously restricted cluster. Set to 0.0.0.0/32 to restrict apiserver traffic to node pools.
+    description: |-
+      AKS validates service tag names and combinations. Service tags are supported for public clusters, including those using API Server VNet Integration.
   - name: --apiserver-subnet-id
     summary: |-
       The ID of a subnet in an existing VNet into which to assign control plane apiserver pods(requires --enable-apiserver-vnet-integration).
@@ -5880,7 +5893,7 @@ directCommands:
       Use this parameter in conjunction with --attach-acr to explicitly set the principal type in the ACR role assignment. This helps avoid RBAC-related errors by ensuring the correct principal type is applied. Valid values are 'User', 'Group' or 'ServicePrincipal'.
   - name: --attach-acr
     summary: |-
-      Grant the 'acrpull' role assignment to the ACR specified by name or resource ID.
+      Grant AcrPull on a registry in the cluster resource group by name. For other resource groups or subscriptions, use the full registry resource ID.
   - name: --auto-upgrade-channel
     acceptedValues: node-image, none, patch, rapid, stable
     summary: |-
@@ -5914,7 +5927,7 @@ directCommands:
       Configure container registry resource ID. Must use "Cache" as bootstrap artifact source.
   - name: --ca-certs --custom-ca-trust-certificates
     summary: |-
-      Path to a file containing up to 10 blank line separated certificates. Only valid for Linux nodes.
+      Path to a regular file without symbolic links containing up to 10 certificates separated by blank lines. Only valid for Linux nodes.
     description: |-
       These certificates are used by Custom CA Trust feature and will be added to trust stores of nodes.
   - name: --ca-profile --cluster-autoscaler-profile

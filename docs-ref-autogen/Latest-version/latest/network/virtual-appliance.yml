@@ -18,6 +18,7 @@ directCommands:
                                         --resource-group
                                         [--acquire-policy-token]
                                         [--additional-nics]
+                                        [--address-family]
                                         [--asn]
                                         [--boot-blobs --boot-strap-config-blobs]
                                         [--change-reference]
@@ -39,6 +40,9 @@ directCommands:
   - summary: |-
       Create an Azure network virtual appliance.
     syntax: az network virtual-appliance create -n MyName -g MyRG --vhub {vhubID} --vendor "barracudasdwanrelease" --scale-unit 2 -v latest --asn 10000 --init-config "echo $hello" --boot-blobs {blobUrl1} {blobUrl2} --cloud-blobs {blobUrl3} {blobUrl4}
+  - summary: |-
+      Create a dual-stack Azure network virtual appliance in a virtual hub.
+    syntax: az network virtual-appliance create -n MyName -g MyRG --vhub {vhubID} --vendor "ciscosdwan" --scale-unit 2 -v 17.18.02 --asn 65222 --init-config "Hello!World" --address-family IPv4 IPv6
   requiredParameters:
   - isRequired: true
     name: --name -n
@@ -56,6 +60,10 @@ directCommands:
   - name: --additional-nics
     summary: |-
       Details required for Additional Network Interface.  Support shorthand-syntax, json-file and yaml-file. Try "??" to show more.
+    groupName: Properties Arguments
+  - name: --address-family
+    summary: |-
+      The address families to deploy the NVA in. ["IPv4", "IPv6"] deploys a dual-stack NVA (the vHub/VNet must also be dual-stack). ["IPv4"], an empty array, or omitting the field deploys an IPv4-only NVA. The value "IPv6" may only appear in combination with "IPv4"; standalone ["IPv6"] is reserved for future use and is rejected by the service today.  Support shorthand-syntax, json-file and yaml-file. Try "??" to show more.
     groupName: Properties Arguments
   - name: --asn
     summary: |-
@@ -601,6 +609,7 @@ directCommands:
     az network virtual-appliance update [--acquire-policy-token]
                                         [--add]
                                         [--additional-nics]
+                                        [--address-family]
                                         [--asn]
                                         [--boot-blobs --boot-strap-config-blobs]
                                         [--change-reference]
@@ -641,6 +650,10 @@ directCommands:
   - name: --additional-nics
     summary: |-
       Details required for Additional Network Interface.  Support shorthand-syntax, json-file and yaml-file. Try "??" to show more.
+    groupName: Properties Arguments
+  - name: --address-family
+    summary: |-
+      The address families to deploy the NVA in. ["IPv4", "IPv6"] deploys a dual-stack NVA (the vHub/VNet must also be dual-stack). ["IPv4"], an empty array, or omitting the field deploys an IPv4-only NVA. The value "IPv6" may only appear in combination with "IPv4"; standalone ["IPv6"] is reserved for future use and is rejected by the service today.  Support shorthand-syntax, json-file and yaml-file. Try "??" to show more.
     groupName: Properties Arguments
   - name: --asn
     summary: |-

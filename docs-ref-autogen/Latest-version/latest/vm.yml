@@ -420,6 +420,7 @@ directCommands:
                  [--host-group]
                  [--image]
                  [--imds-access-control-profile-reference-id --imds-profile-id]
+                 [--imds-local-rules --imds-use-local-file-rules {false, true}]
                  [--imds-mode {Audit, Enforce}]
                  [--include-zones]
                  [--key-incarnation-id]
@@ -492,7 +493,7 @@ directCommands:
                  [--workspace]
                  [--zone]
                  [--zone-movement {false, true}]
-                 [--zone-placement-policy {Any}]
+                 [--zone-placement-policy {Any, Auto}]
   examples:
   - summary: |-
       Create a default Ubuntu2204 VM with automatic SSH authentication.
@@ -628,7 +629,7 @@ directCommands:
   - name: --align-regional-disks --align-regional-disks-to-vm-zone
     acceptedValues: false, true
     summary: |-
-      Specify whether the regional disks should be aligned/moved to the VM zone. This is applicable only for VMs with placement property set. Please note that this change is irreversible.
+      Specify whether the regional disks should be aligned/moved to the VM zone. This is applicable only for VMs with placement.zonePlacementPolicy set to Any. Please note that this change is irreversible.
   - name: --all-instance-down --enable-all-instance-down
     acceptedValues: false, true
     summary: |-
@@ -792,7 +793,7 @@ directCommands:
       The eviction policy for the Spot priority virtual machine. Default eviction policy is Deallocate for a Spot priority virtual machine.
   - name: --exclude-zones
     summary: |-
-      If "--zone-placement-policy" is set to "Any", availability zone selected by the system must not be present in the list of availability zones passed with "excludeZones". If "--exclude-zones" is not provided, all availability zones in region will be considered for selection.
+      If "--zone-placement-policy" is set to "Any" or "Auto", the availability zone selected by the system must not be in this list. If omitted, no availability zones are excluded.
   - name: --generate-ssh-keys
     defaultValue: "False"
     summary: |-
@@ -815,13 +816,17 @@ directCommands:
   - name: --imds-access-control-profile-reference-id --imds-profile-id
     summary: |-
       Specify the access control profile version resource id resource id of imds.
+  - name: --imds-local-rules --imds-use-local-file-rules
+    acceptedValues: false, true
+    summary: |-
+      When set to true, instructs the GuestProxyAgent inside the VM to load additional IMDS access control rules defined in a local file on the VM.
   - name: --imds-mode
     acceptedValues: Audit, Enforce
     summary: |-
       Specify the mode that proxy agent will execute on if the feature is enabled.
   - name: --include-zones
     summary: |-
-      If "--zone-placement-policy" is set to "Any", availability zone selected by the system must be present in the list of availability zones passed with "--include-zones". If "--include-zones" is not provided, all availability zones in region will be considered for selection.
+      If "--zone-placement-policy" is set to "Any" or "Auto", the availability zone selected by the system must be in this list. If omitted, all availability zones in the region are considered for selection.
   - name: --key-incarnation-id
     summary: |-
       Increase the value of this property allows user to reset the key used for securing communication channel between guest and host.
@@ -895,7 +900,7 @@ directCommands:
   - name: --os-type
     acceptedValues: linux, windows
     summary: |-
-      Type of OS installed on a custom VHD. Do not use when specifying an URN or URN alias.
+      Type of OS installed on a custom VHD or gallery image. Required for gallery images when the image definition cannot be read. Do not use when specifying an URN or URN alias.
     groupName: Storage Arguments
   - name: --patch-mode
     acceptedValues: AutomaticByOS, AutomaticByPlatform, ImageDefault, Manual
@@ -1105,9 +1110,9 @@ directCommands:
     summary: |-
       Indicates if zone movement is enabled. By default isEnabled is set to false i.e VM can't be moved from one zone to another.
   - name: --zone-placement-policy
-    acceptedValues: Any
+    acceptedValues: Any, Auto
     summary: |-
-      Specify the policy for virtual machine's placement in availability zone.
+      Specify the policy for the virtual machine's placement in an availability zone. Use Auto to let the system select a zone during creation. Any remains supported for backward compatibility.
   globalParameters:
   - name: --debug
     defaultValue: "False"
@@ -2985,6 +2990,7 @@ directCommands:
                  [--host-group]
                  [--ids]
                  [--imds-access-control-profile-reference-id --imds-profile-id]
+                 [--imds-local-rules --imds-use-local-file-rules {false, true}]
                  [--imds-mode {Audit, Enforce}]
                  [--key-incarnation-id]
                  [--license-type {None, RHEL_BASE, RHEL_BASESAPAPPS, RHEL_BASESAPHA, RHEL_BYOS, RHEL_ELS_6, RHEL_EUS, RHEL_SAPAPPS, RHEL_SAPHA, SLES, SLES_BYOS, SLES_HPC, SLES_SAP, SLES_STANDARD, UBUNTU, UBUNTU_PRO, Windows_Client, Windows_Server}]
@@ -3077,7 +3083,7 @@ directCommands:
   - name: --align-regional-disks --align-regional-disks-to-vm-zone
     acceptedValues: false, true
     summary: |-
-      Specify whether the regional disks should be aligned/moved to the VM zone. This is applicable only for VMs with placement property set. Please note that this change is irreversible.
+      Specify whether the regional disks should be aligned/moved to the VM zone. This is applicable only for VMs with placement.zonePlacementPolicy set to Any. Please note that this change is irreversible.
   - name: --all-instance-down --enable-all-instance-down
     acceptedValues: false, true
     summary: |-
@@ -3153,6 +3159,10 @@ directCommands:
   - name: --imds-access-control-profile-reference-id --imds-profile-id
     summary: |-
       Specify the access control profile version resource id resource id of imds.
+  - name: --imds-local-rules --imds-use-local-file-rules
+    acceptedValues: false, true
+    summary: |-
+      When set to true, instructs the GuestProxyAgent inside the VM to load additional IMDS access control rules defined in a local file on the VM.
   - name: --imds-mode
     acceptedValues: Audit, Enforce
     summary: |-

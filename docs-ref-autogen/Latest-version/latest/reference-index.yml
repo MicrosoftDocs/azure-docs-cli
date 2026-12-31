@@ -293,6 +293,8 @@ directCommands:
 
     To log in with a service principal, specify --service-principal.
 
+    In GitHub Actions, use --service-principal with --federated-credential-provider github to request ID tokens automatically when needed. Only public Azure (AzureCloud) is supported. Tokens supplied with --federated-token cannot be renewed.
+
     To log in with a managed identity, specify --identity.
 
     For more details, see https://learn.microsoft.com/cli/azure/authenticate-azure-cli.
@@ -306,6 +308,7 @@ directCommands:
              [--change-reference]
              [--claims-challenge]
              [--client-id]
+             [--fed-cred-provider --federated-credential-provider {github}]
              [--federated-token]
              [--identity]
              [--object-id]
@@ -332,6 +335,9 @@ directCommands:
   - summary: |-
       Log in with a service principal using certificate.
     syntax: az login --service-principal --username APP_ID --certificate /path/to/cert.pem --tenant TENANT_ID
+  - summary: |-
+      Log in from GitHub Actions with automatic ID token renewal. Requires public Azure (AzureCloud), workflow or job permission 'id-token: write', and an app federated identity credential with audience api://AzureADTokenExchange.
+    syntax: az login --service-principal --username APP_ID --tenant TENANT_ID --federated-credential-provider github
   - summary: |-
       Log in with a system-assigned managed identity.
     syntax: az login --identity
@@ -373,6 +379,10 @@ directCommands:
     summary: |-
       Client ID of the user-assigned managed identity.
     groupName: Managed Identity Arguments
+  - name: --fed-cred-provider --federated-credential-provider
+    acceptedValues: github
+    summary: |-
+      Request GitHub Actions ID tokens on demand. Use with --service-principal. Public Azure (AzureCloud) only.
   - name: --federated-token
     summary: |-
       Federated token that can be used for OIDC token exchange.

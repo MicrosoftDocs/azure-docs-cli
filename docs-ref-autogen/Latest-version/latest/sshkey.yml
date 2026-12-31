@@ -2,7 +2,7 @@
 uid: az_sshkey
 name: az sshkey
 summary: |-
-  Manage ssh public key with vm.
+  Manage Ssh Public Key.
 status: GA
 sourceType: Core
 directCommands:
@@ -24,7 +24,7 @@ directCommands:
   examples:
   - summary: |-
       Create a new SSH public key resource.
-    syntax: az sshkey create --location "westus" --public-key "{ssh-rsa public key}" --resource-group "myResourceGroup" --name "mySshPublicKeyName"
+    syntax: az sshkey create --resource-group myResourceGroup --ssh-public-key-name mySshPublicKeyName --location westus --public-key {ssh-rsa public key}
   - summary: |-
       Create a new SSH public key resource using public key in a file.
     syntax: az sshkey create --location "westus" --public-key "@filename" --resource-group "myResourceGroup" --name "mySshPublicKeyName"
@@ -59,13 +59,16 @@ directCommands:
       The encryption type of the SSH keys to be generated.
   - name: --location -l
     summary: |-
-      Location. Values from: `az account list-locations`. You can configure the default location using `az configure --defaults location=<location>`.
+      The geo-location where the resource lives  When not specified, the location of the resource group will be used.
+    groupName: Parameters Arguments
   - name: --public-key
     summary: |-
       SSH public key used to authenticate to a virtual machine through ssh. If this property is not initially provided when the resource is created, the publicKey property will be populated when generateKeyPair is called. If the public key is provided upon resource creation, the provided public key needs to be at least 2048-bit and in ssh-rsa format.
+    groupName: Properties Arguments
   - name: --tags
     summary: |-
-      Space-separated tags: key[=value] [key[=value] ...]. Use "" to clear existing tags.
+      Resource tags.  Support shorthand-syntax, json-file and yaml-file. Try "??" to show more.
+    groupName: Parameters Arguments
   globalParameters:
   - name: --debug
     defaultValue: "False"
@@ -96,7 +99,7 @@ directCommands:
 - uid: az_sshkey_delete
   name: az sshkey delete
   summary: |-
-    Delete an SSH public key.
+    Delete a SSH public key.
   status: GA
   sourceType: Core
   syntax: >-
@@ -107,6 +110,10 @@ directCommands:
                      [--resource-group]
                      [--subscription]
                      [--yes]
+  examples:
+  - summary: |-
+      SshPublicKey_Delete_MaximumSet_Gen
+    syntax: az sshkey delete --resource-group rgcompute --ssh-public-key-name aaaaaaaaaa
   optionalParameters:
   - name: --acquire-policy-token
     summary: |-
@@ -163,11 +170,26 @@ directCommands:
 - uid: az_sshkey_list
   name: az sshkey list
   summary: |-
-    List all of the SSH public keys.
+    List all of the SSH public keys in the subscription. Use the nextLink property in the response to get the next page of SSH public keys.
   status: GA
   sourceType: Core
-  syntax: az sshkey list [--resource-group]
+  syntax: >-
+    az sshkey list [--max-items]
+                   [--next-token]
+                   [--resource-group]
+  examples:
+  - summary: |-
+      SshPublicKey_ListBySubscription_MaximumSet_Gen
+    syntax: az sshkey list
   optionalParameters:
+  - name: --max-items
+    summary: |-
+      Total number of items to return in the command's output. If the total number of items available is more than the value specified, a token is provided in the command's output. To resume pagination, provide the token value in `--next-token` argument of a subsequent command.
+    groupName: Pagination Arguments
+  - name: --next-token
+    summary: |-
+      Token to specify where to start paginating. This is the token value from a previously truncated response.
+    groupName: Pagination Arguments
   - name: --resource-group -g
     summary: |-
       Name of resource group. You can configure the default group using `az configure --defaults group=<name>`.
@@ -201,7 +223,7 @@ directCommands:
 - uid: az_sshkey_show
   name: az sshkey show
   summary: |-
-    Retrieve information about an SSH public key.
+    Get information about a SSH public key.
   status: GA
   sourceType: Core
   syntax: >-
@@ -211,8 +233,8 @@ directCommands:
                    [--subscription]
   examples:
   - summary: |-
-      Get an ssh public key.
-    syntax: az sshkey show --resource-group "myResourceGroup" --name "mySshPublicKeyName"
+      Get a ssh public key.
+    syntax: az sshkey show --resource-group myResourceGroup --ssh-public-key-name mySshPublicKeyName
   optionalParameters:
   - name: --ids
     summary: |-
@@ -257,7 +279,7 @@ directCommands:
 - uid: az_sshkey_update
   name: az sshkey update
   summary: |-
-    Update an SSH public key resource.
+    Update a SSH public key resource.
   status: GA
   sourceType: Core
   syntax: >-
@@ -269,6 +291,10 @@ directCommands:
                      [--resource-group]
                      [--subscription]
                      [--tags]
+  examples:
+  - summary: |-
+      Update a SSH public key resource.
+    syntax: az sshkey update --resource-group myResourceGroup --ssh-public-key-name mySshPublicKeyName --public-key {ssh-rsa public key}
   optionalParameters:
   - name: --acquire-policy-token
     summary: |-
@@ -289,6 +315,7 @@ directCommands:
   - name: --public-key
     summary: |-
       SSH public key used to authenticate to a virtual machine through ssh. If this property is not initially provided when the resource is created, the publicKey property will be populated when generateKeyPair is called. If the public key is provided upon resource creation, the provided public key needs to be at least 2048-bit and in ssh-rsa format.
+    groupName: Properties Arguments
   - name: --resource-group -g
     summary: |-
       Name of resource group. You can configure the default group using `az configure --defaults group=<name>`.
@@ -299,7 +326,8 @@ directCommands:
     groupName: Resource Id Arguments
   - name: --tags
     summary: |-
-      Space-separated tags: key[=value] [key[=value] ...]. Use "" to clear existing tags.
+      Resource tags  Support shorthand-syntax, json-file and yaml-file. Try "??" to show more.
+    groupName: Parameters Arguments
   globalParameters:
   - name: --debug
     defaultValue: "False"
@@ -331,4 +359,4 @@ commands:
 - az_sshkey_show
 - az_sshkey_update
 metadata:
-  description: Manage ssh public key with vm.
+  description: Manage Ssh Public Key.

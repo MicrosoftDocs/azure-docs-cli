@@ -289,6 +289,356 @@ directCommands:
     defaultValue: "False"
     summary: |-
       Increase logging verbosity. Use --debug for full debug logs.
+- uid: az_appconfig_enhanced-feature-flag_export
+  name: az appconfig enhanced-feature-flag export
+  summary: |-
+    Export enhanced feature flags to a file or another App Configuration store.
+  description: |-
+    File transfers default to appconfig/default: a JSON or YAML object containing
+    feature_management.feature_flags, using id, conditions.client_filters and variants.configuration_value.
+    Percentile allocation bounds use from/to in the default profile and percentile_from/percentile_to in appconfig/ffset.
+    This application format excludes labels, tags, etag and last_modified. Feature names must be unique;
+    select a single label if a feature has multiple labels.
+    Use --profile appconfig/ffset for an object containing profile: appconfig/ffset and an items array, preserving
+    labels, tags and variant value/content_type but excluding etag and last_modified.
+    Import detects the embedded profile when --profile is omitted.
+    Legacy flags stored as key-values are not included.
+    If --label is omitted, only flags with the null label are exported. Use --label "*" for all labels.
+    Store transfers use the null destination label unless
+    --dest-label or --preserve-labels is specified. Existing matching destination flags are not rewritten.
+    Default-profile exports decode JSON-encoded filter parameters into native values.
+    Store transfers stop on the first failure and report completed, failed and unattempted operations.
+    Completed changes are not rolled back.
+  status: Preview
+  isPreview: true
+  previewOrExperimentalInfo: "Command group 'appconfig enhanced-feature-flag' is in preview and under development. Reference and support levels: https://aka.ms/CLI_refstatus"
+  sourceType: Core
+  editLink: https://github.com/Azure/azure-cli/blob/dev/src/azure-cli/azure/cli/command_modules/appconfig/_help.py
+  syntax: >-
+    az appconfig enhanced-feature-flag export --destination {appconfig, file}
+                                              [--acquire-policy-token]
+                                              [--auth-mode {anonymous, key, login}]
+                                              [--change-reference]
+                                              [--connection-string]
+                                              [--dest-auth-mode {anonymous, key, login}]
+                                              [--dest-connection-string]
+                                              [--dest-endpoint]
+                                              [--dest-label]
+                                              [--dest-name]
+                                              [--dest-tags]
+                                              [--dry-run]
+                                              [--endpoint]
+                                              [--feature-name]
+                                              [--format {json, yaml}]
+                                              [--label]
+                                              [--name]
+                                              [--path]
+                                              [--preserve-labels {false, true}]
+                                              [--profile {appconfig/default, appconfig/ffset}]
+                                              [--tags]
+                                              [--yes]
+  examples:
+  - summary: |-
+      Export enhanced flags with all labels to JSON.
+    syntax: az appconfig enhanced-feature-flag export -n MyAppConfiguration -d file --path flags.json --format json --profile appconfig/ffset --label "*"
+  - summary: |-
+      Export enhanced flags with the null label to YAML.
+    syntax: az appconfig enhanced-feature-flag export -n MyAppConfiguration -d file --path flags.yaml --format yaml --label ""
+  - summary: |-
+      Copy enhanced flags between stores, preserving labels and replacing tags.
+    syntax: az appconfig enhanced-feature-flag export -n MyAppConfiguration -d appconfig --dest-name DestinationStore --label "*" --preserve-labels --dest-tags team=app
+  - summary: |-
+      Preview a filtered export without writing a file.
+    syntax: az appconfig enhanced-feature-flag export -n MyAppConfiguration -d file --path flags.json --format json --feature-name Beta* --tags team=app --dry-run
+  requiredParameters:
+  - isRequired: true
+    name: --destination -d
+    acceptedValues: appconfig, file
+    summary: |-
+      Destination of enhanced feature flags.
+  optionalParameters:
+  - name: --acquire-policy-token
+    summary: |-
+      Acquiring an Azure Policy token automatically for this resource operation.
+    groupName: Global Policy Arguments
+  - name: --auth-mode
+    defaultValue: key
+    acceptedValues: anonymous, key, login
+    summary: |-
+      This parameter can be used for indicating how a data operation is to be authorized. If the auth mode is "key", provide connection string or store name and your account access keys will be retrieved for authorization. If the auth mode is "login", provide the `--endpoint` or `--name` and your "az login" credentials will be used for authorization. If the auth mode is "anonymous", provide the --endpoint that will be used for authorization. Anonymous mode is intended for custom endpoints only, such as the App Configuration emulator. You can configure the default auth mode using `az configure --defaults appconfig_auth_mode=<auth_mode>`. For more information, see https://learn.microsoft.com/azure/azure-app-configuration/concept-enable-rbac.
+  - name: --change-reference
+    summary: |-
+      The related change reference ID for this resource operation.
+    groupName: Global Policy Arguments
+  - name: --connection-string
+    summary: |-
+      Combination of access key and endpoint of the App Configuration store. Can be found using 'az appconfig credential list'. Users can preset it using `az configure --defaults appconfig_connection_string=<connection_string>` or environment variable with the name AZURE_APPCONFIG_CONNECTION_STRING.
+  - name: --dest-auth-mode
+    defaultValue: key
+    acceptedValues: anonymous, key, login
+    summary: |-
+      Destination store authentication mode.
+  - name: --dest-connection-string
+    summary: |-
+      Destination store connection string.
+  - name: --dest-endpoint
+    summary: |-
+      Destination store endpoint.
+  - name: --dest-label
+    summary: |-
+      Label assigned in the destination store. Defaults to the null label. Cannot be combined with --preserve-labels.
+  - name: --dest-name
+    summary: |-
+      Destination App Configuration store name.
+  - name: --dest-tags
+    summary: |-
+      Replace tags in the destination store. If omitted, preserve source tags.
+  - name: --dry-run
+    defaultValue: "False"
+    summary: |-
+      Preview changes without writing flags or files.
+  - name: --endpoint
+    summary: |-
+      If auth mode is "login" or "anonymous", provide endpoint URL of the App Configuration store. The endpoint can be retrieved using "az appconfig show" command. You can configure the default endpoint using `az configure --defaults appconfig_endpoint=<endpoint>`.
+  - name: --feature-name
+    summary: |-
+      Flag name filter. Defaults to all names. Supports asterisk filters.
+  - name: --format
+    acceptedValues: json, yaml
+    summary: |-
+      File format. Required for file transfers.
+  - name: --label
+    summary: |-
+      Source label filter. Defaults to the null label. Use * for all labels.
+  - name: --name -n
+    summary: |-
+      Name of the App Configuration store. You can configure the default name using `az configure --defaults app_configuration_store=<name>`.
+  - name: --path
+    summary: |-
+      Local file containing feature flags in the selected profile.
+  - name: --preserve-labels
+    defaultValue: "False"
+    acceptedValues: false, true
+    summary: |-
+      Preserve source labels instead of assigning the destination label. File exports preserve labels only with appconfig/ffset.
+  - name: --profile
+    acceptedValues: appconfig/default, appconfig/ffset
+    summary: |-
+      File transfer profile. When importing, detect the profile embedded in the file if omitted; otherwise default to 'appconfig/default'. Use 'appconfig/ffset' for /ff resources with name, labels and tags in an items array with profile metadata. Both profiles support JSON and YAML.
+  - name: --tags
+    summary: |-
+      Space-separated source tag filters: key[=value].
+  - name: --yes -y
+    defaultValue: "False"
+    summary: |-
+      Do not prompt for preview or confirmation.
+  globalParameters:
+  - name: --debug
+    defaultValue: "False"
+    summary: |-
+      Increase logging verbosity to show all debug logs.
+  - name: --help -h
+    summary: |-
+      Show this help message and exit.
+  - name: --only-show-errors
+    defaultValue: "False"
+    summary: |-
+      Only show errors, suppressing warnings.
+  - name: --output -o
+    defaultValue: json
+    acceptedValues: json, jsonc, none, table, tsv, yaml, yamlc
+    summary: |-
+      Output format.
+  - name: --query
+    summary: |-
+      JMESPath query string. See http://jmespath.org/ for more information and examples.
+  - name: --subscription
+    summary: |-
+      Name or ID of subscription. You can configure the default subscription using `az account set -s NAME_OR_ID`.
+  - name: --verbose
+    defaultValue: "False"
+    summary: |-
+      Increase logging verbosity. Use --debug for full debug logs.
+- uid: az_appconfig_enhanced-feature-flag_import
+  name: az appconfig enhanced-feature-flag import
+  summary: |-
+    Import enhanced feature flags from a file or another App Configuration store.
+  description: |-
+    File transfers default to appconfig/default: a JSON or YAML object containing
+    feature_management.feature_flags, using id, conditions.client_filters and variants.configuration_value.
+    Percentile allocation bounds use from/to in the default profile and percentile_from/percentile_to in appconfig/ffset.
+    Use --profile appconfig/ffset for an items array of enhanced /ff resource objects with name,
+    optional labels and tags, conditions.filters and variants.value/content_type.
+    The export embeds profile: appconfig/ffset alongside items. Import detects it when --profile is omitted.
+    An explicit --profile must agree with the file profile. Older bare arrays still require --profile appconfig/ffset.
+    Legacy .NET feature-management and KVSet schemas are not supported. Read-only etag and last_modified
+    properties are ignored. Labels default to null unless --label or --preserve-labels is specified.
+    This command requires the enhanced feature flag client introduced with the enhanced-feature-flag command group.
+    Default-profile filter parameters support native JSON values, including targeting audiences.
+    Transfers stop on the first failure and report completed, failed and unattempted operations.
+    Completed changes are not rolled back; strict deletions begin only after all writes succeed.
+  status: Preview
+  isPreview: true
+  previewOrExperimentalInfo: "Command group 'appconfig enhanced-feature-flag' is in preview and under development. Reference and support levels: https://aka.ms/CLI_refstatus"
+  sourceType: Core
+  editLink: https://github.com/Azure/azure-cli/blob/dev/src/azure-cli/azure/cli/command_modules/appconfig/_help.py
+  syntax: >-
+    az appconfig enhanced-feature-flag import --source {appconfig, file}
+                                              [--acquire-policy-token]
+                                              [--auth-mode {anonymous, key, login}]
+                                              [--change-reference]
+                                              [--connection-string]
+                                              [--dry-run]
+                                              [--endpoint]
+                                              [--format {json, yaml}]
+                                              [--import-mode {all, ignore-match}]
+                                              [--label]
+                                              [--name]
+                                              [--path]
+                                              [--preserve-labels {false, true}]
+                                              [--profile {appconfig/default, appconfig/ffset}]
+                                              [--src-auth-mode {anonymous, key, login}]
+                                              [--src-connection-string]
+                                              [--src-endpoint]
+                                              [--src-feature-name]
+                                              [--src-label]
+                                              [--src-name]
+                                              [--src-tags]
+                                              [--strict {false, true}]
+                                              [--tags]
+                                              [--yes]
+  examples:
+  - summary: |-
+      Import Microsoft Feature Management flags from JSON.
+    syntax: az appconfig enhanced-feature-flag import -n MyAppConfiguration -s file --path flags.json --format json
+  - summary: |-
+      Import enhanced flags from JSON, preserving labels and tags.
+    syntax: az appconfig enhanced-feature-flag import -n MyAppConfiguration -s file --path flags.json --format json --profile appconfig/ffset --preserve-labels
+  - summary: |-
+      Import matching flags from another store and assign a new label.
+    syntax: az appconfig enhanced-feature-flag import -n MyAppConfiguration -s appconfig --src-name SourceStore --src-feature-name Beta* --src-label test --label production
+  - summary: |-
+      Preview strict reconciliation of a destination label from YAML.
+    syntax: az appconfig enhanced-feature-flag import -n MyAppConfiguration -s file --path flags.yaml --format yaml --label test --strict --dry-run
+  requiredParameters:
+  - isRequired: true
+    name: --source -s
+    acceptedValues: appconfig, file
+    summary: |-
+      Source of enhanced feature flags.
+  optionalParameters:
+  - name: --acquire-policy-token
+    summary: |-
+      Acquiring an Azure Policy token automatically for this resource operation.
+    groupName: Global Policy Arguments
+  - name: --auth-mode
+    defaultValue: key
+    acceptedValues: anonymous, key, login
+    summary: |-
+      This parameter can be used for indicating how a data operation is to be authorized. If the auth mode is "key", provide connection string or store name and your account access keys will be retrieved for authorization. If the auth mode is "login", provide the `--endpoint` or `--name` and your "az login" credentials will be used for authorization. If the auth mode is "anonymous", provide the --endpoint that will be used for authorization. Anonymous mode is intended for custom endpoints only, such as the App Configuration emulator. You can configure the default auth mode using `az configure --defaults appconfig_auth_mode=<auth_mode>`. For more information, see https://learn.microsoft.com/azure/azure-app-configuration/concept-enable-rbac.
+  - name: --change-reference
+    summary: |-
+      The related change reference ID for this resource operation.
+    groupName: Global Policy Arguments
+  - name: --connection-string
+    summary: |-
+      Combination of access key and endpoint of the App Configuration store. Can be found using 'az appconfig credential list'. Users can preset it using `az configure --defaults appconfig_connection_string=<connection_string>` or environment variable with the name AZURE_APPCONFIG_CONNECTION_STRING.
+  - name: --dry-run
+    defaultValue: "False"
+    summary: |-
+      Preview changes without writing flags or files.
+  - name: --endpoint
+    summary: |-
+      If auth mode is "login" or "anonymous", provide endpoint URL of the App Configuration store. The endpoint can be retrieved using "az appconfig show" command. You can configure the default endpoint using `az configure --defaults appconfig_endpoint=<endpoint>`.
+  - name: --format
+    acceptedValues: json, yaml
+    summary: |-
+      File format. Required for file transfers.
+  - name: --import-mode
+    defaultValue: ignore-match
+    acceptedValues: all, ignore-match
+    summary: |-
+      Write all flags, or only flags whose resource properties differ from the destination.
+  - name: --label
+    summary: |-
+      Label to assign to imported flags. Defaults to the null label. Cannot be combined with --preserve-labels.
+  - name: --name -n
+    summary: |-
+      Name of the App Configuration store. You can configure the default name using `az configure --defaults app_configuration_store=<name>`.
+  - name: --path
+    summary: |-
+      Local file containing feature flags in the selected profile.
+  - name: --preserve-labels
+    defaultValue: "False"
+    acceptedValues: false, true
+    summary: |-
+      Preserve source labels instead of assigning the destination label. File exports preserve labels only with appconfig/ffset.
+  - name: --profile
+    acceptedValues: appconfig/default, appconfig/ffset
+    summary: |-
+      File transfer profile. When importing, detect the profile embedded in the file if omitted; otherwise default to 'appconfig/default'. Use 'appconfig/ffset' for /ff resources with name, labels and tags in an items array with profile metadata. Both profiles support JSON and YAML.
+  - name: --src-auth-mode
+    defaultValue: key
+    acceptedValues: anonymous, key, login
+    summary: |-
+      Source store authentication mode.
+  - name: --src-connection-string
+    summary: |-
+      Source store connection string.
+  - name: --src-endpoint
+    summary: |-
+      Source store endpoint.
+  - name: --src-feature-name
+    summary: |-
+      Source flag name filter. Defaults to all names. Supports asterisk filters.
+  - name: --src-label
+    summary: |-
+      Source label filter. Defaults to the null label. Use * for all labels.
+  - name: --src-name
+    summary: |-
+      Source App Configuration store name.
+  - name: --src-tags
+    summary: |-
+      Space-separated source tag filters: key[=value].
+  - name: --strict
+    defaultValue: "False"
+    acceptedValues: false, true
+    summary: |-
+      File imports only. Delete destination flags absent from the file in the destination label. With --preserve-labels, only labels present in the file are reconciled.
+  - name: --tags
+    summary: |-
+      Replace imported tags. If omitted, preserve source tags. Use an empty value to clear tags.
+  - name: --yes -y
+    defaultValue: "False"
+    summary: |-
+      Do not prompt for preview or confirmation.
+  globalParameters:
+  - name: --debug
+    defaultValue: "False"
+    summary: |-
+      Increase logging verbosity to show all debug logs.
+  - name: --help -h
+    summary: |-
+      Show this help message and exit.
+  - name: --only-show-errors
+    defaultValue: "False"
+    summary: |-
+      Only show errors, suppressing warnings.
+  - name: --output -o
+    defaultValue: json
+    acceptedValues: json, jsonc, none, table, tsv, yaml, yamlc
+    summary: |-
+      Output format.
+  - name: --query
+    summary: |-
+      JMESPath query string. See http://jmespath.org/ for more information and examples.
+  - name: --subscription
+    summary: |-
+      Name or ID of subscription. You can configure the default subscription using `az account set -s NAME_OR_ID`.
+  - name: --verbose
+    defaultValue: "False"
+    summary: |-
+      Increase logging verbosity. Use --debug for full debug logs.
 - uid: az_appconfig_enhanced-feature-flag_list
   name: az appconfig enhanced-feature-flag list
   summary: |-
@@ -610,9 +960,11 @@ commands:
 - az_appconfig_enhanced-feature-flag_delete
 - az_appconfig_enhanced-feature-flag_disable
 - az_appconfig_enhanced-feature-flag_enable
+- az_appconfig_enhanced-feature-flag_export
+- az_appconfig_enhanced-feature-flag_import
 - az_appconfig_enhanced-feature-flag_list
 - az_appconfig_enhanced-feature-flag_set
 - az_appconfig_enhanced-feature-flag_show
 metadata:
-  ms.date: 11/06/2026
+  ms.date: 12/08/2026
   description: Manage enhanced feature flags stored in an App Configuration store.

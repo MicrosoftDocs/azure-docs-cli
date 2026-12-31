@@ -106,6 +106,10 @@ directCommands:
   name: az appconfig kv export
   summary: |-
     Export configurations to another place from your App Configuration store.
+  description: |-
+    JSON exports with --profile appconfig/kvset contain profile: appconfig/kvset and an items array.
+    Import detects this profile when --profile is omitted and the root contains an items array.
+    Other root profile properties remain application key-values.
   status: GA
   sourceType: Core
   editLink: https://github.com/Azure/azure-cli/blob/dev/src/azure-cli/azure/cli/command_modules/appconfig/_help.py
@@ -341,6 +345,10 @@ directCommands:
   name: az appconfig kv import
   summary: |-
     Import configurations into your App Configuration store from another place.
+  description: |-
+    If --profile is omitted, use the profile embedded in a JSON file, otherwise use appconfig/default.
+    An explicit --profile must agree with the file profile. Older KVSet files without profile metadata still require
+    --profile appconfig/kvset. Detected profiles enforce the same argument restrictions as explicit profiles.
   status: GA
   sourceType: Core
   editLink: https://github.com/Azure/azure-cli/blob/dev/src/azure-cli/azure/cli/command_modules/appconfig/_help.py
@@ -500,10 +508,9 @@ directCommands:
       Flag to preserve labels from source AppConfig. This argument should NOT be specified along with --label.
     groupName: AppConfig Arguments
   - name: --profile
-    defaultValue: appconfig/default
     acceptedValues: appconfig/default, appconfig/kvset
     summary: |-
-      Import profile to be used for importing the key-values. Options 'depth', 'separator', 'content-type', 'label', 'skip-features', 'tags' and, 'prefix' are not supported when using 'appconfig/kvset' profile.
+      Import profile. If omitted, detect the profile embedded in the file, otherwise use appconfig/default. Options 'depth', 'separator', 'content-type', 'label', 'skip-features', 'tags' and, 'prefix' are not supported when using 'appconfig/kvset' profile.
     groupName: File Arguments
   - name: --separator
     summary: |-
@@ -1414,5 +1421,5 @@ commands:
 - az_appconfig_kv_show
 - az_appconfig_kv_unlock
 metadata:
-  ms.date: 11/06/2026
+  ms.date: 12/08/2026
   description: Manage key-values stored in an App Configuration store.
